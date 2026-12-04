@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Kreatif &amp; Karya — Portal Digital Pribadi</title>
+  <title>Ruang Kreatif & Karya — Portal Digital Pribadi</title>
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -139,7 +139,6 @@
       font-family: 'Lora', Georgia, serif;
     }
 
-    /* Bingkai Gradasi Lembut Tanpa Garis Hitam Kaku */
     .grad-box {
       position: relative;
       background: var(--bg-card);
@@ -210,7 +209,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Mode Fullscreen Reader untuk Cerpen Berkode HTML */
     .reader-fullscreen-active {
       max-width: 100vw !important;
       width: 100vw !important;
@@ -236,8 +234,6 @@
   <header class="sticky top-0 z-40 theme-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
-
-        <!-- Logo & Judul Global -->
         <a href="#beranda" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to));">
             <i data-lucide="sparkles" class="w-5 h-5"></i>
@@ -247,12 +243,11 @@
               Ruang Kreatif &amp; Karya
             </h1>
             <p id="global-web-subtitle" class="text-xs text-theme-soft hidden sm:block">
-              Catatan Perjalanan, Aplikasi Edukasi, Cerpen &amp; Ruang Diskusi
+              Catatan Perjalanan, Aplikasi Edukasi, Cerpen, Komik &amp; Ruang Diskusi
             </p>
           </div>
         </a>
 
-        <!-- Kotak Pencarian Real-Time (Desktop) -->
         <div class="hidden md:flex flex-1 max-w-md mx-3">
           <div class="relative w-full">
             <i data-lucide="search" class="w-4 h-4 text-theme-soft absolute left-3.5 top-1/2 -translate-y-1/2"></i>
@@ -260,7 +255,7 @@
               type="text"
               id="search-input-desktop"
               oninput="handleSearch(this.value)"
-              placeholder="Cari cerpen, artikel, aplikasi, komik, atau tag..."
+              placeholder="Cari cerpen, komik, artikel, aplikasi, atau tag..."
               class="w-full pl-10 pr-9 py-2 text-sm rounded-xl theme-input"
             />
             <button
@@ -274,7 +269,6 @@
           </div>
         </div>
 
-        <!-- Pemilih Tema Warna + Tombol Posting Baru + Menu Mobile -->
         <div class="flex items-center gap-2 sm:gap-3">
           <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl theme-subtle" title="Pilih Tema Warna Tampilan">
             <button onclick="setTheme('ocean')" data-theme-btn="ocean" class="w-4 h-4 rounded-full bg-sky-500 ring-2 ring-offset-1 ring-sky-500 transition-transform hover:scale-110 cursor-pointer" title="Tema: Samudra Cerah"></button>
@@ -311,14 +305,14 @@
           <button onclick="selectCategory('cerita')" data-nav="cerita" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Cerpen &amp; Bacaan
           </button>
+          <button onclick="selectCategory('komik')" data-nav="komik" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
+            Komik
+          </button>
           <button onclick="selectCategory('aplikasi')" data-nav="aplikasi" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Karya Aplikasi
           </button>
           <button onclick="selectCategory('artikel')" data-nav="artikel" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Artikel
-          </button>
-          <button onclick="selectCategory('komik')" data-nav="komik" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
-            Komik
           </button>
           <button onclick="selectCategory('media')" data-nav="media" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Foto &amp; Video
@@ -329,7 +323,6 @@
           </a>
         </div>
 
-        <!-- Status Koneksi & Indikator Mode Admin -->
         <div class="flex items-center gap-2 text-xs">
           <span id="admin-active-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 font-bold">
             <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Mode Admin Aktif
@@ -353,16 +346,16 @@
           type="text"
           id="search-input-mobile"
           oninput="handleSearch(this.value)"
-          placeholder="Cari cerpen, judul, atau tag..."
+          placeholder="Cari cerpen, komik, judul, atau tag..."
           class="w-full pl-10 pr-4 py-2 text-sm rounded-xl theme-input"
         />
       </div>
       <div class="grid grid-cols-2 gap-1.5 text-sm">
         <button onclick="selectCategory('Semua'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Beranda / Semua</button>
         <button onclick="selectCategory('cerita'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Cerpen &amp; Bacaan</button>
+        <button onclick="selectCategory('komik'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Komik</button>
         <button onclick="selectCategory('aplikasi'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Karya Aplikasi</button>
         <button onclick="selectCategory('artikel'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Artikel</button>
-        <button onclick="selectCategory('komik'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Komik</button>
         <button onclick="selectCategory('media'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Foto &amp; Video</button>
         <a href="#forum-obrolan" onclick="toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-badge font-semibold">Forum Obrolan</a>
         <button onclick="syncFromGoogleSheets(true); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-primary flex items-center gap-1.5">
@@ -376,8 +369,6 @@
   <section id="beranda" class="pt-7 pb-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-
-        <!-- Kartu Sapaan & Identitas Utama -->
         <div class="lg:col-span-8 grad-box p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
           <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 shadow-md shrink-0" style="background: linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to));">
@@ -402,7 +393,7 @@
                 Berbagi Karya, Cerpen Interaktif, Komik &amp; Ide Kreatif
               </h2>
               <p id="hero-description" class="text-sm sm:text-base text-theme-muted leading-relaxed max-w-2xl">
-                Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.
+                Selamat datang di ruang digital pribadi saya. Tempat berbagi cerpen interaktif, komik berdesain khusus, karya aplikasi sederhana, artikel, serta ruang diskusi terbuka.
               </p>
             </div>
           </div>
@@ -425,7 +416,6 @@
           </div>
         </div>
 
-        <!-- Widget Statistik & Log Kunjungan -->
         <div class="lg:col-span-4 grad-box p-6 flex flex-col justify-between">
           <div>
             <div class="flex items-center justify-between mb-4">
@@ -472,7 +462,6 @@
             Lihat Log Kunjungan Lengkap
           </button>
         </div>
-
       </div>
     </div>
   </section>
@@ -481,10 +470,7 @@
   <main id="eksplorasi-konten" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex-1 w-full">
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- KOLOM KIRI (8/12): FILTER, POSTINGAN & FORUM OBROLAN -->
       <div class="lg:col-span-8 space-y-8">
-
-        <!-- Pemberitahuan Ramah Jika Tab Postingan Sheets Masih Kosong -->
         <div id="starter-guide-banner" class="hidden grad-box p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <div class="flex items-start gap-3">
             <div class="w-9 h-9 rounded-xl theme-badge flex items-center justify-center shrink-0 mt-0.5">
@@ -493,7 +479,7 @@
             <div class="text-xs sm:text-sm">
               <p class="font-display font-bold text-theme-main">Menampilkan Contoh Konten Panduan Awal</p>
               <p class="text-theme-muted mt-0.5">
-                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong atau sedang mode pratinjau. Klik <strong>Posting Baru</strong> untuk menerbitkan cerpen interaktif, artikel, komik, atau foto/video langsung dari perangkat!
+                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong. Klik <strong>Posting Baru</strong> untuk menerbitkan cerpen HTML, komik HTML/URL, artikel, aplikasi, atau foto/video!
               </p>
             </div>
           </div>
@@ -502,7 +488,6 @@
           </button>
         </div>
 
-        <!-- Filter Kategori Cepat -->
         <div class="grad-box p-3.5 space-y-3">
           <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5" id="category-pills">
             <button onclick="selectCategory('Semua')" data-pill="Semua" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-btn-primary cursor-pointer">
@@ -512,6 +497,10 @@
               <i data-lucide="book-open" class="w-3.5 h-3.5 text-theme-primary"></i>
               Cerpen &amp; Bacaan
             </button>
+            <button onclick="selectCategory('komik')" data-pill="komik" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-theme-primary"></i>
+              Komik
+            </button>
             <button onclick="selectCategory('aplikasi')" data-pill="aplikasi" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
               <i data-lucide="app-window" class="w-3.5 h-3.5 text-theme-primary"></i>
               Karya Aplikasi
@@ -520,17 +509,12 @@
               <i data-lucide="file-text" class="w-3.5 h-3.5 text-theme-primary"></i>
               Artikel
             </button>
-            <button onclick="selectCategory('komik')" data-pill="komik" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-theme-primary"></i>
-              Komik
-            </button>
             <button onclick="selectCategory('media')" data-pill="media" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
               <i data-lucide="image" class="w-3.5 h-3.5 text-theme-primary"></i>
               Foto &amp; Video
             </button>
           </div>
 
-          <!-- Status Filter Aktif -->
           <div id="active-filter-bar" class="hidden items-center justify-between theme-subtle px-3.5 py-2 rounded-xl text-xs">
             <div class="flex items-center gap-2 text-theme-main font-medium">
               <i data-lucide="filter" class="w-3.5 h-3.5 text-theme-primary"></i>
@@ -542,7 +526,6 @@
           </div>
         </div>
 
-        <!-- Grid Kartu Konten -->
         <div>
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-display font-bold text-lg text-theme-main">
@@ -553,11 +536,8 @@
             </span>
           </div>
 
-          <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <!-- Kartu konten dirender JS -->
-          </div>
+          <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
 
-          <!-- Empty State Pencarian -->
           <div id="empty-state" class="hidden grad-box p-10 text-center space-y-3">
             <div class="w-12 h-12 rounded-2xl theme-subtle text-theme-primary flex items-center justify-center mx-auto">
               <i data-lucide="search-x" class="w-6 h-6"></i>
@@ -572,7 +552,7 @@
           </div>
         </div>
 
-        <!-- ================= FORUM OBROLAN / RUANG DISKUSI ================= -->
+        <!-- FORUM OBROLAN -->
         <section id="forum-obrolan" class="grad-box overflow-hidden">
           <div class="p-5 sm:p-6 theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -601,12 +581,8 @@
             </div>
           </div>
 
-          <!-- Daftar Pesan Obrolan -->
-          <div id="chat-messages-list" class="p-5 sm:p-6 space-y-4 max-h-[420px] overflow-y-auto">
-            <!-- Pesan dirender JS -->
-          </div>
+          <div id="chat-messages-list" class="p-5 sm:p-6 space-y-4 max-h-[420px] overflow-y-auto"></div>
 
-          <!-- Form Kirim Pesan Baru -->
           <form onsubmit="handleSendChat(event)" class="p-5 sm:p-6 border-t space-y-3" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
@@ -626,2375 +602,1591 @@
                   class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
                 >
                   <option value="Pengunjung">Pengunjung</option>
-                  <option value="Pembaca">Pembaca</option>
-                  <option value="Rekan / Sahabat">Rekan / Sahabat</option>
+                  <option value="Rekan Guru">Rekan Guru</option>
+                  <option value="Pembaca Setia">Pembaca Setia</option>
+                  <option value="Kreator / Developer">Kreator / Developer</option>
                   <option value="Pemilik Web">Pemilik Web</option>
                 </select>
               </div>
             </div>
 
             <div>
-              <label for="chat-text" class="block text-xs font-semibold text-theme-muted mb-1">Pesan Obrolan</label>
-              <div class="flex flex-col sm:flex-row gap-2.5">
-                <input
-                  type="text"
-                  id="chat-text"
-                  required
-                  placeholder="Tulis sapaan atau komentar Anda di sini..."
-                  class="flex-1 px-3.5 py-2.5 text-sm rounded-xl theme-input"
-                />
-                <button
-                  type="submit"
-                  id="btn-send-chat"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl theme-btn-accent text-sm font-semibold cursor-pointer shrink-0"
-                >
-                  <i data-lucide="send" class="w-4 h-4"></i>
-                  <span>Kirim Pesan</span>
-                </button>
-              </div>
+              <label for="chat-message" class="block text-xs font-semibold text-theme-muted mb-1">Pesan atau Komentar</label>
+              <textarea
+                id="chat-message"
+                rows="2"
+                required
+                placeholder="Tulis sapaan, apresiasi cerpen/komik, atau diskusi..."
+                class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
+              ></textarea>
+            </div>
+
+            <div class="flex items-center justify-between gap-3">
+              <span class="text-[11px] text-theme-soft">
+                Tersimpan otomatis ke Google Sheets (tab <code>Obrolan</code>).
+              </span>
+              <button
+                type="submit"
+                id="btn-send-chat"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl theme-btn-primary text-xs sm:text-sm font-semibold cursor-pointer"
+              >
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Kirim Pesan</span>
+              </button>
             </div>
           </form>
         </section>
-
       </div>
 
-      <!-- KOLOM KANAN (4/12): IDENTITAS GLOBAL, ARSIP & TAG -->
-      <aside class="lg:col-span-4 space-y-6 lg:sticky lg:top-24">
-
-        <!-- Kartu Identitas Global -->
-        <div id="tentang-saya" class="grad-box p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-base text-theme-main flex items-center gap-2">
-              <i data-lucide="user-circle-2" class="w-5 h-5 text-theme-primary"></i>
-              Identitas Global &amp; Info Web
-            </h3>
-            <button onclick="openEditProfileModal()" class="text-xs text-theme-primary hover:underline font-semibold cursor-pointer">
-              Edit
-            </button>
-          </div>
-
-          <div class="p-4 rounded-xl theme-subtle space-y-2.5">
-            <div class="flex items-center gap-3">
-              <div id="sidebar-avatar-initials" class="w-10 h-10 rounded-xl theme-btn-primary font-display font-bold flex items-center justify-center text-sm shrink-0">
-                AM
-              </div>
-              <div>
-                <p id="sidebar-owner-name" class="font-bold text-sm text-theme-main">Abdul Manan</p>
-                <p id="sidebar-owner-role" class="text-xs text-theme-soft">Pendidik &amp; Pengembang Aplikasi Web</p>
-              </div>
-            </div>
-            <p id="sidebar-web-about" class="text-xs text-theme-muted leading-relaxed pt-1">
-              Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.
-            </p>
-          </div>
-
-          <div class="space-y-2 text-xs text-theme-muted">
-            <div class="flex items-center gap-2">
-              <i data-lucide="database" class="w-4 h-4 text-theme-primary"></i>
-              <span>Database: <strong class="text-theme-main">Google Sheets &amp; Drive</strong></span>
-            </div>
-            <div class="flex items-center gap-2">
-              <i data-lucide="sparkles" class="w-4 h-4 text-theme-primary"></i>
-              <span>Mendukung <strong>Cerpen Berkode HTML</strong> &amp; Audio</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Widget Arsip Bulanan -->
-        <div class="grad-box p-6 space-y-4">
-          <div class="flex items-center justify-between">
-            <h3 class="font-display font-bold text-base text-theme-main flex items-center gap-2">
-              <i data-lucide="archive" class="w-5 h-5 text-theme-primary"></i>
-              Arsip Postingan
-            </h3>
-            <span class="text-[11px] text-theme-soft">Pilih bulan</span>
-          </div>
-
-          <ul id="archive-list" class="space-y-1.5 text-sm">
-            <!-- Arsip dirender JS -->
-          </ul>
-        </div>
-
-        <!-- Widget Tag Populer -->
-        <div class="grad-box p-6 space-y-4">
-          <h3 class="font-display font-bold text-base text-theme-main flex items-center gap-2">
-            <i data-lucide="hash" class="w-5 h-5 text-theme-primary"></i>
-            Topik &amp; Tag Populer
+      <!-- SIDEBAR KANAN (4/12) -->
+      <aside class="lg:col-span-4 space-y-6">
+        <div class="grad-box p-5">
+          <h3 class="font-display font-bold text-base text-theme-main mb-3 flex items-center gap-2">
+            <i data-lucide="folder-kanban" class="w-4 h-4 text-theme-primary"></i>
+            Kategori Karya
           </h3>
-          <div id="tags-cloud" class="flex flex-wrap gap-2">
-            <!-- Tag dirender JS -->
-          </div>
+          <div id="sidebar-category-list" class="space-y-1.5 text-sm"></div>
         </div>
 
+        <div class="grad-box p-5">
+          <h3 class="font-display font-bold text-base text-theme-main mb-3 flex items-center gap-2">
+            <i data-lucide="calendar-days" class="w-4 h-4 text-theme-primary"></i>
+            Arsip Bulanan
+          </h3>
+          <div id="sidebar-archive-list" class="space-y-1.5 text-sm"></div>
+        </div>
+
+        <div class="grad-box p-5">
+          <h3 class="font-display font-bold text-base text-theme-main mb-3 flex items-center gap-2">
+            <i data-lucide="tags" class="w-4 h-4 text-theme-primary"></i>
+            Tag Populer
+          </h3>
+          <div id="sidebar-tags-list" class="flex flex-wrap gap-2"></div>
+        </div>
       </aside>
     </div>
   </main>
 
-  <!-- ================= FOOTER GLOBAL & TOMBOL MODE ADMIN TERSEMBUNYI ================= -->
+  <!-- ================= FOOTER ================= -->
   <footer class="mt-12 border-t" style="background-color: var(--bg-card); border-color: color-mix(in srgb, var(--primary) 18%, transparent);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b" style="border-color: color-mix(in srgb, var(--primary) 12%, transparent);">
-        <div class="space-y-2">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-white" style="background: linear-gradient(135deg, var(--grad-from), var(--grad-via));">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-            </div>
-            <span id="footer-web-title" class="font-display font-bold text-base text-theme-main">Ruang Kreatif &amp; Karya</span>
-          </div>
-          <p class="text-xs text-theme-muted leading-relaxed">
-            Portal pribadi modern terhubung langsung ke Google Sheets &amp; Google Drive untuk berbagi cerpen interaktif, aplikasi, artikel, komik, galeri media, dan forum diskusi.
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div>
+          <p class="font-display font-bold text-sm text-theme-main">
+            Ruang Kreatif &amp; Karya
+          </p>
+          <p class="text-xs text-theme-soft mt-0.5 italic">
+            developed by mandaniarkinarsih
           </p>
         </div>
 
-        <div class="space-y-2">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-theme-soft">Kategori Konten</h4>
-          <div class="grid grid-cols-2 gap-1.5 text-xs text-theme-muted">
-            <button onclick="selectCategory('cerita')" class="text-left hover:text-theme-primary cursor-pointer">Cerpen &amp; Bacaan</button>
-            <button onclick="selectCategory('aplikasi')" class="text-left hover:text-theme-primary cursor-pointer">Karya Aplikasi</button>
-            <button onclick="selectCategory('artikel')" class="text-left hover:text-theme-primary cursor-pointer">Artikel &amp; Catatan</button>
-            <button onclick="selectCategory('komik')" class="text-left hover:text-theme-primary cursor-pointer">Komik Multi-Halaman</button>
-            <button onclick="selectCategory('media')" class="text-left hover:text-theme-primary cursor-pointer">Foto &amp; Video</button>
-            <a href="#forum-obrolan" class="hover:text-theme-primary">Forum Obrolan</a>
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-theme-soft">Penyimpanan &amp; Keamanan</h4>
-          <p class="text-xs text-theme-muted leading-relaxed">
-            Terhubung dengan <strong>Google Apps Script Web App</strong>. Unggahan file otomatis masuk ke Google Drive, dan fitur kelola/hapus konten dilindungi Sandi Admin.
-          </p>
-        </div>
-      </div>
-
-      <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-theme-soft">
-        <p>developed by mandaniarkinarsih &bull; &copy; 2026 <span id="footer-copyright-name">Ruang Kreatif &amp; Karya</span></p>
-        <div class="flex items-center gap-3">
-          <span>Google Sheets + Drive &bull; v3.1</span>
-          <!-- Tombol Tersembunyi untuk Mengaktifkan/Menonaktifkan Mode Hapus Admin -->
+        <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs">
           <button
-            id="footer-admin-toggle"
-            onclick="toggleAdminModePrompt()"
-            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg opacity-45 hover:opacity-100 theme-subtle text-theme-muted transition-opacity cursor-pointer"
-            title="Mode Kelola Admin (Sandi Diperlukan)"
+            onclick="openAdminModal()"
+            id="btn-admin-toggle"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-subtle text-theme-main font-semibold hover:opacity-90 cursor-pointer"
           >
-            <i data-lucide="key-round" class="w-3 h-3"></i>
-            <span id="footer-admin-label">Kelola</span>
+            <i data-lucide="lock" class="w-3.5 h-3.5 text-theme-primary"></i>
+            <span id="admin-btn-label">Mode Admin</span>
+          </button>
+          <button
+            onclick="syncFromGoogleSheets(true)"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl theme-subtle text-theme-primary font-semibold hover:opacity-90 cursor-pointer"
+          >
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            <span>Sinkronisasi Sheets</span>
           </button>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- ================= MODAL 1: MODE BACA / CERPEN INTERAKTIF (<iframe srcdoc="...">) / KOMIK / MEDIA ================= -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div id="reader-modal-box" class="grad-box max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-4 sm:px-5 py-3.5 theme-subtle flex items-center justify-between gap-3 shrink-0 flex-wrap">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold theme-badge">Kategori</span>
-          <span id="modal-interactive-pill" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 items-center gap-1">
-            <i data-lucide="sparkles" class="w-3 h-3"></i> Cerpen HTML Terisolasi
-          </span>
-          <span id="modal-date-text" class="text-xs text-theme-soft">Tanggal</span>
+  <!-- ================= MODAL 1: POSTING BARU (CERPEN HTML, KOMIK HTML/URL, TEKS, LINK) ================= -->
+  <div id="create-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs overflow-y-auto">
+    <div class="grad-box w-full max-w-3xl p-6 sm:p-7 my-8 animate-fade-in max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-4 border-b" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
+        <div>
+          <h3 class="font-display font-bold text-lg sm:text-xl text-theme-main">Terbitkan Karya / Postingan Baru</h3>
+          <p class="text-xs text-theme-soft mt-0.5">Cerpen &amp; Komik mendukung kode HTML utuh (tampil mandiri via <code>&lt;iframe srcdoc&gt;</code>) maupun tautan eksternal.</p>
+        </div>
+        <button onclick="closeCreateModal()" class="p-2 rounded-xl theme-subtle text-theme-muted hover:text-theme-main cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleCreatePost(event)" class="mt-5 space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="post-title" class="block text-xs font-semibold text-theme-muted mb-1">Judul Karya / Postingan *</label>
+            <input type="text" id="post-title" required placeholder="Contoh: Senja di Beranda Kayu" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
+          </div>
+          <div>
+            <label for="post-category" class="block text-xs font-semibold text-theme-muted mb-1">Kategori *</label>
+            <select id="post-category" onchange="handleCategoryChange()" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input">
+              <option value="cerita">Cerpen &amp; Bacaan</option>
+              <option value="komik">Komik</option>
+              <option value="aplikasi">Karya Aplikasi</option>
+              <option value="artikel">Artikel</option>
+              <option value="media">Foto &amp; Video</option>
+            </select>
+          </div>
         </div>
 
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <!-- Tombol Buka Cerpen HTML di Tab Baru -->
-          <button
-            id="btn-open-html-tab"
-            onclick="openCurrentHtmlInNewTab()"
-            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold theme-subtle text-theme-primary hover:opacity-85 cursor-pointer"
-            title="Buka Cerpen HTML di Tab Baru"
-          >
-            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-            <span>Buka di Tab Baru</span>
-          </button>
+        <!-- Mode Penyajian Konten (Fleksibel untuk Cerpen, Komik, dll.) -->
+        <div class="p-3.5 rounded-xl theme-subtle space-y-2.5">
+          <label class="block text-xs font-bold text-theme-main">Mode Penyajian Konten</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+            <label class="flex items-center gap-2 p-2.5 rounded-xl cursor-pointer border" style="background-color: var(--bg-card); border-color: color-mix(in srgb, var(--primary) 20%, transparent);">
+              <input type="radio" name="storyMode" value="html" checked onchange="handleStoryModeChange()" class="accent-sky-600" />
+              <span class="font-semibold text-theme-main">Kode HTML (Tampil Langsung)</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl cursor-pointer border" style="background-color: var(--bg-card); border-color: color-mix(in srgb, var(--primary) 20%, transparent);">
+              <input type="radio" name="storyMode" value="text" onchange="handleStoryModeChange()" class="accent-sky-600" />
+              <span class="font-semibold text-theme-main">Teks Biasa</span>
+            </label>
+            <label class="flex items-center gap-2 p-2.5 rounded-xl cursor-pointer border" style="background-color: var(--bg-card); border-color: color-mix(in srgb, var(--primary) 20%, transparent);">
+              <input type="radio" name="storyMode" value="link" onchange="handleStoryModeChange()" class="accent-sky-600" />
+              <span class="font-semibold text-theme-main">Tautan / URL Eksternal</span>
+            </label>
+          </div>
+          <p id="mode-helper-text" class="text-[11px] text-theme-muted">
+            Tempelkan kode HTML utuh (<code>&lt;!DOCTYPE html&gt;...</code> atau blok <code>&lt;style&gt;</code> &amp; HTML). Saat dibuka pembaca, otomatis dirender di dalam <code>&lt;iframe srcdoc&gt;</code> terisolasi.
+          </p>
+        </div>
 
-          <!-- Tombol Fullscreen Reader (muncul khusus saat membaca cerpen berkode HTML) -->
-          <button
-            id="btn-toggle-fullscreen-reader"
-            onclick="toggleFullscreenReader()"
-            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold theme-badge hover:opacity-85 cursor-pointer"
-            title="Perbesar Tampilan Baca Layar Penuh"
-          >
-            <i data-lucide="maximize-2" id="fullscreen-reader-icon" class="w-3.5 h-3.5"></i>
-            <span id="fullscreen-reader-label">Layar Penuh</span>
-          </button>
+        <!-- Kolom Isi / Kode HTML / Teks -->
+        <div id="content-field-wrapper">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="post-content-label" for="post-content" class="block text-xs font-semibold text-theme-muted">
+              Kode HTML Cerpen / Komik atau Isi Teks *
+            </label>
+            <button
+              type="button"
+              id="btn-toggle-live-preview"
+              onclick="toggleLiveHtmlPreview()"
+              class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg theme-badge text-[11px] font-semibold cursor-pointer"
+            >
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span id="live-preview-btn-text">Pratinjau HTML</span>
+            </button>
+          </div>
+          <textarea
+            id="post-content"
+            rows="8"
+            required
+            placeholder="Tempelkan kode HTML lengkap (<!DOCTYPE html> ... </html>) atau tulis teks cerita/catatan..."
+            class="w-full px-3.5 py-2.5 text-xs sm:text-sm font-mono rounded-xl theme-input"
+          ></textarea>
 
-          <button onclick="closeReaderModal()" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer" title="Tutup">
+          <!-- Area Pratinjau Langsung HTML sebelum Terbit -->
+          <div id="live-html-preview-box" class="hidden mt-3 p-3 rounded-xl theme-subtle space-y-2">
+            <div class="flex items-center justify-between text-xs font-semibold text-theme-primary">
+              <span>Pratinjau Bingkai Terisolasi (&lt;iframe srcdoc&gt;)</span>
+              <button type="button" onclick="toggleLiveHtmlPreview()" class="text-theme-soft hover:text-theme-main cursor-pointer">Tutup</button>
+            </div>
+            <div id="live-html-preview-mount"></div>
+          </div>
+        </div>
+
+        <!-- Kolom URL / Tautan Eksternal -->
+        <div>
+          <label for="post-url" class="block text-xs font-semibold text-theme-muted mb-1">
+            URL / Tautan Eksternal (Opsional untuk Cerpen/Komik HTML, Wajib jika mode Tautan / URL)
+          </label>
+          <input
+            type="url"
+            id="post-url"
+            placeholder="https://... (tautan aplikasi, gambar komik milik sendiri, atau halaman cerita)"
+            class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
+          />
+        </div>
+
+        <!-- Unggah Media ke Google Drive (Opsional) -->
+        <div class="p-3.5 rounded-xl theme-subtle space-y-2">
+          <label class="block text-xs font-semibold text-theme-main">Unggah Gambar / Media Pendukung ke Google Drive (Opsional)</label>
+          <div class="flex flex-wrap items-center gap-2">
+            <input type="file" id="media-file-input" accept="image/*,video/*,.html,.htm" class="text-xs text-theme-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:opacity-90 cursor-pointer" />
+            <button type="button" onclick="handleUploadMediaToDrive()" id="btn-upload-media" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg theme-btn-accent text-xs font-semibold cursor-pointer">
+              <i data-lucide="upload-cloud" class="w-3.5 h-3.5"></i>
+              <span>Unggah ke Drive</span>
+            </button>
+          </div>
+          <p id="media-upload-status" class="text-[11px] text-theme-soft">Jika mengunggah file <code>.html</code>, isinya juga bisa otomatis dimuat ke kolom Kode HTML di atas.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="post-tags" class="block text-xs font-semibold text-theme-muted mb-1">Tag (pisahkan dengan koma)</label>
+            <input type="text" id="post-tags" placeholder="cerpen, komik, html, inspirasi" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
+          </div>
+          <div>
+            <label for="post-author" class="block text-xs font-semibold text-theme-muted mb-1">Penulis</label>
+            <input type="text" id="post-author" value="Abdul Manan" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t flex items-center justify-end gap-2.5" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
+          <button type="button" onclick="closeCreateModal()" class="px-4 py-2 rounded-xl theme-subtle text-xs sm:text-sm font-semibold text-theme-muted cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" id="btn-submit-post" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl theme-btn-primary text-xs sm:text-sm font-semibold cursor-pointer">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span>Terbitkan Postingan</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= MODAL 2: BACA DETAIL POSTINGAN (<iframe srcdoc="...">) ================= -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-4 bg-slate-950/70 backdrop-blur-xs overflow-y-auto">
+    <div id="detail-modal-card" class="grad-box w-full max-w-5xl p-5 sm:p-7 my-4 animate-fade-in max-h-[94vh] flex flex-col overflow-hidden">
+      <div class="flex items-start justify-between gap-3 pb-4 border-b shrink-0" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span id="detail-category-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-badge"></span>
+            <span id="detail-date-text" class="text-xs text-theme-soft"></span>
+            <span id="detail-author-text" class="text-xs font-medium text-theme-muted"></span>
+          </div>
+          <h3 id="detail-title" class="font-display font-bold text-lg sm:text-2xl text-theme-main leading-snug"></h3>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            id="btn-toggle-fullscreen"
+            onclick="toggleReaderFullscreen()"
+            class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl theme-subtle text-xs font-semibold text-theme-primary hover:opacity-85 cursor-pointer"
+            title="Layar Penuh"
+          >
+            <i data-lucide="maximize-2" id="fullscreen-icon" class="w-4 h-4"></i>
+            <span id="fullscreen-label" class="hidden sm:inline">Layar Penuh</span>
+          </button>
+          <button onclick="closeDetailModal()" class="p-2 rounded-xl theme-subtle text-theme-muted hover:text-theme-main cursor-pointer" title="Tutup">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
       </div>
 
-      <div id="reader-modal-body" class="p-4 sm:p-7 overflow-y-auto flex-1 space-y-5">
-        <!-- Konten dinamis -->
-      </div>
+      <!-- Area Konten Detail (Diisi Perender <iframe srcdoc="..."> atau Teks/Media) -->
+      <div id="detail-body" class="mt-4 flex-1 overflow-y-auto pr-0.5 space-y-4"></div>
 
-      <div class="px-5 py-3 theme-subtle flex items-center justify-between gap-3 shrink-0">
-        <div id="modal-tags-list" class="flex flex-wrap gap-1.5"></div>
-        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer shrink-0">
-          Tutup
-        </button>
+      <div id="detail-footer" class="mt-4 pt-3 border-t flex flex-wrap items-center justify-between gap-3 shrink-0" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
+        <div id="detail-tags" class="flex flex-wrap gap-1.5"></div>
+        <div id="detail-actions" class="flex items-center gap-2"></div>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 2: + POSTING BARU (3 MODE CERITA + PRATINJAU HTML + UNGGAH FILE) ================= -->
-  <div id="create-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="grad-box max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between shrink-0">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg theme-btn-primary flex items-center justify-center">
-            <i data-lucide="pen-square" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-base text-theme-main">Terbitkan Karya / Postingan Baru</h3>
-            <p class="text-[11px] text-theme-soft">Cerpen HTML Interaktif, Teks Biasa, Tautan Novel &amp; Unggah Media</p>
-          </div>
-        </div>
-        <button onclick="closeModal('create-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- ================= MODAL 3: MODE ADMIN ================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="grad-box w-full max-w-md p-6 animate-fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-theme-main">Mode Admin</h3>
+        <button onclick="closeAdminModal()" class="p-1.5 rounded-xl theme-subtle text-theme-muted cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-
-      <form onsubmit="handleCreatePost(event)" class="p-6 overflow-y-auto space-y-4">
-        <!-- PIN Admin Wajib -->
-        <div class="p-3.5 rounded-xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-2 text-xs font-semibold text-theme-main">
-            <i data-lucide="lock" class="w-4 h-4 text-theme-primary shrink-0"></i>
-            <span>Sandi / PIN Admin (Wajib):</span>
-          </div>
-          <input
-            type="password"
-            id="post-admin-pin"
-            required
-            placeholder="Masukkan Sandi Admin..."
-            class="sm:w-52 px-3.5 py-2 text-sm rounded-xl theme-input"
-          />
-        </div>
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Kategori Konten</label>
-            <select id="post-category" onchange="updateFormFieldsByCategory()" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input">
-              <option value="cerita">Cerpen / Cerita &amp; Novel</option>
-              <option value="artikel">Artikel / Catatan</option>
-              <option value="komik">Komik (Single / Multi-Halaman)</option>
-              <option value="media">Foto / Video Singkat</option>
-              <option value="aplikasi">Karya Aplikasi</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Tag (Pisahkan dengan koma)</label>
-            <input
-              type="text"
-              id="post-tags"
-              placeholder="cerpen, interaktif, fiksi"
-              class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
-            />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Karya / Postingan</label>
-          <input
-            type="text"
-            id="post-title"
-            required
-            placeholder="Masukkan judul cerpen, novel, komik, atau karya..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
-          />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Sinopsis / Ringkasan Singkat (Tampil di Kartu Depan)</label>
-          <input
-            type="text"
-            id="post-excerpt"
-            required
-            placeholder="Sinopsis menarik 1-2 kalimat yang tampil di kartu halaman utama..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
-          />
-        </div>
-
-        <!-- PEMILIH 3 MODE PENYAJIAN CERITA / KONTEN -->
-        <div id="story-mode-selector-box" class="p-4 rounded-2xl theme-subtle space-y-3">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="text-xs font-bold text-theme-main flex items-center gap-1.5">
-              <i data-lucide="layout-template" class="w-4 h-4 text-theme-primary"></i>
-              Mode Penyajian Cerita / Konten:
-            </span>
-            <div class="inline-flex flex-wrap rounded-xl p-1 gap-1" style="background-color: var(--bg-card);">
-              <button type="button" onclick="setStoryContentMode('html')" id="mode-btn-html" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer">
-                Kode HTML Interaktif
-              </button>
-              <button type="button" onclick="setStoryContentMode('text')" id="mode-btn-text" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
-                Teks Biasa
-              </button>
-              <button type="button" onclick="setStoryContentMode('external')" id="mode-btn-external" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
-                Tautan Eksternal
-              </button>
-            </div>
-          </div>
-
-          <p id="story-mode-hint" class="text-[11px] text-theme-muted leading-relaxed">
-            <strong>Mode Kode HTML Interaktif:</strong> Tempelkan kode HTML cerpen utuh (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code>, atau blok HTML). Cerpen dirender terisolasi di dalam <code>&lt;iframe srcdoc&gt;</code> tanpa bentrok dengan tema web utama.
-          </p>
-        </div>
-
-        <!-- AREA INPUT KONTEN UTAMA -->
-        <div id="post-content-wrapper" class="space-y-2">
-          <div class="flex items-center justify-between flex-wrap gap-2">
-            <label id="post-content-label" class="block text-xs font-semibold text-theme-muted">Kode HTML Cerpen Interaktif</label>
-            <div class="flex items-center gap-2">
-              <button
-                type="button"
-                id="btn-toggle-inline-preview"
-                onclick="toggleInlineHtmlPreview()"
-                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold theme-badge hover:opacity-85 cursor-pointer"
-              >
-                <i data-lucide="split-square-horizontal" class="w-3.5 h-3.5"></i>
-                <span id="inline-preview-btn-label">Pratinjau Langsung</span>
-              </button>
-              <button
-                type="button"
-                id="btn-preview-html-code"
-                onclick="previewDraftHtmlStory()"
-                class="inline-flex items-center gap-1 text-[11px] font-bold text-theme-primary hover:underline cursor-pointer"
-              >
-                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
-                <span>Buka di Modal Baca</span>
-              </button>
-            </div>
-          </div>
-
-          <textarea
-            id="post-content"
-            rows="6"
-            placeholder="Tempelkan kode <!DOCTYPE html>... atau blok HTML cerpen Anda di sini..."
-            class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl theme-input font-mono"
-          ></textarea>
-
-          <!-- Panel Pratinjau Langsung di Dalam Form -->
-          <div id="inline-html-preview-panel" class="hidden rounded-2xl overflow-hidden border" style="border-color: color-mix(in srgb, var(--primary) 25%, transparent);">
-            <div class="px-3.5 py-2 theme-subtle flex items-center justify-between text-[11px]">
-              <span class="font-bold text-theme-main flex items-center gap-1.5">
-                <i data-lucide="eye" class="w-3.5 h-3.5 text-theme-primary"></i>
-                Pratinjau Langsung (&lt;iframe srcdoc&gt;)
-              </span>
-              <button type="button" onclick="toggleInlineHtmlPreview(false)" class="text-theme-soft hover:text-theme-primary cursor-pointer">
-                Sembunyikan
-              </button>
-            </div>
-            <iframe
-              id="inline-draft-preview-iframe"
-              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
-              class="w-full border-0 block bg-white"
-              style="min-height: 360px; height: 42vh;"
-              title="Pratinjau Cerpen HTML"
-            ></iframe>
-          </div>
-
-          <p id="html-char-counter" class="text-[11px] text-theme-soft flex items-center justify-between gap-2">
-            <span>Tips: Pastikan di bawah ~48.000 karakter bila disimpan langsung ke satu sel Google Sheets.</span>
-            <span id="char-count-num">0 karakter</span>
-          </p>
-        </div>
-
-        <!-- AREA TAUTAN EKSTERNAL (NOVEL / CERITA PANJANG / DEMO APLIKASI) -->
-        <div id="external-link-wrapper" class="p-4 rounded-2xl theme-subtle space-y-2">
-          <label id="post-app-url-label" class="block text-xs font-bold text-theme-main flex items-center gap-1.5">
-            <i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i>
-            <span>Tautan Eksternal (Opsional — untuk Novel / Cerita Panjang / Aplikasi)</span>
-          </label>
-          <input
-            type="url"
-            id="post-app-url"
-            placeholder="https://... (Tautan bab novel panjang, halaman cerita eksternal, atau demo aplikasi)"
-            class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
-          />
-          <p class="text-[11px] text-theme-soft">
-            Cocok untuk novel berseri atau cerita panjang eksternal agar pengunjung tidak merasa tersesat saat mencari kelanjutan bab.
-          </p>
-        </div>
-
-        <!-- BAGIAN UNGGAH FILE LANGSUNG DARI PERANGKAT (KE GOOGLE DRIVE) -->
-        <div class="p-4 rounded-2xl theme-subtle space-y-3">
-          <div class="flex items-center justify-between">
-            <label class="text-xs font-bold text-theme-main flex items-center gap-1.5">
-              <i data-lucide="upload-cloud" class="w-4 h-4 text-theme-primary"></i>
-              <span id="upload-section-title">Sampul / Gambar / Video / Halaman Komik (Opsional)</span>
-            </label>
-            <span class="text-[11px] text-theme-soft">Otomatis ke Google Drive</span>
-          </div>
-
-          <div>
-            <input
-              type="file"
-              id="post-file-input"
-              multiple
-              accept="image/*,video/*"
-              onchange="handleFileSelection(event)"
-              class="block w-full text-xs text-theme-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-700 cursor-pointer"
-            />
-            <p id="upload-helper-text" class="text-[11px] text-theme-soft mt-1.5">
-              Pilih foto sampul, ilustrasi, video singkat, atau pilih banyak gambar sekaligus untuk <strong>Komik</strong>.
-            </p>
-          </div>
-
-          <div id="file-preview-box" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
-
-          <div>
-            <label class="block text-[11px] font-semibold text-theme-muted mb-1">Atau Tempel URL Media (Pisahkan dengan koma jika banyak halaman)</label>
-            <input
-              type="text"
-              id="post-media-url"
-              placeholder="https://... (Otomatis terisi jika mengunggah file di atas)"
-              class="w-full px-3.5 py-2 text-xs rounded-xl theme-input"
-            />
-          </div>
-        </div>
-
-        <div class="pt-2 flex items-center justify-end gap-2.5 border-t" style="border-color: color-mix(in srgb, var(--primary) 15%, transparent);">
-          <button type="button" onclick="closeModal('create-modal')" class="px-4 py-2.5 rounded-xl theme-subtle text-theme-muted text-xs font-semibold cursor-pointer">
-            Batal
-          </button>
-          <button type="submit" id="btn-submit-post" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-            <span id="btn-submit-post-text">Simpan &amp; Terbitkan</span>
-          </button>
+      <p id="admin-modal-desc" class="text-xs sm:text-sm text-theme-muted">
+        Masukkan Sandi / PIN Admin untuk mengaktifkan tombol hapus postingan dan pesan obrolan.
+      </p>
+      <form onsubmit="handleAdminPinSubmit(event)" class="space-y-3">
+        <input type="password" id="admin-pin-input" required placeholder="Masukkan PIN Admin..." class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeAdminModal()" class="px-4 py-2 rounded-xl theme-subtle text-xs font-semibold text-theme-muted cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">Aktifkan Mode Admin</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ================= MODAL 3: LOG KUNJUNGAN LENGKAP ================= -->
-  <div id="visit-log-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="grad-box max-w-2xl w-full max-h-[85vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-8 h-8 rounded-lg theme-badge flex items-center justify-center">
-            <i data-lucide="history" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 class="font-display font-bold text-base text-theme-main">Riwayat Log Kunjungan (Google Sheets)</h3>
-            <p class="text-[11px] text-theme-soft">Aktivitas kunjungan terbaru yang tercatat</p>
-          </div>
-        </div>
-        <button onclick="closeModal('visit-log-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- ================= MODAL 4: UBAH IDENTITAS WEB ================= -->
+  <div id="profile-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="grad-box w-full max-w-lg p-6 animate-fade-in space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-display font-bold text-lg text-theme-main">Ubah Identitas Web</h3>
+        <button onclick="closeEditProfileModal()" class="p-1.5 rounded-xl theme-subtle text-theme-muted cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-
-      <div class="p-6 overflow-y-auto">
-        <div class="overflow-x-auto rounded-xl theme-subtle">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b text-theme-main" style="border-color: color-mix(in srgb, var(--primary) 18%, transparent);">
-                <th class="py-3 px-4 font-bold">Waktu Kunjungan</th>
-                <th class="py-3 px-4 font-bold">Perangkat / Browser</th>
-                <th class="py-3 px-4 font-bold">Halaman</th>
-              </tr>
-            </thead>
-            <tbody id="visit-log-table-body" class="divide-y" style="border-color: color-mix(in srgb, var(--primary) 10%, transparent);"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="px-6 py-3.5 theme-subtle flex items-center justify-between">
-        <span class="text-[11px] text-theme-soft">Tercatat otomatis 1x per sesi kunjungan browser.</span>
-        <button onclick="closeModal('visit-log-modal')" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- ================= MODAL 4: UBAH IDENTITAS WEB (TERPROTEKSI PIN ADMIN) ================= -->
-  <div id="edit-profile-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="grad-box max-w-lg w-full overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between">
+      <form onsubmit="handleSaveProfile(event)" class="space-y-3">
         <div>
-          <h3 class="font-display font-bold text-base text-theme-main">Ubah Identitas Global Web</h3>
-          <p class="text-[11px] text-theme-soft">Tersimpan permanen ke tab <strong>Identitas</strong> Google Sheets</p>
-        </div>
-        <button onclick="closeModal('edit-profile-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
-      </div>
-      <form onsubmit="handleSaveProfile(event)" class="p-6 space-y-3.5">
-        <div class="p-3 rounded-xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span class="text-xs font-semibold text-theme-main flex items-center gap-1.5">
-            <i data-lucide="lock" class="w-4 h-4 text-theme-primary"></i> Sandi Admin:
-          </span>
-          <input type="password" id="identity-admin-pin" required placeholder="Masukkan Sandi Admin..." class="sm:w-48 px-3 py-1.5 text-sm rounded-xl theme-input" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Utama Web</label>
-          <input type="text" id="input-web-title" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Web</label>
+          <input type="text" id="profile-web-title" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Tagline / Subjudul</label>
-          <input type="text" id="input-web-tagline" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
-        </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Nama Pemilik</label>
-            <input type="text" id="input-owner-name" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Peran / Profesi</label>
-            <input type="text" id="input-owner-role" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
-          </div>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Subjudul Header</label>
+          <input type="text" id="profile-web-subtitle" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Deskripsi Global &amp; Bio</label>
-          <textarea id="input-owner-bio" rows="3" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"></textarea>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Badge Pemilik / Peran</label>
+          <input type="text" id="profile-owner-badge" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
         </div>
-        <div class="pt-2 flex justify-end gap-2">
-          <button type="button" onclick="closeModal('edit-profile-modal')" class="px-4 py-2 rounded-xl theme-subtle text-theme-muted text-xs font-semibold cursor-pointer">Batal</button>
-          <button type="submit" id="btn-save-identity" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="save" class="w-3.5 h-3.5"></i>
-            <span>Simpan Perubahan</span>
-          </button>
+        <div>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Deskripsi Hero</label>
+          <textarea id="profile-hero-desc" rows="3" class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"></textarea>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="closeEditProfileModal()" class="px-4 py-2 rounded-xl theme-subtle text-xs font-semibold text-theme-muted cursor-pointer">Batal</button>
+          <button type="submit" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">Simpan Identitas</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ================= MODAL 5: KONFIRMASI ADMIN / HAPUS KONTEN BER-SANDI ================= -->
-  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="grad-box max-w-md w-full overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 flex items-center justify-center">
-            <i data-lucide="shield-check" class="w-4 h-4"></i>
-          </div>
-          <div>
-            <h3 id="admin-modal-title" class="font-display font-bold text-sm text-theme-main">Verifikasi Sandi Admin</h3>
-            <p id="admin-modal-subtitle" class="text-[11px] text-theme-soft">Masukkan sandi admin untuk melanjutkan</p>
-          </div>
-        </div>
-        <button onclick="closeModal('admin-auth-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
+  <!-- ================= MODAL 5: LOG KUNJUNGAN ================= -->
+  <div id="visit-log-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+    <div class="grad-box w-full max-w-2xl p-6 animate-fade-in max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between pb-3 border-b shrink-0" style="border-color: color-mix(in srgb, var(--primary) 16%, transparent);">
+        <h3 class="font-display font-bold text-lg text-theme-main">Log Kunjungan Terbaru</h3>
+        <button onclick="closeVisitLogModal()" class="p-1.5 rounded-xl theme-subtle text-theme-muted cursor-pointer">
+          <i data-lucide="x" class="w-4 h-4"></i>
         </button>
       </div>
-
-      <form onsubmit="handleAdminModalSubmit(event)" class="p-6 space-y-4">
-        <p id="admin-modal-desc" class="text-xs text-theme-muted leading-relaxed">
-          Masukkan Sandi Admin yang terdaftar di Google Apps Script untuk mengaktifkan tombol kelola/hapus konten.
-        </p>
-        <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Sandi / PIN Admin</label>
-          <input
-            type="password"
-            id="admin-modal-pin-input"
-            required
-            placeholder="Ketik Sandi Admin..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
-          />
-        </div>
-        <div class="flex justify-end gap-2 pt-1">
-          <button type="button" onclick="closeModal('admin-auth-modal')" class="px-4 py-2 rounded-xl theme-subtle text-theme-muted text-xs font-semibold cursor-pointer">
-            Batal
-          </button>
-          <button type="submit" id="admin-modal-submit-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
-            Konfirmasi
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= JAVASCRIPT & INTEGRASI GOOGLE APPS SCRIPT ================= -->
-  <script>
-    /**
-     * Ganti nilai APPS_SCRIPT_URL di bawah ini dengan URL Web App Google Apps Script Anda
-     * (akhiran `/exec`) jika ingin menghubungkan ke spreadsheet/drive milik Anda sendiri.
-     */
-    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzT9M0_XLOFklesZZcG1bBuDym-zX02AttgJiyC2olKeQdgJNLa5TfjifdAHNGAxqrv/exec';
-
-    // Contoh Cerpen Berkode HTML Interaktif ("Yang Datang dari Obrolan Sore") sebagai panduan awal
-    const sampleHtmlCerpen = `<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Yang Datang dari Obrolan Sore — Cerpen Inspiratif</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"><\/script>
-  <style>
-    :root {
-      --bg-page: #FAF6F0;
-      --bg-surface: #FFFDF9;
-      --bg-subtle: #F2EAE0;
-      --text-main: #2C241E;
-      --text-muted: #695546;
-      --accent-coffee: #8C583A;
-      --accent-amber: #C48B5A;
-      --border-soft: rgba(140, 88, 58, 0.16);
-      --story-font-size: 1.08rem;
-      --story-line-height: 1.9;
-    }
-    html.night-mode {
-      --bg-page: #171310;
-      --bg-surface: #201A16;
-      --bg-subtle: #2A221C;
-      --text-main: #EFE7DD;
-      --text-muted: #B9A795;
-      --accent-coffee: #C48B5A;
-      --accent-amber: #D8A272;
-      --border-soft: rgba(196, 139, 90, 0.22);
-    }
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
-      transition: background-color 0.3s ease, color 0.3s ease;
-    }
-    .story-prose p {
-      font-family: 'Lora', Georgia, serif;
-      font-size: var(--story-font-size);
-      line-height: var(--story-line-height);
-      color: var(--text-main);
-      margin-bottom: 1.25rem;
-    }
-    .story-prose .lead-paragraph::first-letter {
-      font-family: 'Playfair Display', Georgia, serif;
-      float: left;
-      font-size: 3.25rem;
-      line-height: 0.9;
-      padding-top: 0.18rem;
-      padding-right: 0.6rem;
-      font-weight: 700;
-      color: var(--accent-coffee);
-    }
-    .pull-quote {
-      background-color: var(--bg-subtle);
-      border-left: 3.5px solid var(--accent-amber);
-      border-radius: 0 1rem 1rem 0;
-    }
-  </style>
-</head>
-<body class="min-h-screen p-4 sm:p-8">
-  <div class="max-w-3xl mx-auto rounded-3xl border p-6 sm:p-10 shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
-    <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b" style="border-color: var(--border-soft);">
-      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background-color: var(--bg-subtle); color: var(--accent-coffee);">Cerpen Interaktif</span>
-      <div class="flex items-center gap-2">
-        <button type="button" id="fontSmaller" class="px-2.5 py-1 rounded-lg text-xs font-bold border" style="border-color: var(--border-soft);">A-</button>
-        <button type="button" id="fontLarger" class="px-2.5 py-1 rounded-lg text-xs font-bold border" style="border-color: var(--border-soft);">A+</button>
-        <button type="button" id="toggleNight" class="px-3 py-1 rounded-lg text-xs font-semibold border" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">Mode Malam</button>
-      </div>
-    </div>
-
-    <header class="text-center mb-8">
-      <h1 class="text-2xl sm:text-4xl font-bold mb-2" style="font-family: 'Playfair Display', Georgia, serif;">Yang Datang dari Obrolan Sore</h1>
-      <p class="italic text-sm sm:text-base" style="color: var(--text-muted); font-family: 'Lora', Georgia, serif;">Tentang kopi sore di beranda kayu, keinginan lama yang tertunda, dan sahabat yang membuka cara pandang baru.</p>
-    </header>
-
-    <div class="story-prose">
-      <p class="lead-paragraph">Pagi di pinggiran kota kecil itu selalu dimulai dengan suara yang sama: deru kendaraan yang melintas pelan, kicau burung di pepohonan, dan aroma kopi tubruk hangat di atas meja kayu beranda. Di balik meja itulah Raka sering duduk menatap layar laptopnya.</p>
-      <p>Sebagai pendidik sekaligus pengelola administrasi sekolah, hari-hari Raka dipenuhi banyak urusan. Namun ada satu keinginan lama yang terus berputar di kepalanya: membuat aplikasi sederhana sendiri yang membantu pekerjaan sehari-hari dan membuat belajar lebih hidup.</p>
-      <blockquote class="pull-quote my-6 px-4 py-3">
-        <p class="italic !mb-1" style="color: var(--text-main);">&ldquo;Alatnya sudah ada di depan mata, tapi kita baru sadar manfaatnya pas lihat cara pakainya dari sudut pandang berbeda.&rdquo;</p>
-        <footer class="text-xs font-semibold uppercase" style="color: var(--accent-coffee);">— Obrolan sore Raka &amp; Bima</footer>
-      </blockquote>
-      <p>Sore itu, obrolan ringan bersama sahabat lamanya membuka cara pandang baru. Raka mulai berdiskusi langkah demi langkah, menyusun ide sedikit demi sedikit, dan merasakan bahwa memulai tidak selalu harus menakutkan.</p>
-      <p class="text-xs pt-4 border-t" style="color: var(--text-muted); border-color: var(--border-soft);">developed by mandaniarkinarsih</p>
+      <div id="visit-log-content" class="mt-4 overflow-y-auto space-y-2 text-xs"></div>
     </div>
   </div>
 
   <script>
     (function () {
-      let scale = 1.08;
-      const root = document.documentElement;
-      const nightBtn = document.getElementById('toggleNight');
-      const smallerBtn = document.getElementById('fontSmaller');
-      const largerBtn = document.getElementById('fontLarger');
+      'use strict';
 
-      if (nightBtn) {
-        nightBtn.addEventListener('click', function () {
-          root.classList.toggle('night-mode');
-          const active = root.classList.contains('night-mode');
-          nightBtn.textContent = active ? 'Mode Siang' : 'Mode Malam';
-        });
-      }
-      if (smallerBtn) {
-        smallerBtn.addEventListener('click', function () {
-          scale = Math.max(0.92, +(scale - 0.06).toFixed(2));
-          root.style.setProperty('--story-font-size', scale + 'rem');
-        });
-      }
-      if (largerBtn) {
-        largerBtn.addEventListener('click', function () {
-          scale = Math.min(1.36, +(scale + 0.06).toFixed(2));
-          root.style.setProperty('--story-font-size', scale + 'rem');
-        });
-      }
-    })();
-  <\/script>
-</body>
-</html>`;
+      // ================= KONFIGURASI GOOGLE APPS SCRIPT =================
+      // Jika URL Web App GAS milikmu sudah ada, tempelkan di bawah ini.
+      const APPS_SCRIPT_URL = window.APPS_SCRIPT_URL || "";
 
-    const fallbackStarterPosts = [
-      {
-        id: 'STARTER-1',
-        category: 'cerita',
-        title: 'Yang Datang dari Obrolan Sore (Cerpen HTML Terisolasi)',
-        excerpt: 'Cerpen interaktif berformat dokumen HTML utuh yang dirender di dalam <iframe srcdoc="..."> agar gaya, font, dan mode malamnya tidak bentrok dengan web utama.',
-        content: sampleHtmlCerpen,
-        date: 'Panduan Awal',
-        archive: 'Desember 2026',
-        tags: ['cerpen', 'interaktif', 'html'],
-        mediaUrl: '',
-        appUrl: ''
-      },
-      {
-        id: 'STARTER-2',
-        category: 'aplikasi',
-        title: 'Contoh: Kuis Interaktif & Bank Soal Cerdas',
-        excerpt: 'Contoh etalase aplikasi edukasi. Klik Posting Baru untuk menambahkan karya Anda ke Google Sheets.',
-        content: 'Ini adalah contoh kartu karya aplikasi sebagai panduan awal sebelum Anda menambahkan postingan pertama ke tab Postingan di Google Sheets.',
-        date: 'Panduan Awal',
-        archive: 'Desember 2026',
-        tags: ['aplikasi', 'edukasi'],
-        mediaUrl: '',
-        appUrl: '#beranda'
-      }
-    ];
+      const STORAGE_KEYS = {
+        THEME: "rk_theme_v1",
+        ADMIN_PIN: "rk_admin_pin_v1",
+        CACHE_DATA: "rk_cache_data_v1"
+      };
 
-    let appState = {
-      identitas: {
-        siteTitle: 'Ruang Kreatif & Karya',
-        siteTagline: 'Catatan Perjalanan, Aplikasi Edukasi, Cerpen & Ruang Diskusi',
-        ownerName: 'Abdul Manan',
-        ownerRole: 'Pendidik & Pengembang Aplikasi Web',
-        ownerBio: 'Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.'
-      },
-      posts: [],
-      isUsingFallbackPosts: false,
-      chats: [],
-      visitStats: { total: 0, recent: [] },
-      activeCategory: 'Semua',
-      activeArchive: '',
-      activeTag: '',
-      searchQuery: '',
-      adminMode: false,
-      adminPinCache: '',
-      pendingFiles: [],
-      comicSlideIndex: 0,
-      storyContentMode: 'html', // 'html' | 'text' | 'external'
-      isReaderFullscreen: false,
-      currentReaderHtmlSource: ''
-    };
+      const CATEGORY_LABELS = {
+        cerita: "Cerpen & Bacaan",
+        komik: "Komik",
+        aplikasi: "Karya Aplikasi",
+        artikel: "Artikel",
+        media: "Foto & Video"
+      };
 
-    let pendingAdminAction = null;
-
-    // ================= INISIALISASI =================
-    document.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      detectDeviceLabel();
-      setStoryContentMode('html');
-
-      const contentTextarea = document.getElementById('post-content');
-      if (contentTextarea) {
-        contentTextarea.addEventListener('input', () => {
-          updateHtmlCharCounter();
-          if (document.getElementById('inline-html-preview-panel') && !document.getElementById('inline-html-preview-panel').classList.contains('hidden')) {
-            refreshInlineDraftPreview();
-          }
-        });
-      }
-
-      lucide.createIcons();
-      syncFromGoogleSheets(false);
-      recordVisitOncePerSession();
-    });
-
-    // ================= 5 TEMA WARNA =================
-    function initTheme() {
-      const savedTheme = localStorage.getItem('rk_selected_theme') || 'ocean';
-      setTheme(savedTheme, false);
-    }
-
-    function setTheme(themeName, showNotification = true) {
-      document.documentElement.setAttribute('data-theme', themeName);
-      localStorage.setItem('rk_selected_theme', themeName);
-
-      document.querySelectorAll('[data-theme-btn]').forEach((btn) => {
-        if (btn.getAttribute('data-theme-btn') === themeName) {
-          btn.classList.add('ring-2', 'ring-offset-1', 'scale-110');
-        } else {
-          btn.classList.remove('ring-2', 'ring-offset-1', 'scale-110');
-        }
-      });
-
-      if (showNotification) {
-        const labels = {
-          ocean: 'Samudra Cerah',
-          emerald: 'Zamrud Teduh',
-          sunset: 'Senja Hangat',
-          lavender: 'Lavender Modern',
-          midnight: 'Mode Malam Elegan'
-        };
-        showToast(`Tema diubah ke: ${labels[themeName] || themeName}`);
-      }
-    }
-
-    // ================= DETEKSI DOKUMEN / BLOK HTML CERPEN =================
-    function isHtmlStoryContent(content) {
-      if (!content) return false;
-      const raw = String(content).trim();
-      if (!raw) return false;
-
-      // Mendeteksi dokumen HTML penuh maupun potongan HTML terstruktur (style, script, tag semantik/kontainer)
-      return (
-        /<!doctype\s+html/i.test(raw) ||
-        /<html[\s>]/i.test(raw) ||
-        /<head[\s>]/i.test(raw) ||
-        /<body[\s>]/i.test(raw) ||
-        /<style[\s>][\s\S]*<\/style>/i.test(raw) ||
-        /<script[\s>][\s\S]*<\/script>/i.test(raw) ||
-        /<audio[\s>]/i.test(raw) ||
-        /^<(article|section|div|main|header|figure|blockquote)[\s>][\s\S]*<\/(article|section|div|main|header|figure|blockquote)>$/i.test(raw)
-      );
-    }
-
-    /**
-     * Membungkus potongan HTML agar tetap memiliki struktur dokumen valid & dasar tipografi aman
-     * bila pengguna menempelkan cuplikan HTML tanpa <!DOCTYPE html>.
-     */
-    function buildIsolatedSrcdoc(rawContent) {
-      const str = String(rawContent || '').trim();
-      if (/<!doctype\s+html/i.test(str) || /<html[\s>]/i.test(str)) {
-        return str;
-      }
-
-      return `<!DOCTYPE html>
+      const STARTER_POSTS = [
+        {
+          id: "SAMPLE-CERPEN-HTML",
+          title: "Cerpen Berdesain Khusus (Contoh Perender <iframe srcdoc>)",
+          category: "cerita",
+          content: `<!DOCTYPE html>
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 1.5rem;
-      font-family: Georgia, 'Times New Roman', serif;
-      line-height: 1.8;
+      padding: 28px 20px;
+      font-family: Georgia, serif;
+      background: #FAF6F0;
+      color: #2C241E;
+      line-height: 1.85;
+    }
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #FFFDF9;
+      border: 1px solid rgba(140,88,58,0.2);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 12px 30px rgba(44,36,30,0.08);
+    }
+    h1 { color: #8C583A; font-size: 1.75rem; margin-top: 0; }
+    .quote {
+      background: #F2EAE0;
+      border-left: 4px solid #C48B5A;
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      margin: 18px 0;
     }
   </style>
 </head>
 <body>
-${str}
+  <article class="card">
+    <h1>Secangkir Kopi &amp; Cerpen di Beranda</h1>
+    <p>Setiap cerpen berkode HTML lengkap akan tampil mandiri di dalam <strong>&lt;iframe srcdoc&gt;</strong> tanpa bentrok dengan gaya halaman utama situs.</p>
+    <div class="quote">"Kreativitas tumbuh paling subur saat ide diberi ruang untuk tampil utuh sesuai suasananya."</div>
+    <p>Untuk menerbitkan cerpen HTML barumu, klik <strong>Posting Baru</strong>, pilih kategori <strong>Cerpen &amp; Bacaan</strong> atau <strong>Komik</strong>, lalu tempelkan kode HTML lengkapnya.</p>
+  </article>
 </body>
-</html>`;
+</html>`,
+          url: "",
+          tags: "cerpen, html, interaktif",
+          author: "Abdul Manan",
+          date: "2026-12-04"
+        },
+        {
+          id: "SAMPLE-KOMIK-HTML",
+          title: "Panel Komik Interaktif (Contoh Mode HTML di Kategori Komik)",
+          category: "komik",
+          content: `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, sans-serif;
     }
-
-    /**
-     * Merender konten ke dalam target container; jika terdeteksi HTML, menggunakan <iframe srcdoc="...">
-     * dengan atribut sandbox yang mendukung skrip, mode malam, form/interaksi, dan audio masa depan.
-     */
-    function renderIsolatedHtmlIframe(containerEl, rawContent, titleText, options = {}) {
-      const srcdocHtml = buildIsolatedSrcdoc(rawContent);
-      const iframe = document.createElement('iframe');
-      iframe.srcdoc = srcdocHtml;
-      iframe.title = titleText || 'Cerpen Interaktif';
-      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
-      iframe.style.width = '100%';
-      iframe.style.minHeight = options.minHeight || '75vh';
-      iframe.style.height = options.height || '75vh';
-      iframe.style.border = '0';
-      iframe.style.display = 'block';
-      iframe.style.backgroundColor = '#ffffff';
-      if (options.id) iframe.id = options.id;
-
-      // Penyesuaian tinggi otomatis ringan jika dokumen di dalam iframe melaporkan tinggi kontennya
-      iframe.addEventListener('load', () => {
-        try {
-          const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
-          if (doc && doc.body) {
-            const measuredHeight = Math.max(
-              doc.body.scrollHeight || 0,
-              doc.documentElement ? doc.documentElement.scrollHeight : 0
-            );
-            if (measuredHeight > 300 && !options.fixedHeight) {
-              const clamped = Math.min(Math.max(measuredHeight + 36, 520), 2400);
-              iframe.style.height = clamped + 'px';
-            }
-          }
-        } catch (err) {
-          // Diabaikan jika dibatasi kebijakan frame browser
+    .comic-grid {
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      gap: 16px;
+    }
+    .panel {
+      background: #1e293b;
+      border: 2px solid #38bdf8;
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .panel-tag {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .bubble {
+      background: #ffffff;
+      color: #0f172a;
+      padding: 10px 14px;
+      border-radius: 12px;
+      margin-top: 8px;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+  <div class="comic-grid">
+    <div class="panel">
+      <span class="panel-tag">PANEL 1</span>
+      <div class="bubble">"Sekarang kategori Komik juga bisa menempelkan kode HTML langsung, bukan cuma URL!"</div>
+    </div>
+    <div class="panel">
+      <span class="panel-tag">PANEL 2</span>
+      <div class="bubble">"Tampil rapi lewat &lt;iframe srcdoc&gt; dan bisa dibuka Layar Penuh."</div>
+    </div>
+  </div>
+</body>
+</html>`,
+          url: "",
+          tags: "komik, html, panel",
+          author: "Abdul Manan",
+          date: "2026-12-04"
         }
-      });
-
-      containerEl.innerHTML = '';
-      containerEl.appendChild(iframe);
-      return iframe;
-    }
-
-    // ================= SINKRONISASI GOOGLE SHEETS =================
-    async function fetchInitialDataWithFallback() {
-      const candidateUrls = [
-        `${APPS_SCRIPT_URL}?action=getAllData`,
-        `${APPS_SCRIPT_URL}`,
-        `${APPS_SCRIPT_URL}?action=getData`,
-        `${APPS_SCRIPT_URL}?action=read`
       ];
 
-      let lastError = new Error('Gagal membaca data dari Google Sheets');
-
-      for (const url of candidateUrls) {
-        try {
-          const response = await fetch(url);
-          if (!response.ok) continue;
-
-          const data = await response.json();
-
-          // Jika GAS mengembalikan error khusus nama action, lanjutkan ke kandidat URL berikutnya
-          if (data && data.status === 'error' && /action/i.test(String(data.message || ''))) {
-            lastError = new Error(data.message);
-            continue;
-          }
-
-          // Jika GAS mengembalikan error lain yang valid, lempar agar ditangani
-          if (data && data.status === 'error') {
-            throw new Error(data.message || 'Gagal membaca data dari Sheets');
-          }
-
-          // Normalisasi struktur respons agar kompatibel dengan berbagai variasi Code.gs
-          if (data && (data.status === 'success' || Array.isArray(data) || data.postingan || data.posts || data.data)) {
-            const payload = data.data && typeof data.data === 'object' && !Array.isArray(data.data) ? data.data : data;
-            return {
-              status: 'success',
-              identitas: payload.identitas || payload.profile || payload.identity || {},
-              postingan: Array.isArray(payload)
-                ? payload
-                : payload.postingan || payload.posts || payload.items || [],
-              obrolan: payload.obrolan || payload.chats || payload.comments || [],
-              log: payload.log || payload.visits || { total: 0, recent: [] }
-            };
-          }
-        } catch (err) {
-          lastError = err;
-        }
-      }
-
-      throw lastError;
-    }
-
-    async function syncFromGoogleSheets(manualTrigger = false) {
-      const statusText = document.getElementById('sync-status-text');
-      const syncDot = document.getElementById('sync-dot');
-      const syncIcon = document.getElementById('sync-icon');
-
-      if (statusText) statusText.textContent = 'Menyinkronkan Sheets...';
-      if (syncIcon) syncIcon.classList.add('animate-spin');
-
-      try {
-        const result = await fetchInitialDataWithFallback();
-
-        if (result.identitas && Object.keys(result.identitas).length > 0) {
-          appState.identitas = { ...appState.identitas, ...result.identitas };
-        }
-        applyIdentityToUI();
-
-        const starterBanner = document.getElementById('starter-guide-banner');
-        if (Array.isArray(result.postingan) && result.postingan.length > 0) {
-          appState.posts = result.postingan;
-          appState.isUsingFallbackPosts = false;
-          starterBanner.classList.add('hidden');
-        } else {
-          appState.posts = [...fallbackStarterPosts];
-          appState.isUsingFallbackPosts = true;
-          starterBanner.classList.remove('hidden');
-        }
-
-        appState.chats = Array.isArray(result.obrolan) ? result.obrolan : [];
-
-        if (result.log) {
-          appState.visitStats = {
-            total: result.log.total || 0,
-            recent: Array.isArray(result.log.recent) ? result.log.recent : []
-          };
-        }
-
-        renderPosts();
-        renderArchives();
-        renderTags();
-        renderChats();
-        renderVisitStatsAndLogs();
-
-        const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
-        if (statusText) statusText.textContent = 'Terhubung ke Google Sheets';
-        if (syncDot) {
-          syncDot.classList.remove('bg-amber-400', 'bg-rose-500');
-          syncDot.classList.add('bg-emerald-500');
-        }
-        document.getElementById('last-sync-time').textContent = `Tersinkron (${nowStr})`;
-        document.getElementById('sheets-badge-mini').textContent = 'Terhubung';
-
-        if (manualTrigger) {
-          showToast('Data berhasil disinkronkan dari Google Sheets!');
-        }
-      } catch (err) {
-        console.error('Kesalahan sinkronisasi Google Sheets:', err);
-        if (statusText) statusText.textContent = 'Mode Pratinjau / Offline';
-        if (syncDot) {
-          syncDot.classList.remove('bg-amber-400', 'bg-emerald-500');
-          syncDot.classList.add('bg-rose-500');
-        }
-        document.getElementById('last-sync-time').textContent = 'Contoh Panduan';
-        document.getElementById('sheets-badge-mini').textContent = 'Demo';
-
-        if (appState.posts.length === 0) {
-          appState.posts = [...fallbackStarterPosts];
-          appState.isUsingFallbackPosts = true;
-          document.getElementById('starter-guide-banner').classList.remove('hidden');
-          renderPosts();
-          renderArchives();
-          renderTags();
-          renderChats();
-          renderVisitStatsAndLogs();
-        }
-        if (manualTrigger) {
-          showToast('Menampilkan data contoh karena koneksi Sheets belum tersedia.', true);
-        }
-      } finally {
-        if (syncIcon) syncIcon.classList.remove('animate-spin');
-        lucide.createIcons();
-      }
-    }
-
-    async function postToGoogleSheets(payload) {
-      const response = await fetch(APPS_SCRIPT_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
-      return await response.json();
-    }
-
-    async function recordVisitOncePerSession() {
-      const sessionKey = 'rk_visit_logged_v1';
-      if (sessionStorage.getItem(sessionKey)) return;
-
-      try {
-        await postToGoogleSheets({
-          action: 'logVisit',
-          device: getDeviceDescription(),
-          page: 'Beranda'
-        });
-        sessionStorage.setItem(sessionKey, '1');
-      } catch (err) {
-        console.warn('Log kunjungan sesi dilewati:', err);
-      }
-    }
-
-    function getDeviceDescription() {
-      const ua = navigator.userAgent;
-      const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
-      const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'MacOS' : 'Web';
-      const browser = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : /Firefox/i.test(ua) ? 'Firefox' : 'Browser';
-      return `${isMobile ? 'Mobile' : 'Desktop'} (${os} • ${browser})`;
-    }
-
-    function detectDeviceLabel() {
-      document.getElementById('current-device-label').textContent = getDeviceDescription();
-    }
-
-    // ================= MODE ADMIN TERSEMBUNYI & HAPUS KONTEN =================
-    function toggleAdminModePrompt() {
-      if (appState.adminMode) {
-        appState.adminMode = false;
-        appState.adminPinCache = '';
-        updateAdminModeUI();
-        renderPosts();
-        renderChats();
-        showToast('Mode Admin dinonaktifkan.');
-        return;
-      }
-
-      pendingAdminAction = { type: 'enableAdminMode' };
-      document.getElementById('admin-modal-title').textContent = 'Aktifkan Mode Kelola Admin';
-      document.getElementById('admin-modal-subtitle').textContent = 'Membuka tombol hapus konten & obrolan';
-      document.getElementById('admin-modal-desc').textContent =
-        'Masukkan Sandi / PIN Admin untuk memunculkan tombol Hapus pada postingan dan pesan obrolan.';
-      document.getElementById('admin-modal-submit-btn').textContent = 'Aktifkan Mode Admin';
-      document.getElementById('admin-modal-pin-input').value = '';
-      openModal('admin-auth-modal');
-    }
-
-    function requestDeletePost(postId, postTitle) {
-      if (appState.isUsingFallbackPosts) {
-        showToast('Ini hanya contoh panduan awal, akan hilang otomatis setelah Anda membuat postingan pertama.', true);
-        return;
-      }
-      pendingAdminAction = { type: 'deletePost', id: postId, title: postTitle };
-      document.getElementById('admin-modal-title').textContent = 'Hapus Postingan';
-      document.getElementById('admin-modal-subtitle').textContent = 'Tindakan permanen di Google Sheets';
-      document.getElementById('admin-modal-desc').textContent =
-        `Konfirmasi Sandi Admin untuk menghapus postingan "${postTitle}" secara permanen.`;
-      document.getElementById('admin-modal-submit-btn').textContent = 'Hapus Permanen';
-      document.getElementById('admin-modal-pin-input').value = appState.adminPinCache || '';
-      openModal('admin-auth-modal');
-    }
-
-    function requestDeleteChat(chatId, senderName) {
-      pendingAdminAction = { type: 'deleteChat', id: chatId, name: senderName };
-      document.getElementById('admin-modal-title').textContent = 'Hapus Pesan Obrolan';
-      document.getElementById('admin-modal-subtitle').textContent = 'Moderasi Forum Obrolan';
-      document.getElementById('admin-modal-desc').textContent =
-        `Konfirmasi Sandi Admin untuk menghapus pesan dari "${senderName}".`;
-      document.getElementById('admin-modal-submit-btn').textContent = 'Hapus Pesan';
-      document.getElementById('admin-modal-pin-input').value = appState.adminPinCache || '';
-      openModal('admin-auth-modal');
-    }
-
-    async function handleAdminModalSubmit(e) {
-      e.preventDefault();
-      const pin = document.getElementById('admin-modal-pin-input').value.trim();
-      if (!pin || !pendingAdminAction) return;
-
-      const btn = document.getElementById('admin-modal-submit-btn');
-      const origText = btn.textContent;
-      btn.disabled = true;
-      btn.textContent = 'Memproses...';
-
-      try {
-        if (pendingAdminAction.type === 'enableAdminMode') {
-          appState.adminMode = true;
-          appState.adminPinCache = pin;
-          closeModal('admin-auth-modal');
-          updateAdminModeUI();
-          renderPosts();
-          renderChats();
-          showToast('Mode Admin aktif! Tombol hapus kini tampil.');
-        } else if (pendingAdminAction.type === 'deletePost') {
-          const res = await postToGoogleSheets({
-            action: 'deletePost',
-            pin: pin,
-            id: pendingAdminAction.id
-          });
-          if (res.status === 'success') {
-            appState.adminPinCache = pin;
-            closeModal('admin-auth-modal');
-            showToast('Postingan berhasil dihapus dari Google Sheets.');
-            await syncFromGoogleSheets(false);
-          } else {
-            showToast(res.message || 'Sandi Admin salah!', true);
-          }
-        } else if (pendingAdminAction.type === 'deleteChat') {
-          const res = await postToGoogleSheets({
-            action: 'deleteChat',
-            pin: pin,
-            id: pendingAdminAction.id
-          });
-          if (res.status === 'success') {
-            appState.adminPinCache = pin;
-            closeModal('admin-auth-modal');
-            showToast('Pesan obrolan berhasil dihapus.');
-            await syncFromGoogleSheets(false);
-          } else {
-            showToast(res.message || 'Sandi Admin salah!', true);
-          }
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal terhubung ke Google Sheets.', true);
-      } finally {
-        btn.disabled = false;
-        btn.textContent = origText;
-      }
-    }
-
-    function updateAdminModeUI() {
-      const badge = document.getElementById('admin-active-badge');
-      const footerLabel = document.getElementById('footer-admin-label');
-      const footerBtn = document.getElementById('footer-admin-toggle');
-
-      if (appState.adminMode) {
-        badge.classList.remove('hidden');
-        badge.classList.add('inline-flex');
-        footerLabel.textContent = 'Keluar Admin';
-        footerBtn.classList.remove('opacity-45');
-        footerBtn.classList.add('text-rose-600', 'font-bold');
-      } else {
-        badge.classList.add('hidden');
-        badge.classList.remove('inline-flex');
-        footerLabel.textContent = 'Kelola';
-        footerBtn.classList.add('opacity-45');
-        footerBtn.classList.remove('text-rose-600', 'font-bold');
-      }
-    }
-
-    // ================= IDENTITAS GLOBAL =================
-    function applyIdentityToUI() {
-      const id = appState.identitas;
-      document.getElementById('global-web-title').textContent = id.siteTitle || 'Ruang Kreatif & Karya';
-      document.getElementById('global-web-subtitle').textContent = id.siteTagline || '';
-      document.getElementById('footer-web-title').textContent = id.siteTitle || 'Ruang Kreatif & Karya';
-      document.getElementById('footer-copyright-name').textContent = id.siteTitle || 'Ruang Kreatif & Karya';
-      document.title = `${id.siteTitle || 'Ruang Kreatif & Karya'} — Portal Digital Pribadi`;
-
-      const ownerName = id.ownerName || 'Pemilik Web';
-      const ownerRole = id.ownerRole || 'Kreator Digital';
-      const ownerBio = id.ownerBio || '';
-
-      document.getElementById('hero-owner-badge').textContent = `${ownerName} • ${ownerRole}`;
-      document.getElementById('hero-description').textContent = ownerBio;
-      document.getElementById('sidebar-owner-name').textContent = ownerName;
-      document.getElementById('sidebar-owner-role').textContent = ownerRole;
-      document.getElementById('sidebar-web-about').textContent = ownerBio;
-
-      const initials = ownerName
-        .split(' ')
-        .map((n) => n[0])
-        .join('')
-        .substring(0, 2)
-        .toUpperCase();
-      document.getElementById('sidebar-avatar-initials').textContent = initials || 'RK';
-    }
-
-    // ================= HELPER MULTI-MEDIA & KOMIK =================
-    function parseMediaUrls(mediaUrlStr) {
-      if (!mediaUrlStr) return [];
-      return String(mediaUrlStr)
-        .split(/[\n,]+/)
-        .map((u) => u.trim())
-        .filter((u) => u.length > 0);
-    }
-
-    function isLikelyImageUrl(url) {
-      return /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(url) || /drive\.google\.com\/uc\?export=view/i.test(url) || /lh3\.googleusercontent\.com/i.test(url);
-    }
-
-    function isLikelyVideoUrl(url) {
-      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
-    }
-
-    // ================= RENDER POSTINGAN =================
-    function getCategoryMeta(catRaw, post = null) {
-      const cat = String(catRaw || 'artikel').toLowerCase();
-      const isHtml = post && isHtmlStoryContent(post.content);
-
-      if (cat === 'aplikasi') {
-        return { label: 'Karya Aplikasi', icon: 'app-window', grad: 'from-sky-500 to-indigo-600', action: 'Lihat Detail & Demo' };
-      }
-      if (cat === 'cerita') {
-        return {
-          label: isHtml ? 'Cerpen Interaktif' : 'Cerpen & Bacaan',
-          icon: isHtml ? 'sparkles' : 'book-open',
-          grad: isHtml ? 'from-indigo-600 via-purple-600 to-pink-500' : 'from-amber-500 to-orange-600',
-          action: isHtml ? 'Baca Cerpen Interaktif' : 'Baca Cerita'
-        };
-      }
-      if (cat === 'komik') {
-        return { label: 'Komik', icon: 'layout-grid', grad: 'from-violet-500 to-fuchsia-600', action: 'Baca Komik' };
-      }
-      if (cat === 'media') {
-        return { label: 'Foto & Video', icon: 'image', grad: 'from-emerald-500 to-teal-600', action: 'Lihat Media' };
-      }
-      return {
-        label: isHtml ? 'Artikel Interaktif' : 'Artikel',
-        icon: 'file-text',
-        grad: 'from-blue-500 to-cyan-500',
-        action: 'Baca Artikel'
+      let state = {
+        posts: [],
+        chats: [],
+        visits: [],
+        totalVisits: 0,
+        profile: {
+          webTitle: "Ruang Kreatif & Karya",
+          webSubtitle: "Catatan Perjalanan, Aplikasi Edukasi, Cerpen, Komik & Ruang Diskusi",
+          ownerBadge: "Abdul Manan • Pendidik & Pengembang Aplikasi Web",
+          heroDescription: "Selamat datang di ruang digital pribadi saya. Tempat berbagi cerpen interaktif, komik berdesain khusus, karya aplikasi sederhana, artikel, serta ruang diskusi terbuka."
+        },
+        selectedCategory: "Semua",
+        selectedMonth: "",
+        selectedTag: "",
+        searchQuery: "",
+        adminPin: localStorage.getItem(STORAGE_KEYS.ADMIN_PIN) || "",
+        isUsingStarterPosts: false
       };
-    }
 
-    function renderPosts() {
-      const grid = document.getElementById('posts-grid');
-      const emptyState = document.getElementById('empty-state');
-      const countLabel = document.getElementById('posts-count-label');
-      const filterBar = document.getElementById('active-filter-bar');
-      const filterText = document.getElementById('active-filter-text');
+      // ================= DETEKSI & PERENDER <iframe srcdoc="..."> =================
+      window.isHtmlStoryContent = function (str) {
+        if (!str || typeof str !== "string") return false;
+        const trimmed = str.trim();
+        if (!trimmed) return false;
+        return (
+          /<!doctype\s+html/i.test(trimmed) ||
+          /<html[\s>]/i.test(trimmed) ||
+          /<head[\s>]/i.test(trimmed) ||
+          /<body[\s>]/i.test(trimmed) ||
+          /<style[\s>]/i.test(trimmed) ||
+          /<script[\s>]/i.test(trimmed) ||
+          /<(div|section|article|main|header|footer|svg|canvas|audio|video|p|h[1-6])[\s>]/i.test(trimmed)
+        );
+      };
 
-      const filtered = appState.posts.filter((post) => {
-        const postCat = String(post.category || '').toLowerCase();
-        const matchCat = appState.activeCategory === 'Semua' ? true : postCat === appState.activeCategory.toLowerCase();
-        const matchArch = appState.activeArchive ? post.archive === appState.activeArchive : true;
-        const matchTag = appState.activeTag
-          ? Array.isArray(post.tags) && post.tags.some((t) => t.toLowerCase() === appState.activeTag.toLowerCase())
-          : true;
+      window.createSandboxedIframe = function (htmlContent, options = {}) {
+        const minHeight = options.minHeight || "72vh";
+        const heightClass = options.heightClass || "h-[74vh]";
+        const wrapper = document.createElement("div");
+        wrapper.className = "w-full rounded-2xl overflow-hidden border";
+        wrapper.style.borderColor = "color-mix(in srgb, var(--primary) 24%, transparent)";
+        wrapper.style.backgroundColor = "#ffffff";
 
-        const q = appState.searchQuery.trim().toLowerCase();
-        const matchSearch = !q
-          ? true
-          : String(post.title || '').toLowerCase().includes(q) ||
-            String(post.excerpt || '').toLowerCase().includes(q) ||
-            (!isHtmlStoryContent(post.content) && String(post.content || '').toLowerCase().includes(q)) ||
-            (Array.isArray(post.tags) && post.tags.some((t) => t.toLowerCase().includes(q)));
+        const iframe = document.createElement("iframe");
+        iframe.srcdoc = htmlContent;
+        iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups");
+        iframe.setAttribute("loading", "lazy");
+        iframe.className = `w-full ${heightClass} block border-0`;
+        iframe.style.minHeight = minHeight;
 
-        return matchCat && matchArch && matchTag && matchSearch;
-      });
+        wrapper.appendChild(iframe);
+        return wrapper;
+      };
 
-      const activeFilters = [];
-      if (appState.activeCategory !== 'Semua') activeFilters.push(`Kategori: ${getCategoryMeta(appState.activeCategory).label}`);
-      if (appState.activeArchive) activeFilters.push(`Arsip: ${appState.activeArchive}`);
-      if (appState.activeTag) activeFilters.push(`Tag: #${appState.activeTag}`);
-      if (appState.searchQuery.trim()) activeFilters.push(`Cari: "${appState.searchQuery.trim()}"`);
+      window.renderPostContentIntoContainer = function (containerEl, post, options = {}) {
+        if (!containerEl || !post) return;
+        containerEl.innerHTML = "";
 
-      if (activeFilters.length > 0) {
-        filterBar.classList.remove('hidden');
-        filterBar.classList.add('flex');
-        filterText.textContent = activeFilters.join(' • ');
-      } else {
-        filterBar.classList.add('hidden');
-        filterBar.classList.remove('flex');
-      }
+        const rawContent = String(post.content || "").trim();
+        const rawUrl = String(post.url || "").trim();
 
-      countLabel.textContent = `Menampilkan ${filtered.length} konten`;
-      document.getElementById('stat-total-posts').textContent = appState.isUsingFallbackPosts ? '0 (Contoh)' : appState.posts.length;
-
-      if (filtered.length === 0) {
-        grid.innerHTML = '';
-        emptyState.classList.remove('hidden');
-        lucide.createIcons();
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-
-      grid.innerHTML = filtered
-        .map((post) => {
-          const meta = getCategoryMeta(post.category, post);
-          const tagsArr = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
-          const mediaList = parseMediaUrls(post.mediaUrl);
-          const firstImg = mediaList.find((u) => isLikelyImageUrl(u));
-          const isHtml = isHtmlStoryContent(post.content);
-
-          return `
-            <article class="grad-box flex flex-col justify-between overflow-hidden group animate-fade-in">
-              <div>
-                <!-- Header Visual Kartu -->
-                <div class="h-36 bg-gradient-to-r ${meta.grad} p-5 flex flex-col justify-between relative overflow-hidden">
-                  ${
-                    firstImg
-                      ? `<img src="${escapeHTML(firstImg)}" alt="${escapeHTML(post.title)}" class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'" />`
-                      : `<div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/15"></div>`
-                  }
-                  <div class="flex items-center justify-between relative z-10 gap-2">
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/95 text-slate-900 shadow-2xs inline-flex items-center gap-1">
-                      ${isHtml ? `<i data-lucide="sparkles" class="w-3 h-3 text-indigo-600"></i>` : ''}
-                      ${meta.label}
-                    </span>
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-[11px] font-medium text-white bg-black/30 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
-                        ${escapeHTML(post.date || '')}
-                      </span>
-                      ${
-                        appState.adminMode
-                          ? `<button onclick="requestDeletePost('${escapeHTML(post.id)}', '${escapeHTML(post.title).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-sm inline-flex items-center gap-1 cursor-pointer" title="Hapus Postingan Ini">
-                              <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
-                            </button>`
-                          : ''
-                      }
-                    </div>
-                  </div>
-                  <div class="relative z-10 flex items-center gap-2 text-white">
-                    <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center">
-                      <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
-                    </div>
-                    ${
-                      isHtml
-                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">Iframe Srcdoc Terisolasi</span>`
-                        : mediaList.length > 1
-                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">${mediaList.length} Halaman / Media</span>`
-                        : post.appUrl
-                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">${String(post.category).toLowerCase() === 'cerita' ? 'Tautan Cerita Panjang' : 'Aplikasi Siap Pakai'}</span>`
-                        : ''
-                    }
-                  </div>
-                </div>
-
-                <!-- Isi Kartu -->
-                <div class="p-5 space-y-2">
-                  <h4 class="font-display font-bold text-base text-theme-main group-hover:text-theme-primary transition-colors line-clamp-2">
-                    ${escapeHTML(post.title)}
-                  </h4>
-                  <p class="text-xs sm:text-sm text-theme-muted leading-relaxed line-clamp-3">
-                    ${escapeHTML(post.excerpt)}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Footer Kartu -->
-              <div class="px-5 py-3.5 theme-subtle flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 overflow-hidden">
-                  ${tagsArr
-                    .slice(0, 2)
-                    .map(
-                      (tag) =>
-                        `<button onclick="selectTag('${escapeHTML(tag)}')" class="text-[11px] font-medium text-theme-soft hover:text-theme-primary truncate cursor-pointer">#${escapeHTML(tag)}</button>`
-                    )
-                    .join('')}
-                </div>
-
-                <button
-                  onclick="openPostDetail('${escapeHTML(post.id)}')"
-                  class="inline-flex items-center gap-1.5 text-xs font-bold text-theme-primary hover:underline shrink-0 cursor-pointer"
-                >
-                  <span>${meta.action}</span>
-                  <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-                </button>
-              </div>
-            </article>
+        // 1. Jika konten berupa kode HTML (cerpen HTML, komik HTML, dll.) -> pakai <iframe srcdoc="...">
+        if (window.isHtmlStoryContent(rawContent)) {
+          const toolbar = document.createElement("div");
+          toolbar.className = "flex flex-wrap items-center justify-between gap-2 mb-3 px-3 py-2 rounded-xl theme-subtle text-xs";
+          toolbar.innerHTML = `
+            <span class="inline-flex items-center gap-1.5 font-semibold text-theme-primary">
+              <i data-lucide="code-2" class="w-4 h-4"></i>
+              Mode Tampilan HTML Terisolasi (&lt;iframe srcdoc&gt;)
+            </span>
           `;
-        })
-        .join('');
 
-      lucide.createIcons();
-    }
+          if (rawUrl) {
+            const extBtn = document.createElement("a");
+            extBtn.href = rawUrl;
+            extBtn.target = "_blank";
+            extBtn.rel = "noopener noreferrer";
+            extBtn.className = "inline-flex items-center gap-1 font-semibold text-theme-primary hover:underline";
+            extBtn.textContent = "Buka Tautan Terkait ↗";
+            toolbar.appendChild(extBtn);
+          }
 
-    function renderArchives() {
-      const counts = {};
-      appState.posts.forEach((p) => {
-        if (p.archive) counts[p.archive] = (counts[p.archive] || 0) + 1;
-      });
-
-      const list = document.getElementById('archive-list');
-      const entries = Object.entries(counts);
-
-      if (entries.length === 0) {
-        list.innerHTML = `<li class="text-xs text-theme-soft">Belum ada arsip bulanan.</li>`;
-        return;
-      }
-
-      list.innerHTML = entries
-        .map(([month, count]) => {
-          const isSelected = appState.activeArchive === month;
-          return `
-            <li>
-              <button
-                onclick="selectArchive('${escapeHTML(month)}')"
-                class="w-full flex items-center justify-between px-3.5 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                  isSelected ? 'theme-btn-primary' : 'theme-subtle text-theme-muted hover:text-theme-primary'
-                }"
-              >
-                <span class="flex items-center gap-2">
-                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
-                  ${escapeHTML(month)}
-                </span>
-                <span class="px-2 py-0.5 rounded-full text-[11px] ${isSelected ? 'bg-white/20 text-white' : 'theme-badge'}">
-                  ${count}
-                </span>
-              </button>
-            </li>
-          `;
-        })
-        .join('');
-
-      lucide.createIcons();
-    }
-
-    function renderTags() {
-      const tagSet = new Set();
-      appState.posts.forEach((p) => {
-        if (Array.isArray(p.tags)) {
-          p.tags.forEach((t) => {
-            if (t.trim()) tagSet.add(t.trim());
-          });
+          containerEl.appendChild(toolbar);
+          containerEl.appendChild(window.createSandboxedIframe(rawContent, options));
+          lucide.createIcons();
+          return;
         }
-      });
 
-      const container = document.getElementById('tags-cloud');
-      if (tagSet.size === 0) {
-        container.innerHTML = `<span class="text-xs text-theme-soft">Belum ada tag.</span>`;
-        return;
-      }
+        // 2. Jika bukan kode HTML tetapi ada URL eksternal (misal tautan novel, gambar komik, aplikasi)
+        if (rawUrl && (!rawContent || /^https?:\/\//i.test(rawContent))) {
+          const isImageUrl = /\.(png|jpe?g|gif|webp)(\?.*)?$/i.test(rawUrl);
+          if (isImageUrl) {
+            const img = document.createElement("img");
+            img.src = rawUrl;
+            img.alt = post.title || "Media Karya";
+            img.className = "w-full max-h-[75vh] object-contain rounded-2xl mx-auto";
+            containerEl.appendChild(img);
+          }
 
-      container.innerHTML = Array.from(tagSet)
-        .map((tag) => {
-          const isSelected = appState.activeTag === tag;
-          return `
-            <button
-              onclick="selectTag('${escapeHTML(tag)}')"
-              class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
-                isSelected ? 'theme-btn-primary' : 'theme-subtle text-theme-muted hover:text-theme-primary'
-              }"
-            >
-              #${escapeHTML(tag)}
-            </button>
-          `;
-        })
-        .join('');
-    }
+          if (rawContent && !/^https?:\/\//i.test(rawContent)) {
+            const p = document.createElement("p");
+            p.className = "font-serif-story text-sm sm:text-base leading-relaxed text-theme-main whitespace-pre-line mt-3";
+            p.textContent = rawContent;
+            containerEl.appendChild(p);
+          }
 
-    // ================= FILTER & PENCARIAN =================
-    function selectCategory(cat) {
-      appState.activeCategory = cat;
-
-      document.querySelectorAll('.pill-btn').forEach((btn) => {
-        const pillCat = btn.getAttribute('data-pill');
-        if (pillCat === cat) {
-          btn.className = 'pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-btn-primary cursor-pointer inline-flex items-center gap-1.5';
-        } else {
-          btn.className = 'pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5';
-        }
-      });
-
-      document.querySelectorAll('.nav-link').forEach((link) => {
-        if (link.getAttribute('data-nav') === cat) {
-          link.className = 'nav-link px-3 py-1.5 rounded-lg font-semibold theme-badge transition-colors cursor-pointer';
-        } else {
-          link.className = 'nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer';
-        }
-      });
-
-      renderPosts();
-    }
-
-    function selectArchive(month) {
-      appState.activeArchive = appState.activeArchive === month ? '' : month;
-      renderArchives();
-      renderPosts();
-    }
-
-    function selectTag(tag) {
-      appState.activeTag = appState.activeTag === tag ? '' : tag;
-      renderTags();
-      renderPosts();
-    }
-
-    function handleSearch(val) {
-      appState.searchQuery = val;
-      const d = document.getElementById('search-input-desktop');
-      const m = document.getElementById('search-input-mobile');
-      const clearBtn = document.getElementById('clear-search-desktop');
-
-      if (d && d.value !== val) d.value = val;
-      if (m && m.value !== val) m.value = val;
-
-      if (val.trim().length > 0) clearBtn.classList.remove('hidden');
-      else clearBtn.classList.add('hidden');
-
-      renderPosts();
-    }
-
-    function clearSearch() {
-      handleSearch('');
-    }
-
-    function resetFilters() {
-      appState.activeCategory = 'Semua';
-      appState.activeArchive = '';
-      appState.activeTag = '';
-      appState.searchQuery = '';
-      const d = document.getElementById('search-input-desktop');
-      const m = document.getElementById('search-input-mobile');
-      if (d) d.value = '';
-      if (m) m.value = '';
-      document.getElementById('clear-search-desktop').classList.add('hidden');
-      selectCategory('Semua');
-      renderArchives();
-      renderTags();
-      renderPosts();
-    }
-
-    // ================= MODAL DETAIL (CERPEN BERKODE HTML <iframe srcdoc="..."> + KOMIK + MEDIA) =================
-    function openPostDetail(id) {
-      const post = appState.posts.find((p) => String(p.id) === String(id));
-      if (!post) return;
-
-      const meta = getCategoryMeta(post.category, post);
-      const isHtml = isHtmlStoryContent(post.content);
-      appState.currentReaderHtmlSource = isHtml ? buildIsolatedSrcdoc(post.content) : '';
-
-      document.getElementById('modal-category-badge').textContent = meta.label;
-      document.getElementById('modal-date-text').textContent = `${post.date || ''} • Arsip ${post.archive || ''}`;
-
-      const interactivePill = document.getElementById('modal-interactive-pill');
-      const fullscreenBtn = document.getElementById('btn-toggle-fullscreen-reader');
-      const openTabBtn = document.getElementById('btn-open-html-tab');
-
-      if (isHtml) {
-        interactivePill.classList.remove('hidden');
-        interactivePill.classList.add('inline-flex');
-        fullscreenBtn.classList.remove('hidden');
-        fullscreenBtn.classList.add('inline-flex');
-        openTabBtn.classList.remove('hidden');
-        openTabBtn.classList.add('inline-flex');
-      } else {
-        interactivePill.classList.add('hidden');
-        interactivePill.classList.remove('inline-flex');
-        fullscreenBtn.classList.add('hidden');
-        fullscreenBtn.classList.remove('inline-flex');
-        openTabBtn.classList.add('hidden');
-        openTabBtn.classList.remove('inline-flex');
-      }
-
-      const body = document.getElementById('reader-modal-body');
-      const mediaList = parseMediaUrls(post.mediaUrl);
-      const isComic = String(post.category || '').toLowerCase() === 'komik' && mediaList.length > 0;
-
-      let mediaPreviewHTML = '';
-      if (isComic) {
-        appState.comicSlideIndex = 0;
-        mediaPreviewHTML = `
-          <div class="rounded-2xl p-4 theme-subtle space-y-3">
-            <div class="flex items-center justify-between text-xs">
-              <span class="font-bold text-theme-main flex items-center gap-1.5">
-                <i data-lucide="book-open" class="w-4 h-4 text-theme-primary"></i>
-                Halaman Komik (<span id="comic-page-indicator">1 / ${mediaList.length}</span>)
-              </span>
-              ${
-                mediaList.length > 1
-                  ? `<div class="flex items-center gap-1.5">
-                      <button type="button" onclick="changeComicPage(-1)" class="px-2.5 py-1 rounded-lg font-semibold text-theme-primary" style="background-color: var(--bg-card);">&larr; Sebelumnya</button>
-                      <button type="button" onclick="changeComicPage(1)" class="px-2.5 py-1 rounded-lg font-semibold theme-btn-primary">Berikutnya &rarr;</button>
-                    </div>`
-                  : ''
-              }
+          const linkBox = document.createElement("div");
+          linkBox.className = "p-4 rounded-2xl theme-subtle flex flex-wrap items-center justify-between gap-3";
+          linkBox.innerHTML = `
+            <div class="text-xs text-theme-muted">
+              <p class="font-bold text-theme-main">Tautan Eksternal</p>
+              <p class="break-all mt-0.5">${escapeHtml(rawUrl)}</p>
             </div>
-            <div id="comic-viewer-stage" class="rounded-xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
-              <img id="comic-active-image" src="${escapeHTML(mediaList[0])}" alt="Halaman Komik 1" class="w-full max-h-[65vh] object-contain mx-auto" />
-            </div>
-            ${
-              mediaList.length > 1
-                ? `<div class="flex gap-2 overflow-x-auto pb-1">
-                    ${mediaList
-                      .map(
-                        (u, idx) =>
-                          `<button type="button" onclick="goToComicPage(${idx})" class="shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 ${
-                            idx === 0 ? 'border-sky-500' : 'border-transparent opacity-70'
-                          } comic-thumb-btn">
-                            <img src="${escapeHTML(u)}" class="w-full h-full object-cover" />
-                          </button>`
-                      )
-                      .join('')}
-                  </div>`
-                : ''
-            }
-          </div>
-        `;
-        window._activeComicPages = mediaList;
-      } else if (mediaList.length > 0) {
-        mediaPreviewHTML = `<div class="space-y-3">
-          ${mediaList
-            .map((url) => {
-              const isYouTube = /youtube\.com|youtu\.be/i.test(url);
-              const isImg = isLikelyImageUrl(url);
-              const isVid = isLikelyVideoUrl(url);
-
-              if (isImg) {
-                return `
-                  <div class="rounded-2xl overflow-hidden theme-subtle">
-                    <img src="${escapeHTML(url)}" alt="${escapeHTML(post.title)}" class="w-full max-h-96 object-contain mx-auto" />
-                  </div>
-                `;
-              }
-              if (isVid) {
-                return `
-                  <div class="rounded-2xl overflow-hidden bg-black">
-                    <video src="${escapeHTML(url)}" controls class="w-full max-h-96 mx-auto"></video>
-                  </div>
-                `;
-              }
-              return `
-                <div class="p-4 rounded-2xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-xl theme-btn-accent flex items-center justify-center shrink-0">
-                      <i data-lucide="${isYouTube ? 'play' : 'external-link'}" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                      <p class="text-xs font-bold text-theme-main">${isYouTube ? 'Tautan Video Tersedia' : 'Tautan Media / File'}</p>
-                      <p class="text-xs text-theme-soft truncate max-w-xs sm:max-w-md">${escapeHTML(url)}</p>
-                    </div>
-                  </div>
-                  <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl theme-btn-accent text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-                    <span>Buka Media</span>
-                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-                  </a>
-                </div>
-              `;
-            })
-            .join('')}
-        </div>`;
-      }
-
-      let externalActionHTML = '';
-      if (post.appUrl) {
-        const isStoryCat = String(post.category || '').toLowerCase() === 'cerita';
-        externalActionHTML = `
-          <div class="p-4 rounded-2xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <p class="text-xs font-bold text-theme-main">${isStoryCat ? 'Tautan Kelanjutan Novel / Cerita Panjang' : 'Jalankan Karya Aplikasi'}</p>
-              <p class="text-xs text-theme-soft">${isStoryCat ? 'Buka halaman khusus bacaan lengkap di tab baru.' : 'Buka aplikasi langsung di tab browser baru.'}</p>
-            </div>
-            <a href="${escapeHTML(post.appUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-              <i data-lucide="${isStoryCat ? 'book-open-check' : 'rocket'}" class="w-4 h-4"></i>
-              <span>${isStoryCat ? 'Baca Halaman Lengkap' : 'Buka Aplikasi'}</span>
+            <a href="${escapeAttribute(rawUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold">
+              <span>Buka Halaman</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
             </a>
-          </div>
-        `;
-      }
+          `;
+          containerEl.appendChild(linkBox);
+          lucide.createIcons();
+          return;
+        }
 
-      body.innerHTML = `
-        <div class="space-y-1.5 border-b pb-3.5" style="border-color: color-mix(in srgb, var(--primary) 15%, transparent);">
-          <h2 class="font-display font-extrabold text-xl sm:text-2xl text-theme-main">${escapeHTML(post.title)}</h2>
-          <p class="text-xs sm:text-sm text-theme-soft">${escapeHTML(post.excerpt)}</p>
-        </div>
-        ${mediaPreviewHTML}
-        <div id="post-body-container"></div>
-        ${externalActionHTML}
-      `;
-
-      const bodyContainer = document.getElementById('post-body-container');
-      if (isHtml) {
-        const frameWrap = document.createElement('div');
-        frameWrap.className = 'rounded-2xl overflow-hidden border shadow-inner';
-        frameWrap.style.borderColor = 'color-mix(in srgb, var(--primary) 22%, transparent)';
-        bodyContainer.appendChild(frameWrap);
-        renderIsolatedHtmlIframe(frameWrap, post.content, post.title, {
-          id: 'interactive-story-iframe',
-          minHeight: '75vh',
-          height: '75vh'
-        });
-      } else {
-        const paragraphs = String(post.content || '')
-          .split('\n')
-          .filter((line) => line.trim() !== '')
-          .map((line) => `<p class="font-serif-story text-base sm:text-[17px] text-theme-muted leading-relaxed">${escapeHTML(line)}</p>`)
-          .join('');
-        bodyContainer.innerHTML = `<div class="space-y-4">${paragraphs}</div>`;
-      }
-
-      const tagsArr = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
-      document.getElementById('modal-tags-list').innerHTML = tagsArr
-        .map((t) => `<span class="text-xs px-2.5 py-1 rounded-lg theme-badge font-semibold">#${escapeHTML(t)}</span>`)
-        .join('');
-
-      openModal('reader-modal');
-      lucide.createIcons();
-    }
-
-    function openCurrentHtmlInNewTab() {
-      if (!appState.currentReaderHtmlSource) return;
-      try {
-        const blob = new Blob([appState.currentReaderHtmlSource], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank', 'noopener,noreferrer');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
-      } catch (err) {
-        showToast('Tidak dapat membuka tab baru pada browser ini.', true);
-      }
-    }
-
-    function toggleFullscreenReader() {
-      const box = document.getElementById('reader-modal-box');
-      const iframe = document.getElementById('interactive-story-iframe');
-      const label = document.getElementById('fullscreen-reader-label');
-      const icon = document.getElementById('fullscreen-reader-icon');
-
-      appState.isReaderFullscreen = !appState.isReaderFullscreen;
-
-      if (appState.isReaderFullscreen) {
-        box.classList.add('reader-fullscreen-active');
-        if (iframe) iframe.style.minHeight = '82vh';
-        label.textContent = 'Keluar Layar Penuh';
-        icon.setAttribute('data-lucide', 'minimize-2');
-      } else {
-        box.classList.remove('reader-fullscreen-active');
-        if (iframe) iframe.style.minHeight = '75vh';
-        label.textContent = 'Layar Penuh';
-        icon.setAttribute('data-lucide', 'maximize-2');
-      }
-      lucide.createIcons();
-    }
-
-    function closeReaderModal() {
-      if (appState.isReaderFullscreen) {
-        toggleFullscreenReader();
-      }
-      appState.currentReaderHtmlSource = '';
-      closeModal('reader-modal');
-    }
-
-    function toggleInlineHtmlPreview(forceState = null) {
-      const panel = document.getElementById('inline-html-preview-panel');
-      const label = document.getElementById('inline-preview-btn-label');
-      if (!panel) return;
-
-      const shouldShow = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
-      if (shouldShow) {
-        panel.classList.remove('hidden');
-        if (label) label.textContent = 'Perbarui Pratinjau';
-        refreshInlineDraftPreview();
-      } else {
-        panel.classList.add('hidden');
-        if (label) label.textContent = 'Pratinjau Langsung';
-      }
-      lucide.createIcons();
-    }
-
-    function refreshInlineDraftPreview() {
-      const rawHtml = document.getElementById('post-content').value.trim();
-      const title = document.getElementById('post-title').value.trim() || 'Pratinjau Cerpen HTML';
-      const iframe = document.getElementById('inline-draft-preview-iframe');
-      if (!iframe) return;
-
-      if (!rawHtml) {
-        iframe.srcdoc = '<!DOCTYPE html><html lang="id"><body style="font-family:sans-serif;padding:1.5rem;color:#64748b;">Tempelkan kode HTML cerpen untuk melihat pratinjau langsung.</body></html>';
-        return;
-      }
-      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
-      iframe.title = title;
-      iframe.srcdoc = buildIsolatedSrcdoc(rawHtml);
-    }
-
-    function previewDraftHtmlStory() {
-      const rawHtml = document.getElementById('post-content').value.trim();
-      const title = document.getElementById('post-title').value.trim() || 'Pratinjau Cerpen Interaktif';
-      const excerpt = document.getElementById('post-excerpt').value.trim() || 'Pratinjau tampilan sebelum diterbitkan ke Google Sheets.';
-
-      if (!rawHtml) {
-        showToast('Tempelkan kode HTML cerpen terlebih dahulu untuk melihat pratinjaunya.', true);
-        return;
-      }
-
-      const tempPost = {
-        id: 'DRAFT-PREVIEW',
-        category: 'cerita',
-        title,
-        excerpt,
-        content: rawHtml,
-        date: 'Pratinjau Draft',
-        archive: '',
-        tags: ['pratinjau'],
-        mediaUrl: '',
-        appUrl: ''
+        // 3. Teks biasa
+        const storyBox = document.createElement("div");
+        storyBox.className = "p-4 sm:p-6 rounded-2xl theme-subtle";
+        const p = document.createElement("p");
+        p.className = "font-serif-story text-sm sm:text-base leading-relaxed text-theme-main whitespace-pre-line";
+        p.textContent = rawContent || "(Tidak ada isi teks)";
+        storyBox.appendChild(p);
+        containerEl.appendChild(storyBox);
       };
 
-      const existingIdx = appState.posts.findIndex((p) => p.id === 'DRAFT-PREVIEW');
-      if (existingIdx >= 0) appState.posts[existingIdx] = tempPost;
-      else appState.posts.unshift(tempPost);
-
-      openPostDetail('DRAFT-PREVIEW');
-      appState.posts = appState.posts.filter((p) => p.id !== 'DRAFT-PREVIEW');
-    }
-
-    function changeComicPage(delta) {
-      const pages = window._activeComicPages || [];
-      if (pages.length <= 1) return;
-      const next = (appState.comicSlideIndex + delta + pages.length) % pages.length;
-      goToComicPage(next);
-    }
-
-    function goToComicPage(index) {
-      const pages = window._activeComicPages || [];
-      if (!pages[index]) return;
-      appState.comicSlideIndex = index;
-      const img = document.getElementById('comic-active-image');
-      const indicator = document.getElementById('comic-page-indicator');
-      if (img) img.src = pages[index];
-      if (indicator) indicator.textContent = `${index + 1} / ${pages.length}`;
-
-      document.querySelectorAll('.comic-thumb-btn').forEach((btn, i) => {
-        if (i === index) {
-          btn.classList.add('border-sky-500');
-          btn.classList.remove('border-transparent', 'opacity-70');
-        } else {
-          btn.classList.remove('border-sky-500');
-          btn.classList.add('border-transparent', 'opacity-70');
-        }
-      });
-    }
-
-    // ================= FORUM OBROLAN =================
-    function renderChats() {
-      const container = document.getElementById('chat-messages-list');
-      document.getElementById('chat-count-badge').textContent = `${appState.chats.length} Pesan`;
-
-      if (appState.chats.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-xs text-theme-soft">
-            Belum ada pesan di forum obrolan. Jadilah yang pertama menyapa!
-          </div>
-        `;
-        return;
+      // ================= UTILITAS & TEMA =================
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
       }
 
-      container.innerHTML = appState.chats
-        .map((chat) => {
-          const initials = String(chat.name || 'P')
-            .split(' ')
-            .map((w) => w[0])
-            .join('')
-            .substring(0, 2)
-            .toUpperCase();
+      function escapeAttribute(str) {
+        return String(str || "").replace(/"/g, "&quot;");
+      }
 
-          const isOwner = String(chat.role || '').toLowerCase().includes('pemilik');
+      window.showToast = function (message, type = "info") {
+        const container = document.getElementById("toast-container");
+        if (!container) return;
+        const el = document.createElement("div");
+        const colorClass =
+          type === "error"
+            ? "bg-rose-600 text-white"
+            : type === "success"
+            ? "bg-emerald-600 text-white"
+            : "theme-btn-primary";
+        el.className = `px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold shadow-lg animate-fade-in ${colorClass}`;
+        el.textContent = message;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.25s ease";
+          setTimeout(() => el.remove(), 260);
+        }, 3000);
+      };
 
-          return `
-            <div class="flex items-start gap-3 animate-fade-in">
-              <div class="w-9 h-9 rounded-xl ${isOwner ? 'theme-btn-primary' : 'theme-badge'} font-display font-bold text-xs flex items-center justify-center shrink-0">
-                ${escapeHTML(initials)}
-              </div>
-              <div class="flex-1 rounded-2xl rounded-tl-xs p-3.5 theme-subtle">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                  <div class="flex items-center gap-2">
-                    <span class="font-bold text-xs sm:text-sm text-theme-main">${escapeHTML(chat.name)}</span>
-                    <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${isOwner ? 'theme-btn-primary' : 'theme-badge'}">
-                      ${escapeHTML(chat.role)}
-                    </span>
-                  </div>
-                  <div class="flex items-center gap-2">
-                    <span class="text-[11px] text-theme-soft">${escapeHTML(chat.time)}</span>
-                    ${
-                      appState.adminMode
-                        ? `<button onclick="requestDeleteChat('${escapeHTML(chat.id)}', '${escapeHTML(chat.name).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer">
-                            <i data-lucide="trash-2" class="w-2.5 h-2.5"></i> Hapus
-                          </button>`
-                        : ''
-                    }
-                  </div>
-                </div>
-                <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">${escapeHTML(chat.message)}</p>
-              </div>
-            </div>
-          `;
-        })
-        .join('');
+      window.setTheme = function (themeName) {
+        const valid = ["ocean", "emerald", "sunset", "lavender", "midnight"];
+        const chosen = valid.includes(themeName) ? themeName : "ocean";
+        document.documentElement.setAttribute("data-theme", chosen);
+        localStorage.setItem(STORAGE_KEYS.THEME, chosen);
 
-      container.scrollTop = container.scrollHeight;
-      lucide.createIcons();
-    }
-
-    async function handleSendChat(e) {
-      e.preventDefault();
-      const nameInput = document.getElementById('chat-name');
-      const roleInput = document.getElementById('chat-role');
-      const textInput = document.getElementById('chat-text');
-      const btn = document.getElementById('btn-send-chat');
-
-      const name = nameInput.value.trim();
-      const role = roleInput.value;
-      const message = textInput.value.trim();
-      if (!name || !message) return;
-
-      const originalBtnHTML = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Mengirim...</span>`;
-      lucide.createIcons();
-
-      try {
-        const res = await postToGoogleSheets({
-          action: 'addChat',
-          name,
-          role,
-          message
+        document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+          const active = btn.getAttribute("data-theme-btn") === chosen;
+          btn.classList.toggle("ring-2", active);
+          btn.classList.toggle("ring-offset-1", active);
         });
+      };
 
-        if (res.status === 'success') {
-          textInput.value = '';
-          showToast('Pesan berhasil tersimpan di Google Sheets!');
-          await syncFromGoogleSheets(false);
-        } else {
-          showToast(res.message || 'Gagal mengirim pesan.', true);
-        }
-      } catch (err) {
-        console.error(err);
-        showToast('Terjadi kesalahan jaringan saat mengirim pesan.', true);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalBtnHTML;
-        lucide.createIcons();
-      }
-    }
+      // ================= SINKRONISASI GOOGLE APPS SCRIPT =================
+      function normalizeIncomingData(raw) {
+        const data = raw && raw.data ? raw.data : raw || {};
+        const posts = Array.isArray(data.posts)
+          ? data.posts
+          : Array.isArray(data.postingan)
+          ? data.postingan
+          : [];
+        const chats = Array.isArray(data.chats)
+          ? data.chats
+          : Array.isArray(data.obrolan)
+          ? data.obrolan
+          : [];
+        const visits = Array.isArray(data.visits)
+          ? data.visits
+          : Array.isArray(data.kunjungan)
+          ? data.kunjungan
+          : [];
+        const profileRaw = data.profile || data.identitas || {};
 
-    // ================= PILIH FILE LANGSUNG & 3 MODE CERPEN DI FORM POSTING =================
-    function openCreateModal() {
-      appState.pendingFiles = [];
-      document.getElementById('file-preview-box').innerHTML = '';
-      document.getElementById('file-preview-box').classList.add('hidden');
-      toggleInlineHtmlPreview(false);
-      if (appState.adminPinCache) {
-        document.getElementById('post-admin-pin').value = appState.adminPinCache;
-      }
-      updateFormFieldsByCategory();
-      openModal('create-modal');
-    }
-
-    function setStoryContentMode(mode) {
-      appState.storyContentMode = mode;
-
-      const btnHtml = document.getElementById('mode-btn-html');
-      const btnText = document.getElementById('mode-btn-text');
-      const btnExt = document.getElementById('mode-btn-external');
-      const hint = document.getElementById('story-mode-hint');
-      const label = document.getElementById('post-content-label');
-      const textarea = document.getElementById('post-content');
-      const previewBtn = document.getElementById('btn-preview-html-code');
-      const inlineBtn = document.getElementById('btn-toggle-inline-preview');
-      const charCounter = document.getElementById('html-char-counter');
-
-      [btnHtml, btnText, btnExt].forEach((b) => {
-        b.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer';
-      });
-
-      if (mode === 'html') {
-        btnHtml.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
-        hint.innerHTML =
-          '<strong>Mode Kode HTML Interaktif:</strong> Tempelkan kode HTML cerpen lengkap (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code>, atau blok HTML). Cerpen dirender terisolasi di dalam <code>&lt;iframe srcdoc&gt;</code> tanpa bentrok dengan tema web utama.';
-        label.textContent = 'Kode HTML Cerpen Interaktif';
-        textarea.placeholder = 'Tempelkan kode <!DOCTYPE html>... atau blok HTML cerpen Anda di sini...';
-        textarea.classList.add('font-mono');
-        textarea.rows = 6;
-        previewBtn.classList.remove('hidden');
-        inlineBtn.classList.remove('hidden');
-        charCounter.classList.remove('hidden');
-      } else if (mode === 'text') {
-        btnText.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
-        hint.innerHTML =
-          '<strong>Mode Teks Biasa:</strong> Tulis paragraf cerita atau artikel secara langsung dengan tipografi baca yang nyaman.';
-        label.textContent = 'Isi Lengkap Cerita / Artikel';
-        textarea.placeholder = 'Tuliskan isi cerita atau artikel di sini...';
-        textarea.classList.remove('font-mono');
-        textarea.rows = 5;
-        previewBtn.classList.add('hidden');
-        inlineBtn.classList.add('hidden');
-        toggleInlineHtmlPreview(false);
-        charCounter.classList.add('hidden');
-      } else {
-        btnExt.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
-        hint.innerHTML =
-          '<strong>Mode Tautan Eksternal:</strong> Tulis pengantar singkat di kotak konten, lalu tempelkan URL novel/cerita panjang pada kolom tautan eksternal di bawah.';
-        label.textContent = 'Pengantar / Cuplikan Bab Pembuka';
-        textarea.placeholder = 'Tulis pengantar atau cuplikan singkat sebelum pembaca membuka tautan novel lengkap...';
-        textarea.classList.remove('font-mono');
-        textarea.rows = 3;
-        previewBtn.classList.add('hidden');
-        inlineBtn.classList.add('hidden');
-        toggleInlineHtmlPreview(false);
-        charCounter.classList.add('hidden');
-      }
-      updateHtmlCharCounter();
-    }
-
-    function updateHtmlCharCounter() {
-      const textarea = document.getElementById('post-content');
-      const counterNum = document.getElementById('char-count-num');
-      if (!textarea || !counterNum) return;
-      const len = textarea.value.length;
-      counterNum.textContent = `${len.toLocaleString('id-ID')} karakter`;
-      if (len > 48000) {
-        counterNum.className = 'text-rose-600 font-bold';
-      } else {
-        counterNum.className = 'text-theme-soft';
-      }
-    }
-
-    function updateFormFieldsByCategory() {
-      const cat = document.getElementById('post-category').value;
-      const storySelector = document.getElementById('story-mode-selector-box');
-      const uploadHelper = document.getElementById('upload-helper-text');
-      const appUrlLabel = document.getElementById('post-app-url-label');
-
-      if (cat === 'cerita' || cat === 'artikel') {
-        storySelector.classList.remove('hidden');
-        setStoryContentMode(cat === 'cerita' ? 'html' : 'text');
-        appUrlLabel.innerHTML = `<i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i><span>Tautan Eksternal (Opsional — untuk Novel / Cerita Panjang)</span>`;
-        uploadHelper.innerHTML = 'Opsional: pilih gambar sampul/ilustrasi pendukung untuk kartu cerita Anda.';
-      } else {
-        storySelector.classList.add('hidden');
-        setStoryContentMode('text');
-        const label = document.getElementById('post-content-label');
-        if (cat === 'aplikasi') {
-          label.textContent = 'Deskripsi & Fitur Utama Aplikasi';
-          appUrlLabel.innerHTML = `<i data-lucide="rocket" class="w-4 h-4 text-theme-primary"></i><span>URL Demo / Tautan Aplikasi</span>`;
-          uploadHelper.textContent = 'Pilih screenshot tampilan aplikasi dari perangkat Anda.';
-        } else if (cat === 'komik') {
-          label.textContent = 'Sinopsis / Catatan Episode Komik';
-          uploadHelper.innerHTML = 'Pilih <strong>beberapa gambar halaman komik sekaligus</strong> (JPG/PNG/WebP). Semuanya akan diunggah ke Google Drive dan tampil berurutan.';
-        } else if (cat === 'media') {
-          label.textContent = 'Keterangan Foto / Video Singkat';
-          uploadHelper.textContent = 'Pilih foto atau video singkat langsung dari perangkat untuk disimpan ke Google Drive.';
-        }
-      }
-      lucide.createIcons();
-    }
-
-    function handleFileSelection(event) {
-      const files = Array.from(event.target.files || []);
-      appState.pendingFiles = files;
-
-      const previewBox = document.getElementById('file-preview-box');
-      if (files.length === 0) {
-        previewBox.innerHTML = '';
-        previewBox.classList.add('hidden');
-        return;
-      }
-
-      previewBox.classList.remove('hidden');
-      previewBox.innerHTML = files
-        .map((file, idx) => {
-          const isVideo = file.type.startsWith('video/');
-          const objectUrl = URL.createObjectURL(file);
-          return `
-            <div class="relative rounded-xl overflow-hidden border border-sky-300/40 bg-slate-900/10 aspect-square flex items-center justify-center">
-              ${
-                isVideo
-                  ? `<video src="${objectUrl}" class="w-full h-full object-cover"></video>`
-                  : `<img src="${objectUrl}" alt="${escapeHTML(file.name)}" class="w-full h-full object-cover" />`
-              }
-              <span class="absolute bottom-1 left-1 right-1 text-[10px] bg-black/65 text-white px-1.5 py-0.5 rounded truncate">
-                ${idx + 1}. ${escapeHTML(file.name)}
-              </span>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function fileToBase64Payload(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          const resultStr = String(reader.result || '');
-          const base64Part = resultStr.includes(',') ? resultStr.split(',')[1] : resultStr;
-          resolve({
-            name: file.name,
-            mimeType: file.type || 'application/octet-stream',
-            base64: base64Part
-          });
+        return {
+          posts: posts.map((p, idx) => ({
+            id: p.id || p.ID || `POST-${idx + 1}`,
+            title: p.title || p.Judul || "Tanpa Judul",
+            category: String(p.category || p.Kategori || "cerita").toLowerCase(),
+            content: p.content || p.Konten || "",
+            url: p.url || p.URL || p.Link || "",
+            tags: p.tags || p.Tag || "",
+            author: p.author || p.Penulis || "Abdul Manan",
+            date: p.date || p.Tanggal || new Date().toISOString().slice(0, 10)
+          })),
+          chats: chats.map((c, idx) => ({
+            id: c.id || c.ID || `CHAT-${idx + 1}`,
+            name: c.name || c.Nama || "Pengunjung",
+            role: c.role || c.Peran || "Pengunjung",
+            message: c.message || c.Pesan || "",
+            date: c.date || c.Tanggal || ""
+          })),
+          visits,
+          totalVisits: Number(data.totalVisits || data.total_kunjungan || visits.length || 0),
+          profile: {
+            webTitle: profileRaw.webTitle || profileRaw.judul_web || state.profile.webTitle,
+            webSubtitle: profileRaw.webSubtitle || profileRaw.subjudul_web || state.profile.webSubtitle,
+            ownerBadge: profileRaw.ownerBadge || profileRaw.badge_pemilik || state.profile.ownerBadge,
+            heroDescription: profileRaw.heroDescription || profileRaw.deskripsi_hero || state.profile.heroDescription
+          }
         };
-        reader.onerror = (err) => reject(err);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function handleCreatePost(e) {
-      e.preventDefault();
-      const pin = document.getElementById('post-admin-pin').value.trim();
-      const category = document.getElementById('post-category').value;
-      const title = document.getElementById('post-title').value.trim();
-      const excerpt = document.getElementById('post-excerpt').value.trim();
-      let content = document.getElementById('post-content').value.trim();
-      const tags = document.getElementById('post-tags').value.trim();
-      let mediaUrl = document.getElementById('post-media-url').value.trim();
-      const appUrl = document.getElementById('post-app-url').value.trim();
-
-      if (!content && !appUrl) {
-        showToast('Isi konten cerita atau masukkan tautan halaman eksternal terlebih dahulu.', true);
-        return;
       }
 
-      if (!content && appUrl) {
-        content = excerpt;
+      async function tryFetchGet(url) {
+        const res = await fetch(url, { method: "GET", cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (json && json.status === "error") {
+          throw new Error(json.message || "Respons error dari GAS");
+        }
+        return json;
       }
 
-      if (content.length > 49500) {
-        showToast('Kode HTML terlalu panjang (>49.500 karakter) untuk satu sel Google Sheets. Ringkas sedikit kode CSS/HTML-nya.', true);
-        return;
-      }
+      window.syncFromGoogleSheets = async function (showFeedback = false) {
+        const statusText = document.getElementById("sync-status-text");
+        const syncDot = document.getElementById("sync-dot");
+        const lastSyncEl = document.getElementById("last-sync-time");
 
-      const btn = document.getElementById('btn-submit-post');
-      const btnText = document.getElementById('btn-submit-post-text');
-      btn.disabled = true;
+        if (!APPS_SCRIPT_URL) {
+          if (statusText) statusText.textContent = "Mode Panduan Lokal";
+          if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-sky-400";
+          if (lastSyncEl) lastSyncEl.textContent = "Lokal / Contoh";
+          loadFallbackOrStarterData();
+          renderAll();
+          return;
+        }
 
-      try {
-        if (appState.pendingFiles.length > 0) {
-          btnText.textContent = `Mengunggah ${appState.pendingFiles.length} file ke Drive...`;
-          const encodedFiles = [];
-          for (const f of appState.pendingFiles) {
-            encodedFiles.push(await fileToBase64Payload(f));
+        if (statusText) statusText.textContent = "Menyinkronkan...";
+        if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-amber-400 animate-ping";
+
+        const sep = APPS_SCRIPT_URL.includes("?") ? "&" : "?";
+        const candidateUrls = [
+          `${APPS_SCRIPT_URL}${sep}action=getAllData`,
+          APPS_SCRIPT_URL,
+          `${APPS_SCRIPT_URL}${sep}action=getData`,
+          `${APPS_SCRIPT_URL}${sep}action=read`
+        ];
+
+        let fetched = null;
+        for (const candidate of candidateUrls) {
+          try {
+            fetched = await tryFetchGet(candidate);
+            if (fetched) break;
+          } catch (_) {
+            // Coba pola berikutnya
+          }
+        }
+
+        if (fetched) {
+          const normalized = normalizeIncomingData(fetched);
+          state.posts = normalized.posts;
+          state.chats = normalized.chats;
+          state.visits = normalized.visits;
+          state.totalVisits = normalized.totalVisits;
+          state.profile = normalized.profile;
+          state.isUsingStarterPosts = state.posts.length === 0;
+
+          if (state.isUsingStarterPosts) {
+            state.posts = [...STARTER_POSTS];
           }
 
-          const uploadRes = await postToGoogleSheets({
-            action: 'uploadMedia',
-            pin,
-            files: encodedFiles
-          });
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify({
+            posts: state.posts,
+            chats: state.chats,
+            visits: state.visits,
+            totalVisits: state.totalVisits,
+            profile: state.profile,
+            isUsingStarterPosts: state.isUsingStarterPosts
+          }));
 
-          if (uploadRes.status !== 'success') {
-            showToast(uploadRes.message || 'Gagal mengunggah file ke Google Drive!', true);
-            btn.disabled = false;
-            btnText.textContent = 'Simpan & Terbitkan';
+          if (statusText) statusText.textContent = "Terhubung ke Sheets";
+          if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-emerald-500";
+          if (lastSyncEl) lastSyncEl.textContent = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+
+          renderAll();
+          if (showFeedback) showToast("Data berhasil disinkronkan dengan Google Sheets!", "success");
+        } else {
+          if (statusText) statusText.textContent = "Cache / Panduan Aktif";
+          if (syncDot) syncDot.className = "w-2 h-2 rounded-full bg-amber-500";
+          if (lastSyncEl) lastSyncEl.textContent = "Mode Cadangan";
+          loadFallbackOrStarterData();
+          renderAll();
+          if (showFeedback) showToast("Menampilkan data tersimpan/panduan. Periksa deployment GAS bila perlu.", "info");
+        }
+      };
+
+      function loadFallbackOrStarterData() {
+        try {
+          const cachedRaw = localStorage.getItem(STORAGE_KEYS.CACHE_DATA);
+          if (cachedRaw) {
+            const cached = JSON.parse(cachedRaw);
+            if (Array.isArray(cached.posts) && cached.posts.length > 0) {
+              state.posts = cached.posts;
+              state.chats = cached.chats || [];
+              state.visits = cached.visits || [];
+              state.totalVisits = cached.totalVisits || 0;
+              state.profile = { ...state.profile, ...(cached.profile || {}) };
+              state.isUsingStarterPosts = Boolean(cached.isUsingStarterPosts);
+              return;
+            }
+          }
+        } catch (_) {}
+
+        state.posts = [...STARTER_POSTS];
+        state.isUsingStarterPosts = true;
+      }
+
+      async function postToGas(payload) {
+        if (!APPS_SCRIPT_URL) {
+          return { status: "local_only", message: "Disimpan secara lokal di browser." };
+        }
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload)
+        });
+        return await res.json();
+      }
+
+      // ================= RENDER TAMPILAN =================
+      function getFilteredPosts() {
+        return state.posts.filter((post) => {
+          const matchCat = state.selectedCategory === "Semua" || post.category === state.selectedCategory;
+          const matchMonth = !state.selectedMonth || String(post.date || "").startsWith(state.selectedMonth);
+          const tagList = String(post.tags || "").toLowerCase().split(",").map((t) => t.trim()).filter(Boolean);
+          const matchTag = !state.selectedTag || tagList.includes(state.selectedTag.toLowerCase());
+          const q = state.searchQuery.trim().toLowerCase();
+          const matchQuery =
+            !q ||
+            String(post.title || "").toLowerCase().includes(q) ||
+            String(post.content || "").toLowerCase().includes(q) ||
+            String(post.tags || "").toLowerCase().includes(q) ||
+            String(post.author || "").toLowerCase().includes(q);
+          return matchCat && matchMonth && matchTag && matchQuery;
+        });
+      }
+
+      function renderAll() {
+        document.getElementById("global-web-title").textContent = state.profile.webTitle;
+        document.getElementById("global-web-subtitle").textContent = state.profile.webSubtitle;
+        document.getElementById("hero-owner-badge").textContent = state.profile.ownerBadge;
+        document.getElementById("hero-description").textContent = state.profile.heroDescription;
+
+        document.getElementById("stat-total-posts").textContent = String(state.posts.length);
+        document.getElementById("stat-total-visits").textContent = String(state.totalVisits || state.visits.length || 1);
+
+        const deviceLabel = document.getElementById("current-device-label");
+        if (deviceLabel) {
+          deviceLabel.textContent = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Perangkat Mobile" : "Komputer / Laptop";
+        }
+
+        const banner = document.getElementById("starter-guide-banner");
+        if (banner) banner.classList.toggle("hidden", !state.isUsingStarterPosts);
+
+        const adminBadge = document.getElementById("admin-active-badge");
+        const adminBtnLabel = document.getElementById("admin-btn-label");
+        const isAdmin = Boolean(state.adminPin);
+        if (adminBadge) {
+          adminBadge.classList.toggle("hidden", !isAdmin);
+          adminBadge.classList.toggle("inline-flex", isAdmin);
+        }
+        if (adminBtnLabel) {
+          adminBtnLabel.textContent = isAdmin ? "Keluar Mode Admin" : "Mode Admin";
+        }
+
+        updateActiveNavAndPills();
+        renderPostsGrid();
+        renderSidebar();
+        renderChats();
+        lucide.createIcons();
+      }
+
+      function updateActiveNavAndPills() {
+        document.querySelectorAll(".nav-link").forEach((btn) => {
+          const navKey = btn.getAttribute("data-nav");
+          const active = navKey === state.selectedCategory;
+          btn.classList.toggle("theme-badge", active);
+          btn.classList.toggle("font-semibold", active);
+          btn.classList.toggle("text-theme-muted", !active);
+        });
+
+        document.querySelectorAll(".pill-btn").forEach((btn) => {
+          const pillKey = btn.getAttribute("data-pill");
+          const active = pillKey === state.selectedCategory;
+          btn.className = active
+            ? "pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-btn-primary cursor-pointer"
+            : "pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5";
+        });
+
+        const filterBar = document.getElementById("active-filter-bar");
+        const filterText = document.getElementById("active-filter-text");
+        const parts = [];
+        if (state.selectedCategory !== "Semua") parts.push(`Kategori: ${CATEGORY_LABELS[state.selectedCategory] || state.selectedCategory}`);
+        if (state.selectedMonth) parts.push(`Arsip: ${state.selectedMonth}`);
+        if (state.selectedTag) parts.push(`Tag: #${state.selectedTag}`);
+        if (state.searchQuery.trim()) parts.push(`Pencarian: "${state.searchQuery.trim()}"`);
+
+        if (filterBar && filterText) {
+          if (parts.length > 0) {
+            filterBar.classList.remove("hidden");
+            filterBar.classList.add("flex");
+            filterText.textContent = parts.join(" • ");
+          } else {
+            filterBar.classList.add("hidden");
+            filterBar.classList.remove("flex");
+          }
+        }
+      }
+
+      function renderPostsGrid() {
+        const grid = document.getElementById("posts-grid");
+        const emptyState = document.getElementById("empty-state");
+        const countLabel = document.getElementById("posts-count-label");
+        if (!grid) return;
+
+        const filtered = getFilteredPosts();
+        if (countLabel) countLabel.textContent = `${filtered.length} karya ditampilkan`;
+
+        grid.innerHTML = "";
+        if (filtered.length === 0) {
+          if (emptyState) emptyState.classList.remove("hidden");
+          return;
+        }
+        if (emptyState) emptyState.classList.add("hidden");
+
+        filtered.forEach((post) => {
+          const isHtml = window.isHtmlStoryContent(post.content);
+          const catLabel = CATEGORY_LABELS[post.category] || post.category;
+          const plainPreview = isHtml
+            ? "Karya HTML interaktif (dirender utuh lewat <iframe srcdoc> saat dibuka)."
+            : String(post.content || "").slice(0, 145) + (String(post.content || "").length > 145 ? "..." : "");
+
+          const card = document.createElement("article");
+          card.className = "grad-box p-5 flex flex-col justify-between gap-4";
+          card.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full theme-badge">${escapeHtml(catLabel)}</span>
+                <span class="text-[11px] text-theme-soft">${escapeHtml(post.date || "")}</span>
+              </div>
+              <h4 class="font-display font-bold text-base sm:text-lg text-theme-main leading-snug">
+                ${escapeHtml(post.title)}
+              </h4>
+              <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">
+                ${escapeHtml(plainPreview)}
+              </p>
+              ${isHtml ? `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-theme-primary"><i data-lucide="code-2" class="w-3.5 h-3.5"></i> HTML Interaktif</span>` : ""}
+            </div>
+
+            <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: color-mix(in srgb, var(--primary) 14%, transparent);">
+              <button onclick="openDetailModal('${escapeAttribute(post.id)}')" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">
+                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                <span>Buka Karya</span>
+              </button>
+
+              ${state.adminPin ? `
+                <button onclick="handleDeletePost('${escapeAttribute(post.id)}')" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-rose-500/15 text-rose-600 hover:bg-rose-500/25 text-xs font-semibold cursor-pointer">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                  <span>Hapus</span>
+                </button>
+              ` : `<span class="text-[11px] text-theme-soft">${escapeHtml(post.author || "")}</span>`}
+            </div>
+          `;
+          grid.appendChild(card);
+        });
+      }
+
+      function renderSidebar() {
+        const catList = document.getElementById("sidebar-category-list");
+        const archiveList = document.getElementById("sidebar-archive-list");
+        const tagsList = document.getElementById("sidebar-tags-list");
+
+        if (catList) {
+          const keys = ["Semua", "cerita", "komik", "aplikasi", "artikel", "media"];
+          catList.innerHTML = keys.map((k) => {
+            const label = k === "Semua" ? "Semua Karya" : (CATEGORY_LABELS[k] || k);
+            const count = k === "Semua" ? state.posts.length : state.posts.filter((p) => p.category === k).length;
+            const active = state.selectedCategory === k;
+            return `
+              <button onclick="selectCategory('${k}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left transition cursor-pointer ${active ? "theme-badge font-bold" : "text-theme-muted hover:text-theme-primary theme-subtle/50"}">
+                <span>${escapeHtml(label)}</span>
+                <span class="text-xs font-semibold">${count}</span>
+              </button>
+            `;
+          }).join("");
+        }
+
+        if (archiveList) {
+          const monthsMap = {};
+          state.posts.forEach((p) => {
+            const ym = String(p.date || "").slice(0, 7);
+            if (/^\d{4}-\d{2}$/.test(ym)) monthsMap[ym] = (monthsMap[ym] || 0) + 1;
+          });
+          const months = Object.keys(monthsMap).sort().reverse();
+          archiveList.innerHTML = months.length
+            ? months.map((ym) => {
+                const active = state.selectedMonth === ym;
+                return `
+                  <button onclick="selectMonth('${ym}')" class="w-full flex items-center justify-between px-3 py-2 rounded-xl text-left cursor-pointer ${active ? "theme-badge font-bold" : "text-theme-muted hover:text-theme-primary"}">
+                    <span>${escapeHtml(ym)}</span>
+                    <span class="text-xs font-semibold">${monthsMap[ym]}</span>
+                  </button>
+                `;
+              }).join("")
+            : `<p class="text-xs text-theme-soft">Belum ada arsip bulanan.</p>`;
+        }
+
+        if (tagsList) {
+          const tagCounts = {};
+          state.posts.forEach((p) => {
+            String(p.tags || "").split(",").map((t) => t.trim()).filter(Boolean).forEach((t) => {
+              tagCounts[t] = (tagCounts[t] || 0) + 1;
+            });
+          });
+          const tags = Object.keys(tagCounts);
+          tagsList.innerHTML = tags.length
+            ? tags.map((tag) => {
+                const active = state.selectedTag.toLowerCase() === tag.toLowerCase();
+                return `
+                  <button onclick="selectTag('${escapeAttribute(tag)}')" class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer ${active ? "theme-btn-primary" : "theme-badge"}">
+                    #${escapeHtml(tag)}
+                  </button>
+                `;
+              }).join("")
+            : `<span class="text-xs text-theme-soft">Belum ada tag.</span>`;
+        }
+      }
+
+      function renderChats() {
+        const listEl = document.getElementById("chat-messages-list");
+        const badgeEl = document.getElementById("chat-count-badge");
+        if (badgeEl) badgeEl.textContent = `${state.chats.length} Pesan`;
+        if (!listEl) return;
+
+        if (!state.chats.length) {
+          listEl.innerHTML = `<p class="text-xs sm:text-sm text-theme-soft text-center py-6">Belum ada pesan di forum obrolan. Jadilah yang pertama menyapa!</p>`;
+          return;
+        }
+
+        listEl.innerHTML = state.chats.map((c) => `
+          <div class="p-3.5 rounded-2xl theme-subtle space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-display font-bold text-xs sm:text-sm text-theme-main">${escapeHtml(c.name)}</span>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full theme-badge">${escapeHtml(c.role)}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] text-theme-soft">${escapeHtml(c.date || "")}</span>
+                ${state.adminPin ? `
+                  <button onclick="handleDeleteChat('${escapeAttribute(c.id)}')" class="text-rose-600 hover:underline text-xs font-semibold cursor-pointer">Hapus</button>
+                ` : ""}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-theme-muted whitespace-pre-line">${escapeHtml(c.message)}</p>
+          </div>
+        `).join("");
+      }
+
+      // ================= INTERAKSI FILTER, MODAL & AKSI =================
+      window.selectCategory = function (cat) {
+        state.selectedCategory = cat || "Semua";
+        renderAll();
+      };
+
+      window.selectMonth = function (ym) {
+        state.selectedMonth = state.selectedMonth === ym ? "" : ym;
+        renderAll();
+      };
+
+      window.selectTag = function (tag) {
+        state.selectedTag = state.selectedTag.toLowerCase() === String(tag).toLowerCase() ? "" : tag;
+        renderAll();
+      };
+
+      window.handleSearch = function (val) {
+        state.searchQuery = val || "";
+        const dInput = document.getElementById("search-input-desktop");
+        const mInput = document.getElementById("search-input-mobile");
+        const clearBtn = document.getElementById("clear-search-desktop");
+        if (dInput && dInput.value !== state.searchQuery) dInput.value = state.searchQuery;
+        if (mInput && mInput.value !== state.searchQuery) mInput.value = state.searchQuery;
+        if (clearBtn) clearBtn.classList.toggle("hidden", !state.searchQuery.trim());
+        renderPostsGrid();
+        updateActiveNavAndPills();
+        lucide.createIcons();
+      };
+
+      window.clearSearch = function () {
+        window.handleSearch("");
+      };
+
+      window.resetFilters = function () {
+        state.selectedCategory = "Semua";
+        state.selectedMonth = "";
+        state.selectedTag = "";
+        state.searchQuery = "";
+        const dInput = document.getElementById("search-input-desktop");
+        const mInput = document.getElementById("search-input-mobile");
+        const clearBtn = document.getElementById("clear-search-desktop");
+        if (dInput) dInput.value = "";
+        if (mInput) mInput.value = "";
+        if (clearBtn) clearBtn.classList.add("hidden");
+        renderAll();
+      };
+
+      window.toggleMobileMenu = function () {
+        const menu = document.getElementById("mobile-menu");
+        if (menu) menu.classList.toggle("hidden");
+      };
+
+      // Form Posting Baru
+      window.openCreateModal = function () {
+        const modal = document.getElementById("create-modal");
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          window.handleCategoryChange();
+          lucide.createIcons();
+        }
+      };
+
+      window.closeCreateModal = function () {
+        const modal = document.getElementById("create-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      };
+
+      window.handleCategoryChange = function () {
+        const cat = document.getElementById("post-category").value;
+        const htmlRadio = document.querySelector('input[name="storyMode"][value="html"]');
+        if ((cat === "cerita" || cat === "komik") && htmlRadio && !htmlRadio.checked) {
+          htmlRadio.checked = true;
+        }
+        window.handleStoryModeChange();
+      };
+
+      window.handleStoryModeChange = function () {
+        const checked = document.querySelector('input[name="storyMode"]:checked');
+        const mode = checked ? checked.value : "html";
+        const cat = document.getElementById("post-category").value;
+        const catLabel = cat === "komik" ? "Komik" : "Cerpen";
+        const helper = document.getElementById("mode-helper-text");
+        const label = document.getElementById("post-content-label");
+        const contentEl = document.getElementById("post-content");
+        const urlEl = document.getElementById("post-url");
+        const previewBtn = document.getElementById("btn-toggle-live-preview");
+
+        if (mode === "html") {
+          if (helper) helper.innerHTML = `Tempelkan kode HTML utuh (<code>&lt;!DOCTYPE html&gt;...</code> atau blok <code>&lt;style&gt;</code> &amp; HTML) untuk <strong>${catLabel}</strong>. Saat dibuka pembaca, otomatis dirender di dalam <code>&lt;iframe srcdoc&gt;</code> terisolasi.`;
+          if (label) label.textContent = `Kode HTML ${catLabel} *`;
+          if (contentEl) {
+            contentEl.required = true;
+            contentEl.placeholder = `Tempelkan kode HTML lengkap ${catLabel.toLowerCase()} (<!DOCTYPE html> ... </html>) di sini...`;
+          }
+          if (urlEl) urlEl.required = false;
+          if (previewBtn) previewBtn.classList.remove("hidden");
+        } else if (mode === "link") {
+          if (helper) helper.innerHTML = `Mode <strong>Tautan / URL Eksternal</strong>: masukkan URL halaman cerita/komik/aplikasi milikmu sendiri pada kolom URL di bawah.`;
+          if (label) label.textContent = "Ringkasan / Catatan Singkat (Opsional)";
+          if (contentEl) {
+            contentEl.required = false;
+            contentEl.placeholder = "Tulis ringkasan singkat atau catatan pengantar (opsional)...";
+          }
+          if (urlEl) urlEl.required = true;
+          if (previewBtn) previewBtn.classList.add("hidden");
+          const prevBox = document.getElementById("live-html-preview-box");
+          if (prevBox) prevBox.classList.add("hidden");
+        } else {
+          if (helper) helper.innerHTML = `Mode <strong>Teks Biasa</strong>: cocok untuk paragraf cerita, catatan, atau artikel teks polos.`;
+          if (label) label.textContent = "Isi Teks *";
+          if (contentEl) {
+            contentEl.required = true;
+            contentEl.placeholder = "Tulis isi cerita atau artikel di sini...";
+          }
+          if (urlEl) urlEl.required = false;
+          if (previewBtn) previewBtn.classList.add("hidden");
+          const prevBox = document.getElementById("live-html-preview-box");
+          if (prevBox) prevBox.classList.add("hidden");
+        }
+      };
+
+      window.toggleLiveHtmlPreview = function () {
+        const box = document.getElementById("live-html-preview-box");
+        const mount = document.getElementById("live-html-preview-mount");
+        const code = document.getElementById("post-content").value || "";
+        if (!box || !mount) return;
+
+        const isHidden = box.classList.contains("hidden");
+        if (isHidden) {
+          if (!code.trim()) {
+            showToast("Tempelkan kode HTML terlebih dahulu untuk melihat pratinjau.", "error");
             return;
           }
+          mount.innerHTML = "";
+          mount.appendChild(window.createSandboxedIframe(code, { minHeight: "340px", heightClass: "h-[360px]" }));
+          box.classList.remove("hidden");
+        } else {
+          box.classList.add("hidden");
+        }
+      };
 
-          const uploadedUrls = Array.isArray(uploadRes.urls) ? uploadRes.urls : [];
-          mediaUrl = mediaUrl ? `${mediaUrl}, ${uploadedUrls.join(', ')}` : uploadedUrls.join(', ');
+      window.handleUploadMediaToDrive = async function () {
+        const fileInput = document.getElementById("media-file-input");
+        const statusEl = document.getElementById("media-upload-status");
+        const file = fileInput && fileInput.files && fileInput.files[0];
+        if (!file) {
+          showToast("Pilih berkas terlebih dahulu.", "error");
+          return;
         }
 
-        btnText.textContent = 'Menyimpan ke Sheets...';
-        const res = await postToGoogleSheets({
-          action: 'addPost',
-          pin,
-          category,
+        // Jika berkas .html / .htm, tawarkan muat langsung ke kolom Kode HTML
+        if (/\.html?$/i.test(file.name)) {
+          const text = await file.text();
+          document.getElementById("post-content").value = text;
+          const htmlRadio = document.querySelector('input[name="storyMode"][value="html"]');
+          if (htmlRadio) htmlRadio.checked = true;
+          window.handleStoryModeChange();
+          if (statusEl) statusEl.textContent = `Berkas ${file.name} berhasil dimuat ke kolom Kode HTML.`;
+          showToast("Kode HTML dari berkas berhasil dimuat!", "success");
+          return;
+        }
+
+        if (!APPS_SCRIPT_URL) {
+          showToast("URL Google Apps Script belum diatur untuk unggah Drive.", "error");
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async function () {
+          const base64Data = String(reader.result || "").split(",")[1] || "";
+          if (statusEl) statusEl.textContent = "Mengunggah ke Google Drive...";
+          try {
+            const res = await postToGas({
+              action: "uploadMedia",
+              fileName: file.name,
+              mimeType: file.type || "application/octet-stream",
+              base64Data
+            });
+            if (res && (res.url || res.fileUrl)) {
+              const finalUrl = res.url || res.fileUrl;
+              document.getElementById("post-url").value = finalUrl;
+              if (statusEl) statusEl.textContent = `Berhasil diunggah: ${finalUrl}`;
+              showToast("Media berhasil diunggah ke Google Drive!", "success");
+            } else {
+              if (statusEl) statusEl.textContent = res.message || "Unggahan selesai.";
+            }
+          } catch (err) {
+            if (statusEl) statusEl.textContent = "Gagal mengunggah ke Drive.";
+            showToast("Gagal mengunggah media.", "error");
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.handleCreatePost = async function (e) {
+        e.preventDefault();
+        const title = document.getElementById("post-title").value.trim();
+        const category = document.getElementById("post-category").value;
+        const checkedMode = document.querySelector('input[name="storyMode"]:checked');
+        const mode = checkedMode ? checkedMode.value : "html";
+        let content = document.getElementById("post-content").value;
+        const url = document.getElementById("post-url").value.trim();
+        const tags = document.getElementById("post-tags").value.trim();
+        const author = document.getElementById("post-author").value.trim() || "Abdul Manan";
+
+        if (mode === "link" && !url) {
+          showToast("Masukkan URL eksternal untuk mode Tautan / URL.", "error");
+          return;
+        }
+        if (mode !== "link" && !content.trim() && !url) {
+          showToast("Isi konten atau kode HTML tidak boleh kosong.", "error");
+          return;
+        }
+        if (mode === "link" && !content.trim()) {
+          content = url;
+        }
+
+        const newPost = {
+          id: "POST-" + Date.now(),
           title,
-          excerpt,
+          category,
           content,
+          url,
           tags,
-          mediaUrl,
-          appUrl
-        });
+          author,
+          date: new Date().toISOString().slice(0, 10)
+        };
 
-        if (res.status === 'success') {
-          appState.adminPinCache = pin;
-          appState.pendingFiles = [];
-          e.target.reset();
-          document.getElementById('file-preview-box').innerHTML = '';
-          document.getElementById('file-preview-box').classList.add('hidden');
-          toggleInlineHtmlPreview(false);
-          closeModal('create-modal');
-          showToast('Karya berhasil diterbitkan & tersimpan di Google Sheets!');
-          await syncFromGoogleSheets(false);
-        } else {
-          showToast(res.message || 'Sandi Admin salah atau gagal menyimpan!', true);
+        const btn = document.getElementById("btn-submit-post");
+        if (btn) btn.disabled = true;
+
+        try {
+          await postToGas({
+            action: "addPost",
+            post: newPost,
+            ...newPost
+          });
+
+          if (state.isUsingStarterPosts) {
+            state.posts = [newPost];
+            state.isUsingStarterPosts = false;
+          } else {
+            state.posts.unshift(newPost);
+          }
+
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify({
+            posts: state.posts,
+            chats: state.chats,
+            visits: state.visits,
+            totalVisits: state.totalVisits,
+            profile: state.profile,
+            isUsingStarterPosts: state.isUsingStarterPosts
+          }));
+
+          document.getElementById("post-title").value = "";
+          document.getElementById("post-content").value = "";
+          document.getElementById("post-url").value = "";
+          document.getElementById("post-tags").value = "";
+          window.closeCreateModal();
+          renderAll();
+          showToast("Karya berhasil diterbitkan!", "success");
+        } catch (err) {
+          showToast("Terjadi kendala saat mengirim ke server.", "error");
+        } finally {
+          if (btn) btn.disabled = false;
         }
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal terhubung ke server Google Sheets/Drive.', true);
-      } finally {
-        btn.disabled = false;
-        btnText.textContent = 'Simpan & Terbitkan';
-      }
-    }
+      };
 
-    // ================= UBAH IDENTITAS GLOBAL =================
-    function openEditProfileModal() {
-      const id = appState.identitas;
-      document.getElementById('input-web-title').value = id.siteTitle || '';
-      document.getElementById('input-web-tagline').value = id.siteTagline || '';
-      document.getElementById('input-owner-name').value = id.ownerName || '';
-      document.getElementById('input-owner-role').value = id.ownerRole || '';
-      document.getElementById('input-owner-bio').value = id.ownerBio || '';
-      if (appState.adminPinCache) {
-        document.getElementById('identity-admin-pin').value = appState.adminPinCache;
-      }
-      openModal('edit-profile-modal');
-    }
+      // Modal Detail & Layar Penuh
+      window.openDetailModal = function (postId) {
+        const post = state.posts.find((p) => String(p.id) === String(postId));
+        if (!post) return;
 
-    async function handleSaveProfile(e) {
-      e.preventDefault();
-      const pin = document.getElementById('identity-admin-pin').value.trim();
-      const siteTitle = document.getElementById('input-web-title').value.trim();
-      const siteTagline = document.getElementById('input-web-tagline').value.trim();
-      const ownerName = document.getElementById('input-owner-name').value.trim();
-      const ownerRole = document.getElementById('input-owner-role').value.trim();
-      const ownerBio = document.getElementById('input-owner-bio').value.trim();
-      const btn = document.getElementById('btn-save-identity');
+        const modal = document.getElementById("detail-modal");
+        const card = document.getElementById("detail-modal-card");
+        if (card) card.classList.remove("reader-fullscreen-active");
 
-      const originalHTML = btn.innerHTML;
-      btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i><span>Menyimpan...</span>`;
-      lucide.createIcons();
+        document.getElementById("detail-category-badge").textContent = CATEGORY_LABELS[post.category] || post.category;
+        document.getElementById("detail-date-text").textContent = post.date || "";
+        document.getElementById("detail-author-text").textContent = post.author ? `Oleh ${post.author}` : "";
+        document.getElementById("detail-title").textContent = post.title || "";
 
-      try {
-        const res = await postToGoogleSheets({
-          action: 'updateProfile',
-          pin,
-          siteTitle,
-          siteTagline,
-          ownerName,
-          ownerRole,
-          ownerBio
-        });
+        const bodyEl = document.getElementById("detail-body");
+        window.renderPostContentIntoContainer(bodyEl, post, { minHeight: "68vh", heightClass: "h-[70vh]" });
 
-        if (res.status === 'success') {
-          appState.adminPinCache = pin;
-          closeModal('edit-profile-modal');
-          showToast('Identitas web berhasil diperbarui di Google Sheets!');
-          await syncFromGoogleSheets(false);
-        } else {
-          showToast(res.message || 'Sandi Admin salah!', true);
+        const tagsEl = document.getElementById("detail-tags");
+        const tagList = String(post.tags || "").split(",").map((t) => t.trim()).filter(Boolean);
+        tagsEl.innerHTML = tagList.map((t) => `<span class="text-xs font-semibold px-2.5 py-0.5 rounded-lg theme-badge">#${escapeHtml(t)}</span>`).join("");
+
+        const actionsEl = document.getElementById("detail-actions");
+        actionsEl.innerHTML = state.adminPin
+          ? `<button onclick="handleDeletePost('${escapeAttribute(post.id)}', true)" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Postingan</button>`
+          : "";
+
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
         }
-      } catch (err) {
-        console.error(err);
-        showToast('Gagal menyimpan identitas ke Google Sheets.', true);
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = originalHTML;
         lucide.createIcons();
-      }
-    }
+      };
 
-    // ================= STATISTIK & LOG KUNJUNGAN =================
-    function renderVisitStatsAndLogs() {
-      document.getElementById('stat-total-visits').textContent = appState.visitStats.total;
-      const tbody = document.getElementById('visit-log-table-body');
-      const logs = appState.visitStats.recent;
+      window.closeDetailModal = function () {
+        const modal = document.getElementById("detail-modal");
+        const card = document.getElementById("detail-modal-card");
+        if (card) card.classList.remove("reader-fullscreen-active");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      };
 
-      if (!logs || logs.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="3" class="py-6 px-4 text-center text-theme-soft">Belum ada riwayat log kunjungan.</td></tr>`;
-        return;
-      }
+      window.toggleReaderFullscreen = function () {
+        const card = document.getElementById("detail-modal-card");
+        const label = document.getElementById("fullscreen-label");
+        if (!card) return;
+        const active = card.classList.toggle("reader-fullscreen-active");
+        if (label) label.textContent = active ? "Keluar Layar Penuh" : "Layar Penuh";
+      };
 
-      tbody.innerHTML = logs
-        .map(
-          (log) => `
-          <tr>
-            <td class="py-3 px-4 font-semibold text-theme-main">${escapeHTML(log.time)}</td>
-            <td class="py-3 px-4 text-theme-muted">${escapeHTML(log.device)}</td>
-            <td class="py-3 px-4 text-theme-primary font-medium">${escapeHTML(log.page)}</td>
-          </tr>
-        `
-        )
-        .join('');
-    }
+      // Admin & Hapus
+      window.openAdminModal = function () {
+        if (state.adminPin) {
+          state.adminPin = "";
+          localStorage.removeItem(STORAGE_KEYS.ADMIN_PIN);
+          renderAll();
+          showToast("Mode Admin dinonaktifkan.", "info");
+          return;
+        }
+        const modal = document.getElementById("admin-modal");
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+          document.getElementById("admin-pin-input").focus();
+        }
+      };
 
-    function openVisitLogModal() {
-      openModal('visit-log-modal');
-    }
+      window.closeAdminModal = function () {
+        const modal = document.getElementById("admin-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      };
 
-    // ================= UTILITAS MODAL, MENU & TOAST =================
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-      document.body.classList.add('overflow-hidden');
-    }
+      window.handleAdminPinSubmit = function (e) {
+        e.preventDefault();
+        const pin = document.getElementById("admin-pin-input").value.trim();
+        if (!pin) return;
+        state.adminPin = pin;
+        localStorage.setItem(STORAGE_KEYS.ADMIN_PIN, pin);
+        document.getElementById("admin-pin-input").value = "";
+        window.closeAdminModal();
+        renderAll();
+        showToast("Mode Admin diaktifkan.", "success");
+      };
 
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-      document.body.classList.remove('overflow-hidden');
-    }
+      window.handleDeletePost = async function (postId, closeAfter = false) {
+        if (!state.adminPin) {
+          window.openAdminModal();
+          return;
+        }
+        try {
+          const res = await postToGas({ action: "deletePost", id: postId, pin: state.adminPin });
+          if (res && res.status === "error") {
+            showToast(res.message || "Gagal menghapus postingan.", "error");
+            return;
+          }
+          state.posts = state.posts.filter((p) => String(p.id) !== String(postId));
+          localStorage.setItem(STORAGE_KEYS.CACHE_DATA, JSON.stringify({
+            posts: state.posts,
+            chats: state.chats,
+            visits: state.visits,
+            totalVisits: state.totalVisits,
+            profile: state.profile,
+            isUsingStarterPosts: state.isUsingStarterPosts
+          }));
+          if (closeAfter) window.closeDetailModal();
+          renderAll();
+          showToast("Postingan berhasil dihapus.", "success");
+        } catch (err) {
+          showToast("Gagal menghubungi server penghapusan.", "error");
+        }
+      };
 
-    function toggleMobileMenu() {
-      document.getElementById('mobile-menu').classList.toggle('hidden');
-    }
+      window.handleDeleteChat = async function (chatId) {
+        if (!state.adminPin) {
+          window.openAdminModal();
+          return;
+        }
+        try {
+          const res = await postToGas({ action: "deleteChat", id: chatId, pin: state.adminPin });
+          if (res && res.status === "error") {
+            showToast(res.message || "Gagal menghapus pesan.", "error");
+            return;
+          }
+          state.chats = state.chats.filter((c) => String(c.id) !== String(chatId));
+          renderChats();
+          lucide.createIcons();
+          showToast("Pesan obrolan berhasil dihapus.", "success");
+        } catch (err) {
+          showToast("Gagal menghapus pesan.", "error");
+        }
+      };
 
-    function showToast(msg, isError = false) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = `pointer-events-auto ${
-        isError ? 'bg-rose-600' : 'bg-slate-900'
-      } text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5 animate-fade-in`;
-      toast.innerHTML = `<i data-lucide="${isError ? 'alert-circle' : 'check-circle'}" class="w-4 h-4 ${
-        isError ? 'text-white' : 'text-emerald-400'
-      } shrink-0"></i><span>${escapeHTML(msg)}</span>`;
-      container.appendChild(toast);
-      lucide.createIcons();
+      window.handleSendChat = async function (e) {
+        e.preventDefault();
+        const name = document.getElementById("chat-name").value.trim();
+        const role = document.getElementById("chat-role").value;
+        const message = document.getElementById("chat-message").value.trim();
+        if (!name || !message) return;
 
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3500);
-    }
+        const chatItem = {
+          id: "CHAT-" + Date.now(),
+          name,
+          role,
+          message,
+          date: new Date().toLocaleString("id-ID")
+        };
 
-    function escapeHTML(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
+        try {
+          await postToGas({ action: "addChat", chat: chatItem, ...chatItem });
+          state.chats.unshift(chatItem);
+          document.getElementById("chat-message").value = "";
+          renderChats();
+          lucide.createIcons();
+          showToast("Pesan terkirim!", "success");
+        } catch (err) {
+          showToast("Gagal mengirim pesan.", "error");
+        }
+      };
 
-    window.addEventListener('click', (e) => {
-      if (e.target === document.getElementById('reader-modal')) closeReaderModal();
-      ['create-modal', 'visit-log-modal', 'edit-profile-modal', 'admin-auth-modal'].forEach((modalId) => {
-        const el = document.getElementById(modalId);
-        if (e.target === el) closeModal(modalId);
+      window.openEditProfileModal = function () {
+        document.getElementById("profile-web-title").value = state.profile.webTitle;
+        document.getElementById("profile-web-subtitle").value = state.profile.webSubtitle;
+        document.getElementById("profile-owner-badge").value = state.profile.ownerBadge;
+        document.getElementById("profile-hero-desc").value = state.profile.heroDescription;
+        const modal = document.getElementById("profile-modal");
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      };
+
+      window.closeEditProfileModal = function () {
+        const modal = document.getElementById("profile-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      };
+
+      window.handleSaveProfile = async function (e) {
+        e.preventDefault();
+        state.profile = {
+          webTitle: document.getElementById("profile-web-title").value.trim(),
+          webSubtitle: document.getElementById("profile-web-subtitle").value.trim(),
+          ownerBadge: document.getElementById("profile-owner-badge").value.trim(),
+          heroDescription: document.getElementById("profile-hero-desc").value.trim()
+        };
+        try {
+          await postToGas({ action: "updateProfile", profile: state.profile, ...state.profile });
+        } catch (_) {}
+        window.closeEditProfileModal();
+        renderAll();
+        showToast("Identitas web diperbarui.", "success");
+      };
+
+      window.openVisitLogModal = function () {
+        const modal = document.getElementById("visit-log-modal");
+        const content = document.getElementById("visit-log-content");
+        if (content) {
+          content.innerHTML = state.visits.length
+            ? state.visits.slice(0, 30).map((v) => `
+                <div class="p-2.5 rounded-xl theme-subtle flex items-center justify-between gap-2">
+                  <span class="font-medium text-theme-main">${escapeHtml(v.device || v.perangkat || "Browser")}</span>
+                  <span class="text-theme-soft">${escapeHtml(v.date || v.tanggal || "")}</span>
+                </div>
+              `).join("")
+            : `<p class="text-theme-soft">Log kunjungan tercatat otomatis saat terhubung ke Google Sheets.</p>`;
+        }
+        if (modal) {
+          modal.classList.remove("hidden");
+          modal.classList.add("flex");
+        }
+      };
+
+      window.closeVisitLogModal = function () {
+        const modal = document.getElementById("visit-log-modal");
+        if (modal) {
+          modal.classList.add("hidden");
+          modal.classList.remove("flex");
+        }
+      };
+
+      // ================= INISIALISASI =================
+      document.addEventListener("DOMContentLoaded", function () {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.THEME) || "ocean";
+        window.setTheme(savedTheme);
+        loadFallbackOrStarterData();
+        renderAll();
+        window.syncFromGoogleSheets(false);
+        if (APPS_SCRIPT_URL) {
+          postToGas({
+            action: "logVisit",
+            device: /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? "Mobile" : "Desktop"
+          }).catch(() => {});
+        }
       });
-    });
+    })();
   </script>
 </body>
 </html>
