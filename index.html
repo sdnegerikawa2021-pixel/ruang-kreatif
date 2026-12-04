@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ruang Kreatif & Karya — Portal Digital Pribadi</title>
+  <title>Ruang Kreatif &amp; Karya — Portal Digital Pribadi</title>
 
   <!-- Google Fonts: Plus Jakarta Sans, Inter & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -236,7 +236,7 @@
   <header class="sticky top-0 z-40 theme-header">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
-        
+
         <!-- Logo & Judul Global -->
         <a href="#beranda" onclick="resetFilters()" class="flex items-center gap-3 group shrink-0">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-sm group-hover:scale-105 transition-transform" style="background: linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to));">
@@ -376,7 +376,7 @@
   <section id="beranda" class="pt-7 pb-4">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        
+
         <!-- Kartu Sapaan & Identitas Utama -->
         <div class="lg:col-span-8 grad-box p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
           <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
@@ -493,7 +493,7 @@
             <div class="text-xs sm:text-sm">
               <p class="font-display font-bold text-theme-main">Menampilkan Contoh Konten Panduan Awal</p>
               <p class="text-theme-muted mt-0.5">
-                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong. Klik <strong>Posting Baru</strong> untuk menerbitkan cerpen interaktif, artikel, komik, atau foto/video langsung dari perangkat!
+                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong atau sedang mode pratinjau. Klik <strong>Posting Baru</strong> untuk menerbitkan cerpen interaktif, artikel, komik, atau foto/video langsung dari perangkat!
               </p>
             </div>
           </div>
@@ -695,7 +695,7 @@
             </div>
             <div class="flex items-center gap-2">
               <i data-lucide="sparkles" class="w-4 h-4 text-theme-primary"></i>
-              <span>Mendukung <strong>Cerpen Berkode HTML</strong></span>
+              <span>Mendukung <strong>Cerpen Berkode HTML</strong> &amp; Audio</span>
             </div>
           </div>
         </div>
@@ -767,9 +767,9 @@
       </div>
 
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-theme-soft">
-        <p>&copy; 2026 <span id="footer-copyright-name">Ruang Kreatif &amp; Karya</span>. Dibangun sebagai portal digital bermanfaat.</p>
+        <p>developed by mandaniarkinarsih &bull; &copy; 2026 <span id="footer-copyright-name">Ruang Kreatif &amp; Karya</span></p>
         <div class="flex items-center gap-3">
-          <span>Google Sheets + Drive • v3.0</span>
+          <span>Google Sheets + Drive &bull; v3.1</span>
           <!-- Tombol Tersembunyi untuk Mengaktifkan/Menonaktifkan Mode Hapus Admin -->
           <button
             id="footer-admin-toggle"
@@ -785,19 +785,30 @@
     </div>
   </footer>
 
-  <!-- ================= MODAL 1: MODE BACA / CERPEN INTERAKTIF / KOMIK / MEDIA ================= -->
+  <!-- ================= MODAL 1: MODE BACA / CERPEN INTERAKTIF (<iframe srcdoc="...">) / KOMIK / MEDIA ================= -->
   <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
-    <div id="reader-modal-box" class="grad-box max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-5 py-3.5 theme-subtle flex items-center justify-between gap-3 shrink-0">
+    <div id="reader-modal-box" class="grad-box max-w-5xl w-full max-h-[94vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-4 sm:px-5 py-3.5 theme-subtle flex items-center justify-between gap-3 shrink-0 flex-wrap">
         <div class="flex items-center gap-2 flex-wrap">
           <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold theme-badge">Kategori</span>
           <span id="modal-interactive-pill" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 items-center gap-1">
-            <i data-lucide="sparkles" class="w-3 h-3"></i> Cerpen Interaktif
+            <i data-lucide="sparkles" class="w-3 h-3"></i> Cerpen HTML Terisolasi
           </span>
           <span id="modal-date-text" class="text-xs text-theme-soft">Tanggal</span>
         </div>
 
-        <div class="flex items-center gap-1.5">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <!-- Tombol Buka Cerpen HTML di Tab Baru -->
+          <button
+            id="btn-open-html-tab"
+            onclick="openCurrentHtmlInNewTab()"
+            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold theme-subtle text-theme-primary hover:opacity-85 cursor-pointer"
+            title="Buka Cerpen HTML di Tab Baru"
+          >
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+            <span>Buka di Tab Baru</span>
+          </button>
+
           <!-- Tombol Fullscreen Reader (muncul khusus saat membaca cerpen berkode HTML) -->
           <button
             id="btn-toggle-fullscreen-reader"
@@ -815,20 +826,20 @@
         </div>
       </div>
 
-      <div id="reader-modal-body" class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-5">
+      <div id="reader-modal-body" class="p-4 sm:p-7 overflow-y-auto flex-1 space-y-5">
         <!-- Konten dinamis -->
       </div>
 
-      <div class="px-5 py-3 theme-subtle flex items-center justify-between shrink-0">
+      <div class="px-5 py-3 theme-subtle flex items-center justify-between gap-3 shrink-0">
         <div id="modal-tags-list" class="flex flex-wrap gap-1.5"></div>
-        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">
+        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer shrink-0">
           Tutup
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 2: + POSTING BARU (CERPEN HTML + TAUTAN EKSTERNAL + UPLOAD FILE) ================= -->
+  <!-- ================= MODAL 2: + POSTING BARU (3 MODE CERITA + PRATINJAU HTML + UNGGAH FILE) ================= -->
   <div id="create-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
     <div class="grad-box max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
       <div class="px-6 py-4 theme-subtle flex items-center justify-between shrink-0">
@@ -838,7 +849,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-base text-theme-main">Terbitkan Karya / Postingan Baru</h3>
-            <p class="text-[11px] text-theme-soft">Mendukung Cerpen Berkode HTML, Tautan Novel, &amp; Unggah File ke Drive</p>
+            <p class="text-[11px] text-theme-soft">Cerpen HTML Interaktif, Teks Biasa, Tautan Novel &amp; Unggah Media</p>
           </div>
         </div>
         <button onclick="closeModal('create-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
@@ -878,7 +889,7 @@
             <input
               type="text"
               id="post-tags"
-              placeholder="cerpen, fiksi, edukasi"
+              placeholder="cerpen, interaktif, fiksi"
               class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
             />
           </div>
@@ -906,53 +917,86 @@
           />
         </div>
 
-        <!-- PEMILIH MODE PENYAJIAN KONTEN (TEKS BIASA vs CERPEN KODE HTML vs TAUTAN EKSTERNAL) -->
+        <!-- PEMILIH 3 MODE PENYAJIAN CERITA / KONTEN -->
         <div id="story-mode-selector-box" class="p-4 rounded-2xl theme-subtle space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <span class="text-xs font-bold text-theme-main flex items-center gap-1.5">
               <i data-lucide="layout-template" class="w-4 h-4 text-theme-primary"></i>
-              Cara Penyajian Cerita / Konten:
+              Mode Penyajian Cerita / Konten:
             </span>
-            <div class="inline-flex rounded-xl p-1 gap-1" style="background-color: var(--bg-card);">
+            <div class="inline-flex flex-wrap rounded-xl p-1 gap-1" style="background-color: var(--bg-card);">
               <button type="button" onclick="setStoryContentMode('html')" id="mode-btn-html" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer">
-                Kode HTML (Tampil Langsung)
+                Kode HTML Interaktif
               </button>
               <button type="button" onclick="setStoryContentMode('text')" id="mode-btn-text" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
                 Teks Biasa
               </button>
               <button type="button" onclick="setStoryContentMode('external')" id="mode-btn-external" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
-                Tautan Novel / Eksternal
+                Tautan Eksternal
               </button>
             </div>
           </div>
 
           <p id="story-mode-hint" class="text-[11px] text-theme-muted leading-relaxed">
-            <strong>Mode Cerpen Berkode HTML:</strong> Tempelkan kode HTML cerpen utuh (misalnya dari Gemini Canvas lengkap dengan <code>&lt;style&gt;</code>). Pengunjung akan langsung membacanya di dalam web dengan desain aslinya tanpa dialihkan keluar!
+            <strong>Mode Kode HTML Interaktif:</strong> Tempelkan kode HTML cerpen utuh (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code>, atau blok HTML). Cerpen dirender terisolasi di dalam <code>&lt;iframe srcdoc&gt;</code> tanpa bentrok dengan tema web utama.
           </p>
         </div>
 
-        <!-- AREA INPUT KONTEN UTAMA (TEKS BIASA ATAU KODE HTML) -->
-        <div id="post-content-wrapper">
-          <div class="flex items-center justify-between mb-1">
+        <!-- AREA INPUT KONTEN UTAMA -->
+        <div id="post-content-wrapper" class="space-y-2">
+          <div class="flex items-center justify-between flex-wrap gap-2">
             <label id="post-content-label" class="block text-xs font-semibold text-theme-muted">Kode HTML Cerpen Interaktif</label>
-            <button
-              type="button"
-              id="btn-preview-html-code"
-              onclick="previewDraftHtmlStory()"
-              class="inline-flex items-center gap-1 text-[11px] font-bold text-theme-primary hover:underline cursor-pointer"
-            >
-              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
-              <span>Pratinjau Tampilan Cerpen</span>
-            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="btn-toggle-inline-preview"
+                onclick="toggleInlineHtmlPreview()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-bold theme-badge hover:opacity-85 cursor-pointer"
+              >
+                <i data-lucide="split-square-horizontal" class="w-3.5 h-3.5"></i>
+                <span id="inline-preview-btn-label">Pratinjau Langsung</span>
+              </button>
+              <button
+                type="button"
+                id="btn-preview-html-code"
+                onclick="previewDraftHtmlStory()"
+                class="inline-flex items-center gap-1 text-[11px] font-bold text-theme-primary hover:underline cursor-pointer"
+              >
+                <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                <span>Buka di Modal Baca</span>
+              </button>
+            </div>
           </div>
+
           <textarea
             id="post-content"
             rows="6"
-            placeholder="Tempelkan kode <!DOCTYPE html>... atau HTML cerpen cantikmu di sini..."
+            placeholder="Tempelkan kode <!DOCTYPE html>... atau blok HTML cerpen Anda di sini..."
             class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl theme-input font-mono"
           ></textarea>
-          <p id="html-char-counter" class="text-[11px] text-theme-soft mt-1 flex items-center justify-between">
-            <span>Tips: Pastikan kode berada di bawah 48.000 karakter agar tersimpan utuh di satu sel Google Sheets.</span>
+
+          <!-- Panel Pratinjau Langsung di Dalam Form -->
+          <div id="inline-html-preview-panel" class="hidden rounded-2xl overflow-hidden border" style="border-color: color-mix(in srgb, var(--primary) 25%, transparent);">
+            <div class="px-3.5 py-2 theme-subtle flex items-center justify-between text-[11px]">
+              <span class="font-bold text-theme-main flex items-center gap-1.5">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-theme-primary"></i>
+                Pratinjau Langsung (&lt;iframe srcdoc&gt;)
+              </span>
+              <button type="button" onclick="toggleInlineHtmlPreview(false)" class="text-theme-soft hover:text-theme-primary cursor-pointer">
+                Sembunyikan
+              </button>
+            </div>
+            <iframe
+              id="inline-draft-preview-iframe"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              class="w-full border-0 block bg-white"
+              style="min-height: 360px; height: 42vh;"
+              title="Pratinjau Cerpen HTML"
+            ></iframe>
+          </div>
+
+          <p id="html-char-counter" class="text-[11px] text-theme-soft flex items-center justify-between gap-2">
+            <span>Tips: Pastikan di bawah ~48.000 karakter bila disimpan langsung ke satu sel Google Sheets.</span>
             <span id="char-count-num">0 karakter</span>
           </p>
         </div>
@@ -961,16 +1005,16 @@
         <div id="external-link-wrapper" class="p-4 rounded-2xl theme-subtle space-y-2">
           <label id="post-app-url-label" class="block text-xs font-bold text-theme-main flex items-center gap-1.5">
             <i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i>
-            <span>Tautan Halaman Eksternal (Opsional — untuk Novel / Cerita Panjang / Demo App)</span>
+            <span>Tautan Eksternal (Opsional — untuk Novel / Cerita Panjang / Aplikasi)</span>
           </label>
           <input
             type="url"
             id="post-app-url"
-            placeholder="https://... (Contoh: tautan bab novel panjang di blog / Google Drive / halaman khusus)"
+            placeholder="https://... (Tautan bab novel panjang, halaman cerita eksternal, atau demo aplikasi)"
             class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
           />
           <p class="text-[11px] text-theme-soft">
-            Bisa dikombinasikan: misalnya menulis sinopsis/bab pembuka di atas, lalu menaruh tautan kelanjutan novel panjang di kolom ini.
+            Cocok untuk novel berseri atau cerita panjang eksternal agar pengunjung tidak merasa tersesat saat mencari kelanjutan bab.
           </p>
         </div>
 
@@ -994,7 +1038,7 @@
               class="block w-full text-xs text-theme-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-700 cursor-pointer"
             />
             <p id="upload-helper-text" class="text-[11px] text-theme-soft mt-1.5">
-              Pilih foto sampul cerpen, gambar ilustrasi, video singkat, atau pilih banyak gambar sekaligus untuk <strong>Komik</strong>.
+              Pilih foto sampul, ilustrasi, video singkat, atau pilih banyak gambar sekaligus untuk <strong>Komik</strong>.
             </p>
           </div>
 
@@ -1034,7 +1078,7 @@
           </div>
           <div>
             <h3 class="font-display font-bold text-base text-theme-main">Riwayat Log Kunjungan (Google Sheets)</h3>
-            <p class="text-[11px] text-theme-soft">20 aktivitas kunjungan terbaru yang tercatat</p>
+            <p class="text-[11px] text-theme-soft">Aktivitas kunjungan terbaru yang tercatat</p>
           </div>
         </div>
         <button onclick="closeModal('visit-log-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
@@ -1165,37 +1209,133 @@
 
   <!-- ================= JAVASCRIPT & INTEGRASI GOOGLE APPS SCRIPT ================= -->
   <script>
-    const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzT9M0_XLOFklesZZcG1bBuDym-zX02AttgJiyC2olKeQdgJNLa5TfjifdAHNGAxqrv/exec';
+    /**
+     * Ganti nilai APPS_SCRIPT_URL di bawah ini dengan URL Web App Google Apps Script Anda
+     * (akhiran `/exec`) jika ingin menghubungkan ke spreadsheet/drive milik Anda sendiri.
+     */
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzT9M0_XLOFklesZZcG1bBuDym-zX02AttgJiyC2olKeQdgJNLa5TfjifdAHNGAxqrv/exec';
 
-    // Contoh Cerpen Berkode HTML Interaktif sebagai panduan awal jika Sheets masih kosong
+    // Contoh Cerpen Berkode HTML Interaktif ("Yang Datang dari Obrolan Sore") sebagai panduan awal
     const sampleHtmlCerpen = `<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<style>
-  body {
-    margin: 0; padding: 2.5rem 1.75rem;
-    background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f3443 100%);
-    color: #f8fafc; font-family: Georgia, serif; line-height: 1.9;
-  }
-  .container { max-width: 650px; margin: 0 auto; }
-  .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #7dd3fc; font-family: sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  h1 { font-size: 2rem; margin: 0.75rem 0 0.25rem; color: #ffffff; line-height: 1.25; }
-  .meta { color: #94a3b8; font-family: sans-serif; font-size: 13px; margin-bottom: 2rem; border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 1rem; }
-  p { font-size: 1.08rem; color: #e2e8f0; margin-bottom: 1.35rem; }
-  .dropcap::first-letter { float: left; font-size: 3.4rem; line-height: 0.85; padding-right: 10px; color: #38bdf8; font-weight: bold; }
-  .quote { border-left: 3px solid #38bdf8; padding-left: 1rem; margin: 1.75rem 0; font-style: italic; color: #bae6fd; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yang Datang dari Obrolan Sore — Cerpen Inspiratif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..600;1,400..600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400..600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <style>
+    :root {
+      --bg-page: #FAF6F0;
+      --bg-surface: #FFFDF9;
+      --bg-subtle: #F2EAE0;
+      --text-main: #2C241E;
+      --text-muted: #695546;
+      --accent-coffee: #8C583A;
+      --accent-amber: #C48B5A;
+      --border-soft: rgba(140, 88, 58, 0.16);
+      --story-font-size: 1.08rem;
+      --story-line-height: 1.9;
+    }
+    html.night-mode {
+      --bg-page: #171310;
+      --bg-surface: #201A16;
+      --bg-subtle: #2A221C;
+      --text-main: #EFE7DD;
+      --text-muted: #B9A795;
+      --accent-coffee: #C48B5A;
+      --accent-amber: #D8A272;
+      --border-soft: rgba(196, 139, 90, 0.22);
+    }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .story-prose p {
+      font-family: 'Lora', Georgia, serif;
+      font-size: var(--story-font-size);
+      line-height: var(--story-line-height);
+      color: var(--text-main);
+      margin-bottom: 1.25rem;
+    }
+    .story-prose .lead-paragraph::first-letter {
+      font-family: 'Playfair Display', Georgia, serif;
+      float: left;
+      font-size: 3.25rem;
+      line-height: 0.9;
+      padding-top: 0.18rem;
+      padding-right: 0.6rem;
+      font-weight: 700;
+      color: var(--accent-coffee);
+    }
+    .pull-quote {
+      background-color: var(--bg-subtle);
+      border-left: 3.5px solid var(--accent-amber);
+      border-radius: 0 1rem 1rem 0;
+    }
+  </style>
 </head>
-<body>
-  <div class="container">
-    <span class="tag">Contoh Cerpen Interaktif</span>
-    <h1>Lentera di Ujung Dermaga Senja</h1>
-    <div class="meta">Ditampilkan langsung di dalam web dengan desain HTML khusus</div>
-    <p class="dropcap">Angin laut berembus pelan membawa aroma garam dan kenangan yang tak pernah benar-benar pergi dari dermaga kayu itu. Di ujung titian, sebuah lentera tua tetap menyala setiap kali matahari tenggelam di balik cakrawala.</p>
-    <div class="quote">"Setiap cerita yang ditulis dengan hati akan selalu menemukan pembacanya sendiri."</div>
-    <p>Begitulah cara kerja fitur Cerpen Berkode HTML di portal ini: kamu bisa menempelkan kode HTML cerpen lengkap dengan tipografi, warna latar, dan tata letaknya—dan pengunjung langsung menikmatinya di dalam halaman web tanpa merasa dialihkan keluar.</p>
+<body class="min-h-screen p-4 sm:p-8">
+  <div class="max-w-3xl mx-auto rounded-3xl border p-6 sm:p-10 shadow-sm" style="background-color: var(--bg-surface); border-color: var(--border-soft);">
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-5 mb-6 border-b" style="border-color: var(--border-soft);">
+      <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full" style="background-color: var(--bg-subtle); color: var(--accent-coffee);">Cerpen Interaktif</span>
+      <div class="flex items-center gap-2">
+        <button type="button" id="fontSmaller" class="px-2.5 py-1 rounded-lg text-xs font-bold border" style="border-color: var(--border-soft);">A-</button>
+        <button type="button" id="fontLarger" class="px-2.5 py-1 rounded-lg text-xs font-bold border" style="border-color: var(--border-soft);">A+</button>
+        <button type="button" id="toggleNight" class="px-3 py-1 rounded-lg text-xs font-semibold border" style="border-color: var(--border-soft); background-color: var(--bg-subtle);">Mode Malam</button>
+      </div>
+    </div>
+
+    <header class="text-center mb-8">
+      <h1 class="text-2xl sm:text-4xl font-bold mb-2" style="font-family: 'Playfair Display', Georgia, serif;">Yang Datang dari Obrolan Sore</h1>
+      <p class="italic text-sm sm:text-base" style="color: var(--text-muted); font-family: 'Lora', Georgia, serif;">Tentang kopi sore di beranda kayu, keinginan lama yang tertunda, dan sahabat yang membuka cara pandang baru.</p>
+    </header>
+
+    <div class="story-prose">
+      <p class="lead-paragraph">Pagi di pinggiran kota kecil itu selalu dimulai dengan suara yang sama: deru kendaraan yang melintas pelan, kicau burung di pepohonan, dan aroma kopi tubruk hangat di atas meja kayu beranda. Di balik meja itulah Raka sering duduk menatap layar laptopnya.</p>
+      <p>Sebagai pendidik sekaligus pengelola administrasi sekolah, hari-hari Raka dipenuhi banyak urusan. Namun ada satu keinginan lama yang terus berputar di kepalanya: membuat aplikasi sederhana sendiri yang membantu pekerjaan sehari-hari dan membuat belajar lebih hidup.</p>
+      <blockquote class="pull-quote my-6 px-4 py-3">
+        <p class="italic !mb-1" style="color: var(--text-main);">&ldquo;Alatnya sudah ada di depan mata, tapi kita baru sadar manfaatnya pas lihat cara pakainya dari sudut pandang berbeda.&rdquo;</p>
+        <footer class="text-xs font-semibold uppercase" style="color: var(--accent-coffee);">— Obrolan sore Raka &amp; Bima</footer>
+      </blockquote>
+      <p>Sore itu, obrolan ringan bersama sahabat lamanya membuka cara pandang baru. Raka mulai berdiskusi langkah demi langkah, menyusun ide sedikit demi sedikit, dan merasakan bahwa memulai tidak selalu harus menakutkan.</p>
+      <p class="text-xs pt-4 border-t" style="color: var(--text-muted); border-color: var(--border-soft);">developed by mandaniarkinarsih</p>
+    </div>
   </div>
+
+  <script>
+    (function () {
+      let scale = 1.08;
+      const root = document.documentElement;
+      const nightBtn = document.getElementById('toggleNight');
+      const smallerBtn = document.getElementById('fontSmaller');
+      const largerBtn = document.getElementById('fontLarger');
+
+      if (nightBtn) {
+        nightBtn.addEventListener('click', function () {
+          root.classList.toggle('night-mode');
+          const active = root.classList.contains('night-mode');
+          nightBtn.textContent = active ? 'Mode Siang' : 'Mode Malam';
+        });
+      }
+      if (smallerBtn) {
+        smallerBtn.addEventListener('click', function () {
+          scale = Math.max(0.92, +(scale - 0.06).toFixed(2));
+          root.style.setProperty('--story-font-size', scale + 'rem');
+        });
+      }
+      if (largerBtn) {
+        largerBtn.addEventListener('click', function () {
+          scale = Math.min(1.36, +(scale + 0.06).toFixed(2));
+          root.style.setProperty('--story-font-size', scale + 'rem');
+        });
+      }
+    })();
+  <\/script>
 </body>
 </html>`;
 
@@ -1203,12 +1343,12 @@
       {
         id: 'STARTER-1',
         category: 'cerita',
-        title: 'Contoh: Lentera di Ujung Dermaga Senja (Cerpen Interaktif)',
-        excerpt: 'Contoh cerpen berkode HTML yang tampil langsung dengan tipografi dan latar khusus di dalam halaman web.',
+        title: 'Yang Datang dari Obrolan Sore (Cerpen HTML Terisolasi)',
+        excerpt: 'Cerpen interaktif berformat dokumen HTML utuh yang dirender di dalam <iframe srcdoc="..."> agar gaya, font, dan mode malamnya tidak bentrok dengan web utama.',
         content: sampleHtmlCerpen,
         date: 'Panduan Awal',
         archive: 'Desember 2026',
-        tags: ['cerpen', 'interaktif', 'fiksi'],
+        tags: ['cerpen', 'interaktif', 'html'],
         mediaUrl: '',
         appUrl: ''
       },
@@ -1247,7 +1387,8 @@
       pendingFiles: [],
       comicSlideIndex: 0,
       storyContentMode: 'html', // 'html' | 'text' | 'external'
-      isReaderFullscreen: false
+      isReaderFullscreen: false,
+      currentReaderHtmlSource: ''
     };
 
     let pendingAdminAction = null;
@@ -1260,7 +1401,12 @@
 
       const contentTextarea = document.getElementById('post-content');
       if (contentTextarea) {
-        contentTextarea.addEventListener('input', updateHtmlCharCounter);
+        contentTextarea.addEventListener('input', () => {
+          updateHtmlCharCounter();
+          if (document.getElementById('inline-html-preview-panel') && !document.getElementById('inline-html-preview-panel').classList.contains('hidden')) {
+            refreshInlineDraftPreview();
+          }
+        });
       }
 
       lucide.createIcons();
@@ -1298,19 +1444,148 @@
       }
     }
 
-    // ================= DETEKSI KONTEN BERKODE HTML =================
+    // ================= DETEKSI DOKUMEN / BLOK HTML CERPEN =================
     function isHtmlStoryContent(content) {
       if (!content) return false;
-      const trimmed = String(content).trim();
+      const raw = String(content).trim();
+      if (!raw) return false;
+
+      // Mendeteksi dokumen HTML penuh maupun potongan HTML terstruktur (style, script, tag semantik/kontainer)
       return (
-        /^<!doctype\s+html/i.test(trimmed) ||
-        /^<html[\s>]/i.test(trimmed) ||
-        /<style[\s>][\s\S]*<\/style>/i.test(trimmed) ||
-        (/^<(div|section|article|main|body|header)[\s>]/i.test(trimmed) && /<\/(div|section|article|main|body|header)>/i.test(trimmed))
+        /<!doctype\s+html/i.test(raw) ||
+        /<html[\s>]/i.test(raw) ||
+        /<head[\s>]/i.test(raw) ||
+        /<body[\s>]/i.test(raw) ||
+        /<style[\s>][\s\S]*<\/style>/i.test(raw) ||
+        /<script[\s>][\s\S]*<\/script>/i.test(raw) ||
+        /<audio[\s>]/i.test(raw) ||
+        /^<(article|section|div|main|header|figure|blockquote)[\s>][\s\S]*<\/(article|section|div|main|header|figure|blockquote)>$/i.test(raw)
       );
     }
 
+    /**
+     * Membungkus potongan HTML agar tetap memiliki struktur dokumen valid & dasar tipografi aman
+     * bila pengguna menempelkan cuplikan HTML tanpa <!DOCTYPE html>.
+     */
+    function buildIsolatedSrcdoc(rawContent) {
+      const str = String(rawContent || '').trim();
+      if (/<!doctype\s+html/i.test(str) || /<html[\s>]/i.test(str)) {
+        return str;
+      }
+
+      return `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 1.5rem;
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+${str}
+</body>
+</html>`;
+    }
+
+    /**
+     * Merender konten ke dalam target container; jika terdeteksi HTML, menggunakan <iframe srcdoc="...">
+     * dengan atribut sandbox yang mendukung skrip, mode malam, form/interaksi, dan audio masa depan.
+     */
+    function renderIsolatedHtmlIframe(containerEl, rawContent, titleText, options = {}) {
+      const srcdocHtml = buildIsolatedSrcdoc(rawContent);
+      const iframe = document.createElement('iframe');
+      iframe.srcdoc = srcdocHtml;
+      iframe.title = titleText || 'Cerpen Interaktif';
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+      iframe.style.width = '100%';
+      iframe.style.minHeight = options.minHeight || '75vh';
+      iframe.style.height = options.height || '75vh';
+      iframe.style.border = '0';
+      iframe.style.display = 'block';
+      iframe.style.backgroundColor = '#ffffff';
+      if (options.id) iframe.id = options.id;
+
+      // Penyesuaian tinggi otomatis ringan jika dokumen di dalam iframe melaporkan tinggi kontennya
+      iframe.addEventListener('load', () => {
+        try {
+          const doc = iframe.contentDocument || (iframe.contentWindow && iframe.contentWindow.document);
+          if (doc && doc.body) {
+            const measuredHeight = Math.max(
+              doc.body.scrollHeight || 0,
+              doc.documentElement ? doc.documentElement.scrollHeight : 0
+            );
+            if (measuredHeight > 300 && !options.fixedHeight) {
+              const clamped = Math.min(Math.max(measuredHeight + 36, 520), 2400);
+              iframe.style.height = clamped + 'px';
+            }
+          }
+        } catch (err) {
+          // Diabaikan jika dibatasi kebijakan frame browser
+        }
+      });
+
+      containerEl.innerHTML = '';
+      containerEl.appendChild(iframe);
+      return iframe;
+    }
+
     // ================= SINKRONISASI GOOGLE SHEETS =================
+    async function fetchInitialDataWithFallback() {
+      const candidateUrls = [
+        `${APPS_SCRIPT_URL}?action=getAllData`,
+        `${APPS_SCRIPT_URL}`,
+        `${APPS_SCRIPT_URL}?action=getData`,
+        `${APPS_SCRIPT_URL}?action=read`
+      ];
+
+      let lastError = new Error('Gagal membaca data dari Google Sheets');
+
+      for (const url of candidateUrls) {
+        try {
+          const response = await fetch(url);
+          if (!response.ok) continue;
+
+          const data = await response.json();
+
+          // Jika GAS mengembalikan error khusus nama action, lanjutkan ke kandidat URL berikutnya
+          if (data && data.status === 'error' && /action/i.test(String(data.message || ''))) {
+            lastError = new Error(data.message);
+            continue;
+          }
+
+          // Jika GAS mengembalikan error lain yang valid, lempar agar ditangani
+          if (data && data.status === 'error') {
+            throw new Error(data.message || 'Gagal membaca data dari Sheets');
+          }
+
+          // Normalisasi struktur respons agar kompatibel dengan berbagai variasi Code.gs
+          if (data && (data.status === 'success' || Array.isArray(data) || data.postingan || data.posts || data.data)) {
+            const payload = data.data && typeof data.data === 'object' && !Array.isArray(data.data) ? data.data : data;
+            return {
+              status: 'success',
+              identitas: payload.identitas || payload.profile || payload.identity || {},
+              postingan: Array.isArray(payload)
+                ? payload
+                : payload.postingan || payload.posts || payload.items || [],
+              obrolan: payload.obrolan || payload.chats || payload.comments || [],
+              log: payload.log || payload.visits || { total: 0, recent: [] }
+            };
+          }
+        } catch (err) {
+          lastError = err;
+        }
+      }
+
+      throw lastError;
+    }
+
     async function syncFromGoogleSheets(manualTrigger = false) {
       const statusText = document.getElementById('sync-status-text');
       const syncDot = document.getElementById('sync-dot');
@@ -1320,13 +1595,7 @@
       if (syncIcon) syncIcon.classList.add('animate-spin');
 
       try {
-        const response = await fetch(`${GAS_WEB_APP_URL}?action=getAll`);
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const result = await response.json();
-        if (result.status !== 'success') {
-          throw new Error(result.message || 'Gagal membaca data dari Sheets');
-        }
+        const result = await fetchInitialDataWithFallback();
 
         if (result.identitas && Object.keys(result.identitas).length > 0) {
           appState.identitas = { ...appState.identitas, ...result.identitas };
@@ -1373,22 +1642,27 @@
         }
       } catch (err) {
         console.error('Kesalahan sinkronisasi Google Sheets:', err);
-        if (statusText) statusText.textContent = 'Gagal terhubung ke Sheets';
+        if (statusText) statusText.textContent = 'Mode Pratinjau / Offline';
         if (syncDot) {
           syncDot.classList.remove('bg-amber-400', 'bg-emerald-500');
           syncDot.classList.add('bg-rose-500');
         }
-        document.getElementById('last-sync-time').textContent = 'Gangguan koneksi';
-        document.getElementById('sheets-badge-mini').textContent = 'Offline';
+        document.getElementById('last-sync-time').textContent = 'Contoh Panduan';
+        document.getElementById('sheets-badge-mini').textContent = 'Demo';
 
         if (appState.posts.length === 0) {
           appState.posts = [...fallbackStarterPosts];
           appState.isUsingFallbackPosts = true;
+          document.getElementById('starter-guide-banner').classList.remove('hidden');
           renderPosts();
           renderArchives();
           renderTags();
+          renderChats();
+          renderVisitStatsAndLogs();
         }
-        showToast('Gagal memuat data dari Google Sheets.', true);
+        if (manualTrigger) {
+          showToast('Menampilkan data contoh karena koneksi Sheets belum tersedia.', true);
+        }
       } finally {
         if (syncIcon) syncIcon.classList.remove('animate-spin');
         lucide.createIcons();
@@ -1396,7 +1670,7 @@
     }
 
     async function postToGoogleSheets(payload) {
-      const response = await fetch(GAS_WEB_APP_URL, {
+      const response = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
@@ -1729,7 +2003,7 @@
                     </div>
                     ${
                       isHtml
-                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">Tampilan Visual Khusus</span>`
+                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">Iframe Srcdoc Terisolasi</span>`
                         : mediaList.length > 1
                         ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">${mediaList.length} Halaman / Media</span>`
                         : post.appUrl
@@ -1923,37 +2197,42 @@
       renderPosts();
     }
 
-    // ================= MODAL DETAIL (CERPEN BERKODE HTML + KOMIK + MEDIA) =================
+    // ================= MODAL DETAIL (CERPEN BERKODE HTML <iframe srcdoc="..."> + KOMIK + MEDIA) =================
     function openPostDetail(id) {
       const post = appState.posts.find((p) => String(p.id) === String(id));
       if (!post) return;
 
       const meta = getCategoryMeta(post.category, post);
       const isHtml = isHtmlStoryContent(post.content);
+      appState.currentReaderHtmlSource = isHtml ? buildIsolatedSrcdoc(post.content) : '';
 
       document.getElementById('modal-category-badge').textContent = meta.label;
       document.getElementById('modal-date-text').textContent = `${post.date || ''} • Arsip ${post.archive || ''}`;
 
       const interactivePill = document.getElementById('modal-interactive-pill');
       const fullscreenBtn = document.getElementById('btn-toggle-fullscreen-reader');
+      const openTabBtn = document.getElementById('btn-open-html-tab');
 
       if (isHtml) {
         interactivePill.classList.remove('hidden');
         interactivePill.classList.add('inline-flex');
         fullscreenBtn.classList.remove('hidden');
         fullscreenBtn.classList.add('inline-flex');
+        openTabBtn.classList.remove('hidden');
+        openTabBtn.classList.add('inline-flex');
       } else {
         interactivePill.classList.add('hidden');
         interactivePill.classList.remove('inline-flex');
         fullscreenBtn.classList.add('hidden');
         fullscreenBtn.classList.remove('inline-flex');
+        openTabBtn.classList.add('hidden');
+        openTabBtn.classList.remove('inline-flex');
       }
 
       const body = document.getElementById('reader-modal-body');
       const mediaList = parseMediaUrls(post.mediaUrl);
       const isComic = String(post.category || '').toLowerCase() === 'komik' && mediaList.length > 0;
 
-      // Render Media / Komik
       let mediaPreviewHTML = '';
       if (isComic) {
         appState.comicSlideIndex = 0;
@@ -2039,30 +2318,6 @@
         </div>`;
       }
 
-      // Render Konten: Cerpen Berkode HTML Interaktif vs Teks Biasa
-      let storyBodyHTML = '';
-      if (isHtml) {
-        storyBodyHTML = `
-          <div class="rounded-2xl overflow-hidden border shadow-inner" style="border-color: color-mix(in srgb, var(--primary) 22%, transparent);">
-            <iframe
-              id="interactive-story-iframe"
-              sandbox="allow-scripts"
-              class="w-full border-0 block bg-white"
-              style="min-height: 480px; height: 62vh;"
-              title="${escapeHTML(post.title)}"
-            ></iframe>
-          </div>
-        `;
-      } else {
-        const paragraphs = String(post.content || '')
-          .split('\n')
-          .filter((line) => line.trim() !== '')
-          .map((line) => `<p class="font-serif-story text-base sm:text-[17px] text-theme-muted leading-relaxed">${escapeHTML(line)}</p>`)
-          .join('');
-        storyBodyHTML = `<div class="space-y-4">${paragraphs}</div>`;
-      }
-
-      // Tombol Tautan Eksternal (Novel / Cerita Panjang / Demo Aplikasi)
       let externalActionHTML = '';
       if (post.appUrl) {
         const isStoryCat = String(post.category || '').toLowerCase() === 'cerita';
@@ -2086,16 +2341,28 @@
           <p class="text-xs sm:text-sm text-theme-soft">${escapeHTML(post.excerpt)}</p>
         </div>
         ${mediaPreviewHTML}
-        ${storyBodyHTML}
+        <div id="post-body-container"></div>
         ${externalActionHTML}
       `;
 
-      // Masukkan srcdoc ke iframe setelah terpasang di DOM agar aman & mulus
+      const bodyContainer = document.getElementById('post-body-container');
       if (isHtml) {
-        const iframe = document.getElementById('interactive-story-iframe');
-        if (iframe) {
-          iframe.srcdoc = post.content;
-        }
+        const frameWrap = document.createElement('div');
+        frameWrap.className = 'rounded-2xl overflow-hidden border shadow-inner';
+        frameWrap.style.borderColor = 'color-mix(in srgb, var(--primary) 22%, transparent)';
+        bodyContainer.appendChild(frameWrap);
+        renderIsolatedHtmlIframe(frameWrap, post.content, post.title, {
+          id: 'interactive-story-iframe',
+          minHeight: '75vh',
+          height: '75vh'
+        });
+      } else {
+        const paragraphs = String(post.content || '')
+          .split('\n')
+          .filter((line) => line.trim() !== '')
+          .map((line) => `<p class="font-serif-story text-base sm:text-[17px] text-theme-muted leading-relaxed">${escapeHTML(line)}</p>`)
+          .join('');
+        bodyContainer.innerHTML = `<div class="space-y-4">${paragraphs}</div>`;
       }
 
       const tagsArr = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
@@ -2105,6 +2372,18 @@
 
       openModal('reader-modal');
       lucide.createIcons();
+    }
+
+    function openCurrentHtmlInNewTab() {
+      if (!appState.currentReaderHtmlSource) return;
+      try {
+        const blob = new Blob([appState.currentReaderHtmlSource], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
+        window.open(blobUrl, '_blank', 'noopener,noreferrer');
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 60000);
+      } catch (err) {
+        showToast('Tidak dapat membuka tab baru pada browser ini.', true);
+      }
     }
 
     function toggleFullscreenReader() {
@@ -2117,12 +2396,12 @@
 
       if (appState.isReaderFullscreen) {
         box.classList.add('reader-fullscreen-active');
-        if (iframe) iframe.style.height = '76vh';
+        if (iframe) iframe.style.minHeight = '82vh';
         label.textContent = 'Keluar Layar Penuh';
         icon.setAttribute('data-lucide', 'minimize-2');
       } else {
         box.classList.remove('reader-fullscreen-active');
-        if (iframe) iframe.style.height = '62vh';
+        if (iframe) iframe.style.minHeight = '75vh';
         label.textContent = 'Layar Penuh';
         icon.setAttribute('data-lucide', 'maximize-2');
       }
@@ -2133,10 +2412,42 @@
       if (appState.isReaderFullscreen) {
         toggleFullscreenReader();
       }
+      appState.currentReaderHtmlSource = '';
       closeModal('reader-modal');
     }
 
-    // Pratinjau Cerpen Berkode HTML langsung dari Form Posting Baru sebelum disimpan
+    function toggleInlineHtmlPreview(forceState = null) {
+      const panel = document.getElementById('inline-html-preview-panel');
+      const label = document.getElementById('inline-preview-btn-label');
+      if (!panel) return;
+
+      const shouldShow = typeof forceState === 'boolean' ? forceState : panel.classList.contains('hidden');
+      if (shouldShow) {
+        panel.classList.remove('hidden');
+        if (label) label.textContent = 'Perbarui Pratinjau';
+        refreshInlineDraftPreview();
+      } else {
+        panel.classList.add('hidden');
+        if (label) label.textContent = 'Pratinjau Langsung';
+      }
+      lucide.createIcons();
+    }
+
+    function refreshInlineDraftPreview() {
+      const rawHtml = document.getElementById('post-content').value.trim();
+      const title = document.getElementById('post-title').value.trim() || 'Pratinjau Cerpen HTML';
+      const iframe = document.getElementById('inline-draft-preview-iframe');
+      if (!iframe) return;
+
+      if (!rawHtml) {
+        iframe.srcdoc = '<!DOCTYPE html><html lang="id"><body style="font-family:sans-serif;padding:1.5rem;color:#64748b;">Tempelkan kode HTML cerpen untuk melihat pratinjau langsung.</body></html>';
+        return;
+      }
+      iframe.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
+      iframe.title = title;
+      iframe.srcdoc = buildIsolatedSrcdoc(rawHtml);
+    }
+
     function previewDraftHtmlStory() {
       const rawHtml = document.getElementById('post-content').value.trim();
       const title = document.getElementById('post-title').value.trim() || 'Pratinjau Cerpen Interaktif';
@@ -2160,13 +2471,11 @@
         appUrl: ''
       };
 
-      // Simpan sementara ke array lookup sementara dan buka modal pembaca
       const existingIdx = appState.posts.findIndex((p) => p.id === 'DRAFT-PREVIEW');
       if (existingIdx >= 0) appState.posts[existingIdx] = tempPost;
       else appState.posts.unshift(tempPost);
 
       openPostDetail('DRAFT-PREVIEW');
-      // Hapus kembali draft sementara setelah dibuka agar tidak mengotori daftar utama
       appState.posts = appState.posts.filter((p) => p.id !== 'DRAFT-PREVIEW');
     }
 
@@ -2299,11 +2608,12 @@
       }
     }
 
-    // ================= PILIH FILE LANGSUNG & MODE CERPEN DI FORM POSTING =================
+    // ================= PILIH FILE LANGSUNG & 3 MODE CERPEN DI FORM POSTING =================
     function openCreateModal() {
       appState.pendingFiles = [];
       document.getElementById('file-preview-box').innerHTML = '';
       document.getElementById('file-preview-box').classList.add('hidden');
+      toggleInlineHtmlPreview(false);
       if (appState.adminPinCache) {
         document.getElementById('post-admin-pin').value = appState.adminPinCache;
       }
@@ -2321,6 +2631,7 @@
       const label = document.getElementById('post-content-label');
       const textarea = document.getElementById('post-content');
       const previewBtn = document.getElementById('btn-preview-html-code');
+      const inlineBtn = document.getElementById('btn-toggle-inline-preview');
       const charCounter = document.getElementById('html-char-counter');
 
       [btnHtml, btnText, btnExt].forEach((b) => {
@@ -2330,12 +2641,13 @@
       if (mode === 'html') {
         btnHtml.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
         hint.innerHTML =
-          '<strong>Mode Cerpen Berkode HTML:</strong> Tempelkan kode HTML cerpen utuh (misalnya dari Gemini Canvas lengkap dengan <code>&lt;style&gt;</code>). Pengunjung langsung membacanya di dalam web dengan tampilan visual aslinya!';
+          '<strong>Mode Kode HTML Interaktif:</strong> Tempelkan kode HTML cerpen lengkap (<code>&lt;!DOCTYPE html&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;script&gt;</code>, atau blok HTML). Cerpen dirender terisolasi di dalam <code>&lt;iframe srcdoc&gt;</code> tanpa bentrok dengan tema web utama.';
         label.textContent = 'Kode HTML Cerpen Interaktif';
-        textarea.placeholder = 'Tempelkan kode <!DOCTYPE html>... atau kode HTML cerpen cantikmu di sini...';
+        textarea.placeholder = 'Tempelkan kode <!DOCTYPE html>... atau blok HTML cerpen Anda di sini...';
         textarea.classList.add('font-mono');
         textarea.rows = 6;
         previewBtn.classList.remove('hidden');
+        inlineBtn.classList.remove('hidden');
         charCounter.classList.remove('hidden');
       } else if (mode === 'text') {
         btnText.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
@@ -2346,16 +2658,20 @@
         textarea.classList.remove('font-mono');
         textarea.rows = 5;
         previewBtn.classList.add('hidden');
+        inlineBtn.classList.add('hidden');
+        toggleInlineHtmlPreview(false);
         charCounter.classList.add('hidden');
       } else {
         btnExt.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
         hint.innerHTML =
-          '<strong>Mode Tautan Novel / Cerita Panjang:</strong> Tulis pengantar singkat di kotak konten, lalu tempelkan URL halaman novel/cerita panjang pada kolom tautan eksternal di bawah.';
+          '<strong>Mode Tautan Eksternal:</strong> Tulis pengantar singkat di kotak konten, lalu tempelkan URL novel/cerita panjang pada kolom tautan eksternal di bawah.';
         label.textContent = 'Pengantar / Cuplikan Bab Pembuka';
         textarea.placeholder = 'Tulis pengantar atau cuplikan singkat sebelum pembaca membuka tautan novel lengkap...';
         textarea.classList.remove('font-mono');
         textarea.rows = 3;
         previewBtn.classList.add('hidden');
+        inlineBtn.classList.add('hidden');
+        toggleInlineHtmlPreview(false);
         charCounter.classList.add('hidden');
       }
       updateHtmlCharCounter();
@@ -2383,7 +2699,7 @@
       if (cat === 'cerita' || cat === 'artikel') {
         storySelector.classList.remove('hidden');
         setStoryContentMode(cat === 'cerita' ? 'html' : 'text');
-        appUrlLabel.innerHTML = `<i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i><span>Tautan Halaman Eksternal (Opsional — untuk Novel / Cerita Panjang)</span>`;
+        appUrlLabel.innerHTML = `<i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i><span>Tautan Eksternal (Opsional — untuk Novel / Cerita Panjang)</span>`;
         uploadHelper.innerHTML = 'Opsional: pilih gambar sampul/ilustrasi pendukung untuk kartu cerita Anda.';
       } else {
         storySelector.classList.add('hidden');
@@ -2483,7 +2799,6 @@
       btn.disabled = true;
 
       try {
-        // Langkah A: Jika ada file lokal dipilih, unggah dulu ke Google Drive via Apps Script
         if (appState.pendingFiles.length > 0) {
           btnText.textContent = `Mengunggah ${appState.pendingFiles.length} file ke Drive...`;
           const encodedFiles = [];
@@ -2492,7 +2807,7 @@
           }
 
           const uploadRes = await postToGoogleSheets({
-            action: 'uploadFiles',
+            action: 'uploadMedia',
             pin,
             files: encodedFiles
           });
@@ -2508,7 +2823,6 @@
           mediaUrl = mediaUrl ? `${mediaUrl}, ${uploadedUrls.join(', ')}` : uploadedUrls.join(', ');
         }
 
-        // Langkah B: Simpan metadata postingan ke tab Postingan Google Sheets
         btnText.textContent = 'Menyimpan ke Sheets...';
         const res = await postToGoogleSheets({
           action: 'addPost',
@@ -2528,6 +2842,7 @@
           e.target.reset();
           document.getElementById('file-preview-box').innerHTML = '';
           document.getElementById('file-preview-box').classList.add('hidden');
+          toggleInlineHtmlPreview(false);
           closeModal('create-modal');
           showToast('Karya berhasil diterbitkan & tersimpan di Google Sheets!');
           await syncFromGoogleSheets(false);
@@ -2574,7 +2889,7 @@
 
       try {
         const res = await postToGoogleSheets({
-          action: 'updateIdentity',
+          action: 'updateProfile',
           pin,
           siteTitle,
           siteTagline,
