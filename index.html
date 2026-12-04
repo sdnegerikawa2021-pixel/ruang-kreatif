@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ruang Kreatif & Karya — Portal Digital Pribadi</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Lora -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -135,6 +135,10 @@
       font-family: 'Plus Jakarta Sans', sans-serif;
     }
 
+    .font-serif-story {
+      font-family: 'Lora', Georgia, serif;
+    }
+
     /* Bingkai Gradasi Lembut Tanpa Garis Hitam Kaku */
     .grad-box {
       position: relative;
@@ -195,14 +199,8 @@
       background-color: var(--bg-card);
     }
 
-    .theme-subtle {
-      background-color: var(--bg-subtle);
-    }
-
-    .theme-badge {
-      background-color: var(--badge-bg);
-      color: var(--badge-text);
-    }
+    .theme-subtle { background-color: var(--bg-subtle); }
+    .theme-badge { background-color: var(--badge-bg); color: var(--badge-text); }
 
     .text-theme-main { color: var(--text-main); }
     .text-theme-muted { color: var(--text-muted); }
@@ -211,6 +209,16 @@
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Mode Fullscreen Reader untuk Cerpen Berkode HTML */
+    .reader-fullscreen-active {
+      max-width: 100vw !important;
+      width: 100vw !important;
+      max-height: 100vh !important;
+      height: 100vh !important;
+      border-radius: 0 !important;
+      margin: 0 !important;
+    }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
@@ -239,7 +247,7 @@
               Ruang Kreatif &amp; Karya
             </h1>
             <p id="global-web-subtitle" class="text-xs text-theme-soft hidden sm:block">
-              Catatan Perjalanan, Aplikasi Edukasi, Cerita &amp; Ruang Diskusi
+              Catatan Perjalanan, Aplikasi Edukasi, Cerpen &amp; Ruang Diskusi
             </p>
           </div>
         </a>
@@ -252,7 +260,7 @@
               type="text"
               id="search-input-desktop"
               oninput="handleSearch(this.value)"
-              placeholder="Cari artikel, aplikasi, komik, atau tag..."
+              placeholder="Cari cerpen, artikel, aplikasi, komik, atau tag..."
               class="w-full pl-10 pr-9 py-2 text-sm rounded-xl theme-input"
             />
             <button
@@ -268,7 +276,6 @@
 
         <!-- Pemilih Tema Warna + Tombol Posting Baru + Menu Mobile -->
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Pemilih 5 Tema Warna -->
           <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl theme-subtle" title="Pilih Tema Warna Tampilan">
             <button onclick="setTheme('ocean')" data-theme-btn="ocean" class="w-4 h-4 rounded-full bg-sky-500 ring-2 ring-offset-1 ring-sky-500 transition-transform hover:scale-110 cursor-pointer" title="Tema: Samudra Cerah"></button>
             <button onclick="setTheme('emerald')" data-theme-btn="emerald" class="w-4 h-4 rounded-full bg-emerald-500 transition-transform hover:scale-110 cursor-pointer" title="Tema: Zamrud Teduh"></button>
@@ -301,14 +308,14 @@
           <button onclick="selectCategory('Semua')" data-nav="Semua" class="nav-link px-3 py-1.5 rounded-lg font-semibold theme-badge transition-colors cursor-pointer">
             Beranda / Semua
           </button>
+          <button onclick="selectCategory('cerita')" data-nav="cerita" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
+            Cerpen &amp; Bacaan
+          </button>
           <button onclick="selectCategory('aplikasi')" data-nav="aplikasi" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Karya Aplikasi
           </button>
           <button onclick="selectCategory('artikel')" data-nav="artikel" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Artikel
-          </button>
-          <button onclick="selectCategory('cerita')" data-nav="cerita" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
-            Cerita &amp; Bacaan
           </button>
           <button onclick="selectCategory('komik')" data-nav="komik" class="nav-link px-3 py-1.5 rounded-lg font-medium text-theme-muted hover:text-theme-primary transition-colors cursor-pointer">
             Komik
@@ -322,8 +329,11 @@
           </a>
         </div>
 
-        <!-- Indikator Status Koneksi Google Sheets -->
+        <!-- Status Koneksi & Indikator Mode Admin -->
         <div class="flex items-center gap-2 text-xs">
+          <span id="admin-active-badge" class="hidden items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-600 font-bold">
+            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i> Mode Admin Aktif
+          </span>
           <div id="sync-status-pill" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full theme-subtle text-theme-muted font-medium">
             <span id="sync-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
             <span id="sync-status-text">Menghubungkan ke Sheets...</span>
@@ -343,15 +353,15 @@
           type="text"
           id="search-input-mobile"
           oninput="handleSearch(this.value)"
-          placeholder="Cari judul, isi, atau tag..."
+          placeholder="Cari cerpen, judul, atau tag..."
           class="w-full pl-10 pr-4 py-2 text-sm rounded-xl theme-input"
         />
       </div>
       <div class="grid grid-cols-2 gap-1.5 text-sm">
         <button onclick="selectCategory('Semua'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Beranda / Semua</button>
+        <button onclick="selectCategory('cerita'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Cerpen &amp; Bacaan</button>
         <button onclick="selectCategory('aplikasi'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Karya Aplikasi</button>
         <button onclick="selectCategory('artikel'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Artikel</button>
-        <button onclick="selectCategory('cerita'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Cerita &amp; Bacaan</button>
         <button onclick="selectCategory('komik'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Komik</button>
         <button onclick="selectCategory('media'); toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-subtle font-medium text-theme-main">Foto &amp; Video</button>
         <a href="#forum-obrolan" onclick="toggleMobileMenu()" class="text-left px-3 py-2 rounded-lg theme-badge font-semibold">Forum Obrolan</a>
@@ -370,7 +380,6 @@
         <!-- Kartu Sapaan & Identitas Utama -->
         <div class="lg:col-span-8 grad-box p-6 sm:p-8 flex flex-col justify-between overflow-hidden">
           <div class="relative z-10 flex flex-col sm:flex-row items-start sm:items-center gap-5">
-            <!-- Avatar Ilustrasi -->
             <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl p-0.5 shadow-md shrink-0" style="background: linear-gradient(135deg, var(--grad-from), var(--grad-via), var(--grad-to));">
               <div class="w-full h-full rounded-[14px] flex items-center justify-center overflow-hidden" style="background-color: var(--bg-card);">
                 <svg viewBox="0 0 80 80" class="w-14 h-14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -390,10 +399,10 @@
                 <span id="hero-owner-badge">Abdul Manan • Pendidik &amp; Pengembang Aplikasi Web</span>
               </div>
               <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-theme-main tracking-tight">
-                Berbagi Karya, Cerita, Komik &amp; Ide Kreatif
+                Berbagi Karya, Cerpen Interaktif, Komik &amp; Ide Kreatif
               </h2>
               <p id="hero-description" class="text-sm sm:text-base text-theme-muted leading-relaxed max-w-2xl">
-                Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerita pendek, komik, serta ruang diskusi terbuka.
+                Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.
               </p>
             </div>
           </div>
@@ -426,7 +435,7 @@
                 </div>
                 <div>
                   <h3 class="font-display font-bold text-sm text-theme-main">Statistik &amp; Log Kunjungan</h3>
-                  <p class="text-[11px] text-theme-soft">Tersimpan di Google Sheets</p>
+                  <p class="text-[11px] text-theme-soft">Tersimpan di Google Sheets &amp; Drive</p>
                 </div>
               </div>
               <span id="sheets-badge-mini" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full theme-badge">Cloud Aktif</span>
@@ -484,7 +493,7 @@
             <div class="text-xs sm:text-sm">
               <p class="font-display font-bold text-theme-main">Menampilkan Contoh Konten Panduan Awal</p>
               <p class="text-theme-muted mt-0.5">
-                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong. Klik tombol <strong>Posting Baru</strong> untuk menerbitkan karya pertama Anda langsung ke Google Sheets!
+                Tab <strong>Postingan</strong> di Google Sheets Anda masih kosong. Klik <strong>Posting Baru</strong> untuk menerbitkan cerpen interaktif, artikel, komik, atau foto/video langsung dari perangkat!
               </p>
             </div>
           </div>
@@ -499,6 +508,10 @@
             <button onclick="selectCategory('Semua')" data-pill="Semua" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold theme-btn-primary cursor-pointer">
               Semua Konten
             </button>
+            <button onclick="selectCategory('cerita')" data-pill="cerita" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
+              <i data-lucide="book-open" class="w-3.5 h-3.5 text-theme-primary"></i>
+              Cerpen &amp; Bacaan
+            </button>
             <button onclick="selectCategory('aplikasi')" data-pill="aplikasi" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
               <i data-lucide="app-window" class="w-3.5 h-3.5 text-theme-primary"></i>
               Karya Aplikasi
@@ -506,10 +519,6 @@
             <button onclick="selectCategory('artikel')" data-pill="artikel" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
               <i data-lucide="file-text" class="w-3.5 h-3.5 text-theme-primary"></i>
               Artikel
-            </button>
-            <button onclick="selectCategory('cerita')" data-pill="cerita" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
-              <i data-lucide="book-open" class="w-3.5 h-3.5 text-theme-primary"></i>
-              Cerita &amp; Bacaan
             </button>
             <button onclick="selectCategory('komik')" data-pill="komik" class="pill-btn shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-medium theme-subtle text-theme-muted hover:text-theme-primary cursor-pointer inline-flex items-center gap-1.5">
               <i data-lucide="layout-grid" class="w-3.5 h-3.5 text-theme-primary"></i>
@@ -675,18 +684,18 @@
               </div>
             </div>
             <p id="sidebar-web-about" class="text-xs text-theme-muted leading-relaxed pt-1">
-              Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerita pendek, komik, serta ruang diskusi terbuka.
+              Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.
             </p>
           </div>
 
           <div class="space-y-2 text-xs text-theme-muted">
             <div class="flex items-center gap-2">
               <i data-lucide="database" class="w-4 h-4 text-theme-primary"></i>
-              <span>Backend: <strong class="text-theme-main">Google Sheets Live</strong></span>
+              <span>Database: <strong class="text-theme-main">Google Sheets &amp; Drive</strong></span>
             </div>
             <div class="flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-4 h-4 text-theme-primary"></i>
-              <span>Admin dilindungi <strong>PIN Rahasia</strong></span>
+              <i data-lucide="sparkles" class="w-4 h-4 text-theme-primary"></i>
+              <span>Mendukung <strong>Cerpen Berkode HTML</strong></span>
             </div>
           </div>
         </div>
@@ -721,7 +730,7 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER GLOBAL ================= -->
+  <!-- ================= FOOTER GLOBAL & TOMBOL MODE ADMIN TERSEMBUNYI ================= -->
   <footer class="mt-12 border-t" style="background-color: var(--bg-card); border-color: color-mix(in srgb, var(--primary) 18%, transparent);">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-6 border-b" style="border-color: color-mix(in srgb, var(--primary) 12%, transparent);">
@@ -733,74 +742,103 @@
             <span id="footer-web-title" class="font-display font-bold text-base text-theme-main">Ruang Kreatif &amp; Karya</span>
           </div>
           <p class="text-xs text-theme-muted leading-relaxed">
-            Portal pribadi modern terhubung langsung ke Google Sheets untuk berbagi aplikasi, artikel, cerita, komik, galeri media, dan forum diskusi.
+            Portal pribadi modern terhubung langsung ke Google Sheets &amp; Google Drive untuk berbagi cerpen interaktif, aplikasi, artikel, komik, galeri media, dan forum diskusi.
           </p>
         </div>
 
         <div class="space-y-2">
           <h4 class="font-display font-bold text-xs uppercase tracking-wider text-theme-soft">Kategori Konten</h4>
           <div class="grid grid-cols-2 gap-1.5 text-xs text-theme-muted">
+            <button onclick="selectCategory('cerita')" class="text-left hover:text-theme-primary cursor-pointer">Cerpen &amp; Bacaan</button>
             <button onclick="selectCategory('aplikasi')" class="text-left hover:text-theme-primary cursor-pointer">Karya Aplikasi</button>
             <button onclick="selectCategory('artikel')" class="text-left hover:text-theme-primary cursor-pointer">Artikel &amp; Catatan</button>
-            <button onclick="selectCategory('cerita')" class="text-left hover:text-theme-primary cursor-pointer">Bacaan &amp; Cerita</button>
-            <button onclick="selectCategory('komik')" class="text-left hover:text-theme-primary cursor-pointer">Komik Strip</button>
+            <button onclick="selectCategory('komik')" class="text-left hover:text-theme-primary cursor-pointer">Komik Multi-Halaman</button>
             <button onclick="selectCategory('media')" class="text-left hover:text-theme-primary cursor-pointer">Foto &amp; Video</button>
             <a href="#forum-obrolan" class="hover:text-theme-primary">Forum Obrolan</a>
           </div>
         </div>
 
         <div class="space-y-2">
-          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-theme-soft">Status Penyimpanan Cloud</h4>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wider text-theme-soft">Penyimpanan &amp; Keamanan</h4>
           <p class="text-xs text-theme-muted leading-relaxed">
-            Terhubung dengan <strong>Google Apps Script Web App</strong>. Seluruh pesan obrolan, postingan baru, identitas web, dan log kunjungan disimpan otomatis di Google Spreadsheet Anda.
+            Terhubung dengan <strong>Google Apps Script Web App</strong>. Unggahan file otomatis masuk ke Google Drive, dan fitur kelola/hapus konten dilindungi Sandi Admin.
           </p>
         </div>
       </div>
 
       <div class="pt-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-theme-soft">
-        <p>&copy; 2026 <span id="footer-copyright-name">Ruang Kreatif &amp; Karya</span>. Dibangun sebagai langkah awal menuju portal digital bermanfaat.</p>
-        <p>Terhubung Google Sheets • Multi-Tema v2.0</p>
+        <p>&copy; 2026 <span id="footer-copyright-name">Ruang Kreatif &amp; Karya</span>. Dibangun sebagai portal digital bermanfaat.</p>
+        <div class="flex items-center gap-3">
+          <span>Google Sheets + Drive • v3.0</span>
+          <!-- Tombol Tersembunyi untuk Mengaktifkan/Menonaktifkan Mode Hapus Admin -->
+          <button
+            id="footer-admin-toggle"
+            onclick="toggleAdminModePrompt()"
+            class="inline-flex items-center gap-1 px-2 py-1 rounded-lg opacity-45 hover:opacity-100 theme-subtle text-theme-muted transition-opacity cursor-pointer"
+            title="Mode Kelola Admin (Sandi Diperlukan)"
+          >
+            <i data-lucide="key-round" class="w-3 h-3"></i>
+            <span id="footer-admin-label">Kelola</span>
+          </button>
+        </div>
       </div>
     </div>
   </footer>
 
-  <!-- ================= MODAL 1: MODE BACA / DETAIL KARYA / KOMIK / MEDIA ================= -->
-  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="grad-box max-w-3xl w-full max-h-[90vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between gap-4">
-        <div class="flex items-center gap-2">
+  <!-- ================= MODAL 1: MODE BACA / CERPEN INTERAKTIF / KOMIK / MEDIA ================= -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4 overflow-y-auto">
+    <div id="reader-modal-box" class="grad-box max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-5 py-3.5 theme-subtle flex items-center justify-between gap-3 shrink-0">
+        <div class="flex items-center gap-2 flex-wrap">
           <span id="modal-category-badge" class="px-2.5 py-1 rounded-lg text-xs font-semibold theme-badge">Kategori</span>
+          <span id="modal-interactive-pill" class="hidden px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-500/15 text-emerald-600 items-center gap-1">
+            <i data-lucide="sparkles" class="w-3 h-3"></i> Cerpen Interaktif
+          </span>
           <span id="modal-date-text" class="text-xs text-theme-soft">Tanggal</span>
         </div>
-        <button onclick="closeModal('reader-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Tombol Fullscreen Reader (muncul khusus saat membaca cerpen berkode HTML) -->
+          <button
+            id="btn-toggle-fullscreen-reader"
+            onclick="toggleFullscreenReader()"
+            class="hidden items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold theme-badge hover:opacity-85 cursor-pointer"
+            title="Perbesar Tampilan Baca Layar Penuh"
+          >
+            <i data-lucide="maximize-2" id="fullscreen-reader-icon" class="w-3.5 h-3.5"></i>
+            <span id="fullscreen-reader-label">Layar Penuh</span>
+          </button>
+
+          <button onclick="closeReaderModal()" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer" title="Tutup">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
       </div>
 
-      <div id="reader-modal-body" class="p-6 sm:p-8 overflow-y-auto space-y-5">
+      <div id="reader-modal-body" class="p-5 sm:p-7 overflow-y-auto flex-1 space-y-5">
         <!-- Konten dinamis -->
       </div>
 
-      <div class="px-6 py-3.5 theme-subtle flex items-center justify-between">
+      <div class="px-5 py-3 theme-subtle flex items-center justify-between shrink-0">
         <div id="modal-tags-list" class="flex flex-wrap gap-1.5"></div>
-        <button onclick="closeModal('reader-modal')" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">
+        <button onclick="closeReaderModal()" class="px-4 py-2 rounded-xl theme-btn-primary text-xs font-semibold cursor-pointer">
           Tutup
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL 2: + POSTING BARU (TERPROTEKSI PIN ADMIN) ================= -->
+  <!-- ================= MODAL 2: + POSTING BARU (CERPEN HTML + TAUTAN EKSTERNAL + UPLOAD FILE) ================= -->
   <div id="create-modal" class="fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="grad-box max-w-xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
-      <div class="px-6 py-4 theme-subtle flex items-center justify-between">
+    <div class="grad-box max-w-2xl w-full max-h-[92vh] flex flex-col overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 theme-subtle flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg theme-btn-primary flex items-center justify-center">
             <i data-lucide="pen-square" class="w-4 h-4"></i>
           </div>
           <div>
-            <h3 class="font-display font-bold text-base text-theme-main">Terbitkan Postingan Baru</h3>
-            <p class="text-[11px] text-theme-soft">Disimpan langsung ke tab <strong>Postingan</strong> Google Sheets</p>
+            <h3 class="font-display font-bold text-base text-theme-main">Terbitkan Karya / Postingan Baru</h3>
+            <p class="text-[11px] text-theme-soft">Mendukung Cerpen Berkode HTML, Tautan Novel, &amp; Unggah File ke Drive</p>
           </div>
         </div>
         <button onclick="closeModal('create-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
@@ -813,13 +851,13 @@
         <div class="p-3.5 rounded-xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-center gap-2 text-xs font-semibold text-theme-main">
             <i data-lucide="lock" class="w-4 h-4 text-theme-primary shrink-0"></i>
-            <span>Verifikasi PIN Admin:</span>
+            <span>Sandi / PIN Admin (Wajib):</span>
           </div>
           <input
             type="password"
             id="post-admin-pin"
             required
-            placeholder="Masukkan PIN Admin..."
+            placeholder="Masukkan Sandi Admin..."
             class="sm:w-52 px-3.5 py-2 text-sm rounded-xl theme-input"
           />
         </div>
@@ -828,11 +866,11 @@
           <div>
             <label class="block text-xs font-semibold text-theme-muted mb-1">Kategori Konten</label>
             <select id="post-category" onchange="updateFormFieldsByCategory()" class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input">
-              <option value="aplikasi">Karya Aplikasi</option>
+              <option value="cerita">Cerpen / Cerita &amp; Novel</option>
               <option value="artikel">Artikel / Catatan</option>
-              <option value="cerita">Cerita / Bacaan</option>
-              <option value="komik">Komik Strip</option>
+              <option value="komik">Komik (Single / Multi-Halaman)</option>
               <option value="media">Foto / Video Singkat</option>
+              <option value="aplikasi">Karya Aplikasi</option>
             </select>
           </div>
           <div>
@@ -840,62 +878,135 @@
             <input
               type="text"
               id="post-tags"
-              placeholder="edukasi, web, kreatif"
+              placeholder="cerpen, fiksi, edukasi"
               class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
             />
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Postingan</label>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Karya / Postingan</label>
           <input
             type="text"
             id="post-title"
             required
-            placeholder="Masukkan judul karya atau tulisan..."
+            placeholder="Masukkan judul cerpen, novel, komik, atau karya..."
             class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
           />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Ringkasan Singkat (Tampil di Kartu)</label>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Sinopsis / Ringkasan Singkat (Tampil di Kartu Depan)</label>
           <input
             type="text"
             id="post-excerpt"
             required
-            placeholder="Deskripsi singkat 1-2 kalimat..."
+            placeholder="Sinopsis menarik 1-2 kalimat yang tampil di kartu halaman utama..."
             class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
           />
         </div>
 
-        <div>
-          <label id="post-content-label" class="block text-xs font-semibold text-theme-muted mb-1">Isi Lengkap / Deskripsi Karya</label>
-          <textarea
-            id="post-content"
-            rows="4"
-            required
-            placeholder="Tuliskan isi lengkap artikel, cerita, alur komik, atau fitur aplikasi di sini..."
-            class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
-          ></textarea>
+        <!-- PEMILIH MODE PENYAJIAN KONTEN (TEKS BIASA vs CERPEN KODE HTML vs TAUTAN EKSTERNAL) -->
+        <div id="story-mode-selector-box" class="p-4 rounded-2xl theme-subtle space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="text-xs font-bold text-theme-main flex items-center gap-1.5">
+              <i data-lucide="layout-template" class="w-4 h-4 text-theme-primary"></i>
+              Cara Penyajian Cerita / Konten:
+            </span>
+            <div class="inline-flex rounded-xl p-1 gap-1" style="background-color: var(--bg-card);">
+              <button type="button" onclick="setStoryContentMode('html')" id="mode-btn-html" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer">
+                Kode HTML (Tampil Langsung)
+              </button>
+              <button type="button" onclick="setStoryContentMode('text')" id="mode-btn-text" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
+                Teks Biasa
+              </button>
+              <button type="button" onclick="setStoryContentMode('external')" id="mode-btn-external" class="px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer">
+                Tautan Novel / Eksternal
+              </button>
+            </div>
+          </div>
+
+          <p id="story-mode-hint" class="text-[11px] text-theme-muted leading-relaxed">
+            <strong>Mode Cerpen Berkode HTML:</strong> Tempelkan kode HTML cerpen utuh (misalnya dari Gemini Canvas lengkap dengan <code>&lt;style&gt;</code>). Pengunjung akan langsung membacanya di dalam web dengan desain aslinya tanpa dialihkan keluar!
+          </p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">URL Media / Gambar / Video (Opsional)</label>
-            <input
-              type="url"
-              id="post-media-url"
-              placeholder="https://... (Foto/YouTube/Drive)"
-              class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
-            />
+        <!-- AREA INPUT KONTEN UTAMA (TEKS BIASA ATAU KODE HTML) -->
+        <div id="post-content-wrapper">
+          <div class="flex items-center justify-between mb-1">
+            <label id="post-content-label" class="block text-xs font-semibold text-theme-muted">Kode HTML Cerpen Interaktif</label>
+            <button
+              type="button"
+              id="btn-preview-html-code"
+              onclick="previewDraftHtmlStory()"
+              class="inline-flex items-center gap-1 text-[11px] font-bold text-theme-primary hover:underline cursor-pointer"
+            >
+              <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+              <span>Pratinjau Tampilan Cerpen</span>
+            </button>
           </div>
+          <textarea
+            id="post-content"
+            rows="6"
+            placeholder="Tempelkan kode <!DOCTYPE html>... atau HTML cerpen cantikmu di sini..."
+            class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl theme-input font-mono"
+          ></textarea>
+          <p id="html-char-counter" class="text-[11px] text-theme-soft mt-1 flex items-center justify-between">
+            <span>Tips: Pastikan kode berada di bawah 48.000 karakter agar tersimpan utuh di satu sel Google Sheets.</span>
+            <span id="char-count-num">0 karakter</span>
+          </p>
+        </div>
+
+        <!-- AREA TAUTAN EKSTERNAL (NOVEL / CERITA PANJANG / DEMO APLIKASI) -->
+        <div id="external-link-wrapper" class="p-4 rounded-2xl theme-subtle space-y-2">
+          <label id="post-app-url-label" class="block text-xs font-bold text-theme-main flex items-center gap-1.5">
+            <i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i>
+            <span>Tautan Halaman Eksternal (Opsional — untuk Novel / Cerita Panjang / Demo App)</span>
+          </label>
+          <input
+            type="url"
+            id="post-app-url"
+            placeholder="https://... (Contoh: tautan bab novel panjang di blog / Google Drive / halaman khusus)"
+            class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
+          />
+          <p class="text-[11px] text-theme-soft">
+            Bisa dikombinasikan: misalnya menulis sinopsis/bab pembuka di atas, lalu menaruh tautan kelanjutan novel panjang di kolom ini.
+          </p>
+        </div>
+
+        <!-- BAGIAN UNGGAH FILE LANGSUNG DARI PERANGKAT (KE GOOGLE DRIVE) -->
+        <div class="p-4 rounded-2xl theme-subtle space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="text-xs font-bold text-theme-main flex items-center gap-1.5">
+              <i data-lucide="upload-cloud" class="w-4 h-4 text-theme-primary"></i>
+              <span id="upload-section-title">Sampul / Gambar / Video / Halaman Komik (Opsional)</span>
+            </label>
+            <span class="text-[11px] text-theme-soft">Otomatis ke Google Drive</span>
+          </div>
+
           <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">URL Aplikasi (Khusus Karya Aplikasi)</label>
             <input
-              type="url"
-              id="post-app-url"
-              placeholder="https://... (Tautan Demo/Web App)"
-              class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"
+              type="file"
+              id="post-file-input"
+              multiple
+              accept="image/*,video/*"
+              onchange="handleFileSelection(event)"
+              class="block w-full text-xs text-theme-muted file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-700 cursor-pointer"
+            />
+            <p id="upload-helper-text" class="text-[11px] text-theme-soft mt-1.5">
+              Pilih foto sampul cerpen, gambar ilustrasi, video singkat, atau pilih banyak gambar sekaligus untuk <strong>Komik</strong>.
+            </p>
+          </div>
+
+          <div id="file-preview-box" class="hidden grid grid-cols-3 sm:grid-cols-4 gap-2 pt-1"></div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-theme-muted mb-1">Atau Tempel URL Media (Pisahkan dengan koma jika banyak halaman)</label>
+            <input
+              type="text"
+              id="post-media-url"
+              placeholder="https://... (Otomatis terisi jika mengunggah file di atas)"
+              class="w-full px-3.5 py-2 text-xs rounded-xl theme-input"
             />
           </div>
         </div>
@@ -906,7 +1017,7 @@
           </button>
           <button type="submit" id="btn-submit-post" class="px-5 py-2.5 rounded-xl theme-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 cursor-pointer">
             <i data-lucide="cloud-upload" class="w-4 h-4"></i>
-            <span>Simpan ke Google Sheets</span>
+            <span id="btn-submit-post-text">Simpan &amp; Terbitkan</span>
           </button>
         </div>
       </form>
@@ -941,9 +1052,7 @@
                 <th class="py-3 px-4 font-bold">Halaman</th>
               </tr>
             </thead>
-            <tbody id="visit-log-table-body" class="divide-y" style="border-color: color-mix(in srgb, var(--primary) 10%, transparent);">
-              <!-- Baris log dirender JS -->
-            </tbody>
+            <tbody id="visit-log-table-body" class="divide-y" style="border-color: color-mix(in srgb, var(--primary) 10%, transparent);"></tbody>
           </table>
         </div>
       </div>
@@ -972,31 +1081,31 @@
       <form onsubmit="handleSaveProfile(event)" class="p-6 space-y-3.5">
         <div class="p-3 rounded-xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span class="text-xs font-semibold text-theme-main flex items-center gap-1.5">
-            <i data-lucide="lock" class="w-4 h-4 text-theme-primary"></i> PIN Admin:
+            <i data-lucide="lock" class="w-4 h-4 text-theme-primary"></i> Sandi Admin:
           </span>
-          <input type="password" id="identity-admin-pin" required placeholder="Masukkan PIN Admin..." class="sm:w-48 px-3 py-1.5 text-sm rounded-xl theme-input" />
+          <input type="password" id="identity-admin-pin" required placeholder="Masukkan Sandi Admin..." class="sm:w-48 px-3 py-1.5 text-sm rounded-xl theme-input" />
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Utama Web (`siteTitle`)</label>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Judul Utama Web</label>
           <input type="text" id="input-web-title" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Tagline / Subjudul (`siteTagline`)</label>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Tagline / Subjudul</label>
           <input type="text" id="input-web-tagline" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Nama Pemilik (`ownerName`)</label>
+            <label class="block text-xs font-semibold text-theme-muted mb-1">Nama Pemilik</label>
             <input type="text" id="input-owner-name" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-theme-muted mb-1">Peran / Profesi (`ownerRole`)</label>
+            <label class="block text-xs font-semibold text-theme-muted mb-1">Peran / Profesi</label>
             <input type="text" id="input-owner-role" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-theme-muted mb-1">Deskripsi Global &amp; Bio (`ownerBio`)</label>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Deskripsi Global &amp; Bio</label>
           <textarea id="input-owner-bio" rows="3" required class="w-full px-3.5 py-2 text-sm rounded-xl theme-input"></textarea>
         </div>
         <div class="pt-2 flex justify-end gap-2">
@@ -1010,59 +1119,120 @@
     </div>
   </div>
 
+  <!-- ================= MODAL 5: KONFIRMASI ADMIN / HAPUS KONTEN BER-SANDI ================= -->
+  <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-950/65 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="grad-box max-w-md w-full overflow-hidden animate-fade-in">
+      <div class="px-6 py-4 theme-subtle flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 flex items-center justify-center">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 id="admin-modal-title" class="font-display font-bold text-sm text-theme-main">Verifikasi Sandi Admin</h3>
+            <p id="admin-modal-subtitle" class="text-[11px] text-theme-soft">Masukkan sandi admin untuk melanjutkan</p>
+          </div>
+        </div>
+        <button onclick="closeModal('admin-auth-modal')" class="p-1.5 rounded-xl text-theme-muted hover:text-theme-primary cursor-pointer">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="handleAdminModalSubmit(event)" class="p-6 space-y-4">
+        <p id="admin-modal-desc" class="text-xs text-theme-muted leading-relaxed">
+          Masukkan Sandi Admin yang terdaftar di Google Apps Script untuk mengaktifkan tombol kelola/hapus konten.
+        </p>
+        <div>
+          <label class="block text-xs font-semibold text-theme-muted mb-1">Sandi / PIN Admin</label>
+          <input
+            type="password"
+            id="admin-modal-pin-input"
+            required
+            placeholder="Ketik Sandi Admin..."
+            class="w-full px-3.5 py-2.5 text-sm rounded-xl theme-input"
+          />
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeModal('admin-auth-modal')" class="px-4 py-2 rounded-xl theme-subtle text-theme-muted text-xs font-semibold cursor-pointer">
+            Batal
+          </button>
+          <button type="submit" id="admin-modal-submit-btn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
+            Konfirmasi
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- ================= JAVASCRIPT & INTEGRASI GOOGLE APPS SCRIPT ================= -->
   <script>
-    // URL BACKEND GOOGLE APPS SCRIPT YANG SUDAH DI-DEPLOY
     const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzT9M0_XLOFklesZZcG1bBuDym-zX02AttgJiyC2olKeQdgJNLa5TfjifdAHNGAxqrv/exec';
 
-    // DATA BAWAAN (HANYA TAMPIL JIKA TAB POSTINGAN DI SHEETS MASIH KOSONG)
+    // Contoh Cerpen Berkode HTML Interaktif sebagai panduan awal jika Sheets masih kosong
+    const sampleHtmlCerpen = `<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<style>
+  body {
+    margin: 0; padding: 2.5rem 1.75rem;
+    background: linear-gradient(160deg, #0f172a 0%, #1e293b 55%, #0f3443 100%);
+    color: #f8fafc; font-family: Georgia, serif; line-height: 1.9;
+  }
+  .container { max-width: 650px; margin: 0 auto; }
+  .tag { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(56,189,248,0.18); color: #7dd3fc; font-family: sans-serif; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
+  h1 { font-size: 2rem; margin: 0.75rem 0 0.25rem; color: #ffffff; line-height: 1.25; }
+  .meta { color: #94a3b8; font-family: sans-serif; font-size: 13px; margin-bottom: 2rem; border-bottom: 1px solid rgba(148,163,184,0.2); padding-bottom: 1rem; }
+  p { font-size: 1.08rem; color: #e2e8f0; margin-bottom: 1.35rem; }
+  .dropcap::first-letter { float: left; font-size: 3.4rem; line-height: 0.85; padding-right: 10px; color: #38bdf8; font-weight: bold; }
+  .quote { border-left: 3px solid #38bdf8; padding-left: 1rem; margin: 1.75rem 0; font-style: italic; color: #bae6fd; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <span class="tag">Contoh Cerpen Interaktif</span>
+    <h1>Lentera di Ujung Dermaga Senja</h1>
+    <div class="meta">Ditampilkan langsung di dalam web dengan desain HTML khusus</div>
+    <p class="dropcap">Angin laut berembus pelan membawa aroma garam dan kenangan yang tak pernah benar-benar pergi dari dermaga kayu itu. Di ujung titian, sebuah lentera tua tetap menyala setiap kali matahari tenggelam di balik cakrawala.</p>
+    <div class="quote">"Setiap cerita yang ditulis dengan hati akan selalu menemukan pembacanya sendiri."</div>
+    <p>Begitulah cara kerja fitur Cerpen Berkode HTML di portal ini: kamu bisa menempelkan kode HTML cerpen lengkap dengan tipografi, warna latar, dan tata letaknya—dan pengunjung langsung menikmatinya di dalam halaman web tanpa merasa dialihkan keluar.</p>
+  </div>
+</body>
+</html>`;
+
     const fallbackStarterPosts = [
       {
         id: 'STARTER-1',
-        category: 'aplikasi',
-        title: 'Contoh: Kuis Interaktif & Bank Soal Cerdas',
-        excerpt: 'Contoh etalase aplikasi edukasi. Klik Posting Baru untuk menambahkan aplikasi asli Anda ke Google Sheets.',
-        content: 'Ini adalah contoh kartu karya aplikasi sebagai panduan awal sebelum Anda menambahkan postingan pertama ke tab Postingan di Google Sheets.\n\nFitur aplikasi dapat dilengkapi tautan demo langsung sehingga pengunjung bisa mencobanya.',
+        category: 'cerita',
+        title: 'Contoh: Lentera di Ujung Dermaga Senja (Cerpen Interaktif)',
+        excerpt: 'Contoh cerpen berkode HTML yang tampil langsung dengan tipografi dan latar khusus di dalam halaman web.',
+        content: sampleHtmlCerpen,
         date: 'Panduan Awal',
         archive: 'Desember 2026',
-        tags: ['aplikasi', 'contoh', 'edukasi'],
+        tags: ['cerpen', 'interaktif', 'fiksi'],
         mediaUrl: '',
-        appUrl: '#beranda'
+        appUrl: ''
       },
       {
         id: 'STARTER-2',
-        category: 'artikel',
-        title: 'Contoh: Menghidupkan Kembali Semangat Membangun Web',
-        excerpt: 'Catatan perjalanan merancang portal digital pribadi yang terhubung gratis dengan Google Sheets.',
-        content: 'Selamat datang! Web ini kini sudah terhubung penuh dengan Google Sheets sebagai pusat penyimpanan data.\n\nAnda dapat menulis artikel, berbagi cerita pendek, mengunggah komik strip, dan berdiskusi di forum obrolan tanpa biaya server bulanan.',
+        category: 'aplikasi',
+        title: 'Contoh: Kuis Interaktif & Bank Soal Cerdas',
+        excerpt: 'Contoh etalase aplikasi edukasi. Klik Posting Baru untuk menambahkan karya Anda ke Google Sheets.',
+        content: 'Ini adalah contoh kartu karya aplikasi sebagai panduan awal sebelum Anda menambahkan postingan pertama ke tab Postingan di Google Sheets.',
         date: 'Panduan Awal',
         archive: 'Desember 2026',
-        tags: ['artikel', 'catatan', 'panduan'],
+        tags: ['aplikasi', 'edukasi'],
         mediaUrl: '',
-        appUrl: ''
-      },
-      {
-        id: 'STARTER-3',
-        category: 'komik',
-        title: 'Contoh: Komik Strip #01 — Kopi Pagi & Kode Pertama',
-        excerpt: 'Kisah ringan 4 panel tentang serunya merancang web dengan 5 pilihan tema warna.',
-        content: 'Panel 1: Pukul 07.00 pagi — "Hari ini cuma mau ganti warna tema jadi Samudra Cerah!"\n\nPanel 2: Pukul 08.15 — "Sekalian sambungkan ke Google Sheets biar datanya tersimpan aman."\n\nPanel 3: Pukul 09.30 — "Pasang PIN Admin biar cuma pemilik web yang bisa posting."\n\nPanel 4: Pukul 10.00 — "Web perdana siap diakses dari HP maupun laptop!"',
-        date: 'Panduan Awal',
-        archive: 'Desember 2026',
-        tags: ['komik', 'humor', 'kreatif'],
-        mediaUrl: '',
-        appUrl: ''
+        appUrl: '#beranda'
       }
     ];
 
-    // STATE GLOBAL APLIKASI
     let appState = {
       identitas: {
         siteTitle: 'Ruang Kreatif & Karya',
-        siteTagline: 'Catatan Perjalanan, Aplikasi Edukasi, Cerita & Ruang Diskusi',
+        siteTagline: 'Catatan Perjalanan, Aplikasi Edukasi, Cerpen & Ruang Diskusi',
         ownerName: 'Abdul Manan',
         ownerRole: 'Pendidik & Pengembang Aplikasi Web',
-        ownerBio: 'Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerita pendek, komik, serta ruang diskusi terbuka.'
+        ownerBio: 'Selamat datang di ruang digital pribadi saya. Tempat berbagi karya aplikasi sederhana, catatan belajar, cerpen berdesain interaktif, komik, serta ruang diskusi terbuka.'
       },
       posts: [],
       isUsingFallbackPosts: false,
@@ -1071,23 +1241,34 @@
       activeCategory: 'Semua',
       activeArchive: '',
       activeTag: '',
-      searchQuery: ''
+      searchQuery: '',
+      adminMode: false,
+      adminPinCache: '',
+      pendingFiles: [],
+      comicSlideIndex: 0,
+      storyContentMode: 'html', // 'html' | 'text' | 'external'
+      isReaderFullscreen: false
     };
 
-    // ================= INISIALISASI SAAT HALAMAN DIMUAT =================
+    let pendingAdminAction = null;
+
+    // ================= INISIALISASI =================
     document.addEventListener('DOMContentLoaded', () => {
       initTheme();
       detectDeviceLabel();
+      setStoryContentMode('html');
+
+      const contentTextarea = document.getElementById('post-content');
+      if (contentTextarea) {
+        contentTextarea.addEventListener('input', updateHtmlCharCounter);
+      }
+
       lucide.createIcons();
-
-      // 1. Ambil semua data dari Google Sheets
       syncFromGoogleSheets(false);
-
-      // 2. Catat log kunjungan sekali per sesi browser
       recordVisitOncePerSession();
     });
 
-    // ================= MANAJEMEN 5 TEMA WARNA =================
+    // ================= 5 TEMA WARNA =================
     function initTheme() {
       const savedTheme = localStorage.getItem('rk_selected_theme') || 'ocean';
       setTheme(savedTheme, false);
@@ -1117,7 +1298,19 @@
       }
     }
 
-    // ================= KOMUNIKASI DENGAN GOOGLE APPS SCRIPT =================
+    // ================= DETEKSI KONTEN BERKODE HTML =================
+    function isHtmlStoryContent(content) {
+      if (!content) return false;
+      const trimmed = String(content).trim();
+      return (
+        /^<!doctype\s+html/i.test(trimmed) ||
+        /^<html[\s>]/i.test(trimmed) ||
+        /<style[\s>][\s\S]*<\/style>/i.test(trimmed) ||
+        (/^<(div|section|article|main|body|header)[\s>]/i.test(trimmed) && /<\/(div|section|article|main|body|header)>/i.test(trimmed))
+      );
+    }
+
+    // ================= SINKRONISASI GOOGLE SHEETS =================
     async function syncFromGoogleSheets(manualTrigger = false) {
       const statusText = document.getElementById('sync-status-text');
       const syncDot = document.getElementById('sync-dot');
@@ -1135,13 +1328,11 @@
           throw new Error(result.message || 'Gagal membaca data dari Sheets');
         }
 
-        // 1. Perbarui Identitas Global
         if (result.identitas && Object.keys(result.identitas).length > 0) {
           appState.identitas = { ...appState.identitas, ...result.identitas };
         }
         applyIdentityToUI();
 
-        // 2. Perbarui Postingan (Gunakan fallbackStarterPosts jika tab Postingan masih kosong)
         const starterBanner = document.getElementById('starter-guide-banner');
         if (Array.isArray(result.postingan) && result.postingan.length > 0) {
           appState.posts = result.postingan;
@@ -1153,10 +1344,8 @@
           starterBanner.classList.remove('hidden');
         }
 
-        // 3. Perbarui Forum Obrolan
         appState.chats = Array.isArray(result.obrolan) ? result.obrolan : [];
 
-        // 4. Perbarui Statistik & Log Kunjungan
         if (result.log) {
           appState.visitStats = {
             total: result.log.total || 0,
@@ -1164,14 +1353,12 @@
           };
         }
 
-        // Render ulang seluruh UI
         renderPosts();
         renderArchives();
         renderTags();
         renderChats();
         renderVisitStatsAndLogs();
 
-        // Update indikator status koneksi berhasil
         const nowStr = new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         if (statusText) statusText.textContent = 'Terhubung ke Google Sheets';
         if (syncDot) {
@@ -1194,7 +1381,6 @@
         document.getElementById('last-sync-time').textContent = 'Gangguan koneksi';
         document.getElementById('sheets-badge-mini').textContent = 'Offline';
 
-        // Tampilkan contoh konten jika belum ada data
         if (appState.posts.length === 0) {
           appState.posts = [...fallbackStarterPosts];
           appState.isUsingFallbackPosts = true;
@@ -1202,39 +1388,32 @@
           renderArchives();
           renderTags();
         }
-        showToast('Gagal memuat data dari Google Sheets. Periksa koneksi internet Anda.', true);
+        showToast('Gagal memuat data dari Google Sheets.', true);
       } finally {
         if (syncIcon) syncIcon.classList.remove('animate-spin');
         lucide.createIcons();
       }
     }
 
-    // Helper POST ke Google Apps Script menggunakan text/plain agar bebas CORS preflight
     async function postToGoogleSheets(payload) {
       const response = await fetch(GAS_WEB_APP_URL, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'text/plain;charset=utf-8'
-        },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(payload)
       });
 
-      if (!response.ok) {
-        throw new Error(`HTTP Error: ${response.status}`);
-      }
+      if (!response.ok) throw new Error(`HTTP Error: ${response.status}`);
       return await response.json();
     }
 
-    // Catat kunjungan otomatis 1x per sesi browser
     async function recordVisitOncePerSession() {
       const sessionKey = 'rk_visit_logged_v1';
       if (sessionStorage.getItem(sessionKey)) return;
 
       try {
-        const deviceInfo = getDeviceDescription();
         await postToGoogleSheets({
           action: 'logVisit',
-          device: deviceInfo,
+          device: getDeviceDescription(),
           page: 'Beranda'
         });
         sessionStorage.setItem(sessionKey, '1');
@@ -1246,24 +1425,8 @@
     function getDeviceDescription() {
       const ua = navigator.userAgent;
       const isMobile = /Android|iPhone|iPad|iPod/i.test(ua);
-      const os = /Android/i.test(ua)
-        ? 'Android'
-        : /iPhone|iPad/i.test(ua)
-        ? 'iOS'
-        : /Windows/i.test(ua)
-        ? 'Windows'
-        : /Mac/i.test(ua)
-        ? 'MacOS'
-        : 'Web';
-      const browser = /Edg/i.test(ua)
-        ? 'Edge'
-        : /Chrome/i.test(ua)
-        ? 'Chrome'
-        : /Safari/i.test(ua)
-        ? 'Safari'
-        : /Firefox/i.test(ua)
-        ? 'Firefox'
-        : 'Browser';
+      const os = /Android/i.test(ua) ? 'Android' : /iPhone|iPad/i.test(ua) ? 'iOS' : /Windows/i.test(ua) ? 'Windows' : /Mac/i.test(ua) ? 'MacOS' : 'Web';
+      const browser = /Edg/i.test(ua) ? 'Edge' : /Chrome/i.test(ua) ? 'Chrome' : /Safari/i.test(ua) ? 'Safari' : /Firefox/i.test(ua) ? 'Firefox' : 'Browser';
       return `${isMobile ? 'Mobile' : 'Desktop'} (${os} • ${browser})`;
     }
 
@@ -1271,7 +1434,132 @@
       document.getElementById('current-device-label').textContent = getDeviceDescription();
     }
 
-    // ================= RENDER IDENTITAS GLOBAL =================
+    // ================= MODE ADMIN TERSEMBUNYI & HAPUS KONTEN =================
+    function toggleAdminModePrompt() {
+      if (appState.adminMode) {
+        appState.adminMode = false;
+        appState.adminPinCache = '';
+        updateAdminModeUI();
+        renderPosts();
+        renderChats();
+        showToast('Mode Admin dinonaktifkan.');
+        return;
+      }
+
+      pendingAdminAction = { type: 'enableAdminMode' };
+      document.getElementById('admin-modal-title').textContent = 'Aktifkan Mode Kelola Admin';
+      document.getElementById('admin-modal-subtitle').textContent = 'Membuka tombol hapus konten & obrolan';
+      document.getElementById('admin-modal-desc').textContent =
+        'Masukkan Sandi / PIN Admin untuk memunculkan tombol Hapus pada postingan dan pesan obrolan.';
+      document.getElementById('admin-modal-submit-btn').textContent = 'Aktifkan Mode Admin';
+      document.getElementById('admin-modal-pin-input').value = '';
+      openModal('admin-auth-modal');
+    }
+
+    function requestDeletePost(postId, postTitle) {
+      if (appState.isUsingFallbackPosts) {
+        showToast('Ini hanya contoh panduan awal, akan hilang otomatis setelah Anda membuat postingan pertama.', true);
+        return;
+      }
+      pendingAdminAction = { type: 'deletePost', id: postId, title: postTitle };
+      document.getElementById('admin-modal-title').textContent = 'Hapus Postingan';
+      document.getElementById('admin-modal-subtitle').textContent = 'Tindakan permanen di Google Sheets';
+      document.getElementById('admin-modal-desc').textContent =
+        `Konfirmasi Sandi Admin untuk menghapus postingan "${postTitle}" secara permanen.`;
+      document.getElementById('admin-modal-submit-btn').textContent = 'Hapus Permanen';
+      document.getElementById('admin-modal-pin-input').value = appState.adminPinCache || '';
+      openModal('admin-auth-modal');
+    }
+
+    function requestDeleteChat(chatId, senderName) {
+      pendingAdminAction = { type: 'deleteChat', id: chatId, name: senderName };
+      document.getElementById('admin-modal-title').textContent = 'Hapus Pesan Obrolan';
+      document.getElementById('admin-modal-subtitle').textContent = 'Moderasi Forum Obrolan';
+      document.getElementById('admin-modal-desc').textContent =
+        `Konfirmasi Sandi Admin untuk menghapus pesan dari "${senderName}".`;
+      document.getElementById('admin-modal-submit-btn').textContent = 'Hapus Pesan';
+      document.getElementById('admin-modal-pin-input').value = appState.adminPinCache || '';
+      openModal('admin-auth-modal');
+    }
+
+    async function handleAdminModalSubmit(e) {
+      e.preventDefault();
+      const pin = document.getElementById('admin-modal-pin-input').value.trim();
+      if (!pin || !pendingAdminAction) return;
+
+      const btn = document.getElementById('admin-modal-submit-btn');
+      const origText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Memproses...';
+
+      try {
+        if (pendingAdminAction.type === 'enableAdminMode') {
+          appState.adminMode = true;
+          appState.adminPinCache = pin;
+          closeModal('admin-auth-modal');
+          updateAdminModeUI();
+          renderPosts();
+          renderChats();
+          showToast('Mode Admin aktif! Tombol hapus kini tampil.');
+        } else if (pendingAdminAction.type === 'deletePost') {
+          const res = await postToGoogleSheets({
+            action: 'deletePost',
+            pin: pin,
+            id: pendingAdminAction.id
+          });
+          if (res.status === 'success') {
+            appState.adminPinCache = pin;
+            closeModal('admin-auth-modal');
+            showToast('Postingan berhasil dihapus dari Google Sheets.');
+            await syncFromGoogleSheets(false);
+          } else {
+            showToast(res.message || 'Sandi Admin salah!', true);
+          }
+        } else if (pendingAdminAction.type === 'deleteChat') {
+          const res = await postToGoogleSheets({
+            action: 'deleteChat',
+            pin: pin,
+            id: pendingAdminAction.id
+          });
+          if (res.status === 'success') {
+            appState.adminPinCache = pin;
+            closeModal('admin-auth-modal');
+            showToast('Pesan obrolan berhasil dihapus.');
+            await syncFromGoogleSheets(false);
+          } else {
+            showToast(res.message || 'Sandi Admin salah!', true);
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal terhubung ke Google Sheets.', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origText;
+      }
+    }
+
+    function updateAdminModeUI() {
+      const badge = document.getElementById('admin-active-badge');
+      const footerLabel = document.getElementById('footer-admin-label');
+      const footerBtn = document.getElementById('footer-admin-toggle');
+
+      if (appState.adminMode) {
+        badge.classList.remove('hidden');
+        badge.classList.add('inline-flex');
+        footerLabel.textContent = 'Keluar Admin';
+        footerBtn.classList.remove('opacity-45');
+        footerBtn.classList.add('text-rose-600', 'font-bold');
+      } else {
+        badge.classList.add('hidden');
+        badge.classList.remove('inline-flex');
+        footerLabel.textContent = 'Kelola';
+        footerBtn.classList.add('opacity-45');
+        footerBtn.classList.remove('text-rose-600', 'font-bold');
+      }
+    }
+
+    // ================= IDENTITAS GLOBAL =================
     function applyIdentityToUI() {
       const id = appState.identitas;
       document.getElementById('global-web-title').textContent = id.siteTitle || 'Ruang Kreatif & Karya';
@@ -1299,22 +1587,51 @@
       document.getElementById('sidebar-avatar-initials').textContent = initials || 'RK';
     }
 
-    // ================= RENDER POSTINGAN, ARSIP & TAG =================
-    function getCategoryMeta(catRaw) {
+    // ================= HELPER MULTI-MEDIA & KOMIK =================
+    function parseMediaUrls(mediaUrlStr) {
+      if (!mediaUrlStr) return [];
+      return String(mediaUrlStr)
+        .split(/[\n,]+/)
+        .map((u) => u.trim())
+        .filter((u) => u.length > 0);
+    }
+
+    function isLikelyImageUrl(url) {
+      return /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(url) || /drive\.google\.com\/uc\?export=view/i.test(url) || /lh3\.googleusercontent\.com/i.test(url);
+    }
+
+    function isLikelyVideoUrl(url) {
+      return /\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url);
+    }
+
+    // ================= RENDER POSTINGAN =================
+    function getCategoryMeta(catRaw, post = null) {
       const cat = String(catRaw || 'artikel').toLowerCase();
+      const isHtml = post && isHtmlStoryContent(post.content);
+
       if (cat === 'aplikasi') {
         return { label: 'Karya Aplikasi', icon: 'app-window', grad: 'from-sky-500 to-indigo-600', action: 'Lihat Detail & Demo' };
       }
       if (cat === 'cerita') {
-        return { label: 'Cerita & Bacaan', icon: 'book-open', grad: 'from-amber-500 to-orange-600', action: 'Baca Cerita' };
+        return {
+          label: isHtml ? 'Cerpen Interaktif' : 'Cerpen & Bacaan',
+          icon: isHtml ? 'sparkles' : 'book-open',
+          grad: isHtml ? 'from-indigo-600 via-purple-600 to-pink-500' : 'from-amber-500 to-orange-600',
+          action: isHtml ? 'Baca Cerpen Interaktif' : 'Baca Cerita'
+        };
       }
       if (cat === 'komik') {
-        return { label: 'Komik Strip', icon: 'layout-grid', grad: 'from-violet-500 to-fuchsia-600', action: 'Baca Komik' };
+        return { label: 'Komik', icon: 'layout-grid', grad: 'from-violet-500 to-fuchsia-600', action: 'Baca Komik' };
       }
       if (cat === 'media') {
         return { label: 'Foto & Video', icon: 'image', grad: 'from-emerald-500 to-teal-600', action: 'Lihat Media' };
       }
-      return { label: 'Artikel', icon: 'file-text', grad: 'from-blue-500 to-cyan-500', action: 'Baca Artikel' };
+      return {
+        label: isHtml ? 'Artikel Interaktif' : 'Artikel',
+        icon: 'file-text',
+        grad: 'from-blue-500 to-cyan-500',
+        action: 'Baca Artikel'
+      };
     }
 
     function renderPosts() {
@@ -1337,7 +1654,7 @@
           ? true
           : String(post.title || '').toLowerCase().includes(q) ||
             String(post.excerpt || '').toLowerCase().includes(q) ||
-            String(post.content || '').toLowerCase().includes(q) ||
+            (!isHtmlStoryContent(post.content) && String(post.content || '').toLowerCase().includes(q)) ||
             (Array.isArray(post.tags) && post.tags.some((t) => t.toLowerCase().includes(q)));
 
         return matchCat && matchArch && matchTag && matchSearch;
@@ -1372,9 +1689,11 @@
 
       grid.innerHTML = filtered
         .map((post) => {
-          const meta = getCategoryMeta(post.category);
+          const meta = getCategoryMeta(post.category, post);
           const tagsArr = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
-          const hasImage = post.mediaUrl && /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(post.mediaUrl);
+          const mediaList = parseMediaUrls(post.mediaUrl);
+          const firstImg = mediaList.find((u) => isLikelyImageUrl(u));
+          const isHtml = isHtmlStoryContent(post.content);
 
           return `
             <article class="grad-box flex flex-col justify-between overflow-hidden group animate-fade-in">
@@ -1382,27 +1701,39 @@
                 <!-- Header Visual Kartu -->
                 <div class="h-36 bg-gradient-to-r ${meta.grad} p-5 flex flex-col justify-between relative overflow-hidden">
                   ${
-                    hasImage
-                      ? `<img src="${escapeHTML(post.mediaUrl)}" alt="${escapeHTML(post.title)}" class="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'" />`
+                    firstImg
+                      ? `<img src="${escapeHTML(firstImg)}" alt="${escapeHTML(post.title)}" class="absolute inset-0 w-full h-full object-cover opacity-45 group-hover:scale-105 transition-transform duration-300" onerror="this.style.display='none'" />`
                       : `<div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-white/15"></div>`
                   }
-                  <div class="flex items-center justify-between relative z-10">
-                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/95 text-slate-900 shadow-2xs">
+                  <div class="flex items-center justify-between relative z-10 gap-2">
+                    <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/95 text-slate-900 shadow-2xs inline-flex items-center gap-1">
+                      ${isHtml ? `<i data-lucide="sparkles" class="w-3 h-3 text-indigo-600"></i>` : ''}
                       ${meta.label}
                     </span>
-                    <span class="text-[11px] font-medium text-white bg-black/25 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
-                      ${escapeHTML(post.date || '')}
-                    </span>
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[11px] font-medium text-white bg-black/30 backdrop-blur-xs px-2.5 py-0.5 rounded-full">
+                        ${escapeHTML(post.date || '')}
+                      </span>
+                      ${
+                        appState.adminMode
+                          ? `<button onclick="requestDeletePost('${escapeHTML(post.id)}', '${escapeHTML(post.title).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold shadow-sm inline-flex items-center gap-1 cursor-pointer" title="Hapus Postingan Ini">
+                              <i data-lucide="trash-2" class="w-3 h-3"></i> Hapus
+                            </button>`
+                          : ''
+                      }
+                    </div>
                   </div>
                   <div class="relative z-10 flex items-center gap-2 text-white">
                     <div class="w-9 h-9 rounded-xl bg-white/20 backdrop-blur-xs flex items-center justify-center">
                       <i data-lucide="${meta.icon}" class="w-5 h-5"></i>
                     </div>
                     ${
-                      post.appUrl
-                        ? `<span class="text-[11px] font-semibold bg-black/25 px-2.5 py-1 rounded-lg">Aplikasi Siap Pakai</span>`
-                        : post.mediaUrl
-                        ? `<span class="text-[11px] font-semibold bg-black/25 px-2.5 py-1 rounded-lg">Dilengkapi Media</span>`
+                      isHtml
+                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">Tampilan Visual Khusus</span>`
+                        : mediaList.length > 1
+                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">${mediaList.length} Halaman / Media</span>`
+                        : post.appUrl
+                        ? `<span class="text-[11px] font-semibold bg-black/30 px-2.5 py-1 rounded-lg">${String(post.category).toLowerCase() === 'cerita' ? 'Tautan Cerita Panjang' : 'Aplikasi Siap Pakai'}</span>`
                         : ''
                     }
                   </div>
@@ -1592,81 +1923,180 @@
       renderPosts();
     }
 
-    // ================= MODAL DETAIL KARYA / MEDIA / BACA =================
+    // ================= MODAL DETAIL (CERPEN BERKODE HTML + KOMIK + MEDIA) =================
     function openPostDetail(id) {
       const post = appState.posts.find((p) => String(p.id) === String(id));
       if (!post) return;
 
-      const meta = getCategoryMeta(post.category);
+      const meta = getCategoryMeta(post.category, post);
+      const isHtml = isHtmlStoryContent(post.content);
+
       document.getElementById('modal-category-badge').textContent = meta.label;
       document.getElementById('modal-date-text').textContent = `${post.date || ''} • Arsip ${post.archive || ''}`;
 
-      const body = document.getElementById('reader-modal-body');
-      const paragraphs = String(post.content || '')
-        .split('\n')
-        .filter((line) => line.trim() !== '')
-        .map((line) => `<p class="text-sm sm:text-base text-theme-muted leading-relaxed">${escapeHTML(line)}</p>`)
-        .join('');
+      const interactivePill = document.getElementById('modal-interactive-pill');
+      const fullscreenBtn = document.getElementById('btn-toggle-fullscreen-reader');
 
-      let mediaPreviewHTML = '';
-      if (post.mediaUrl) {
-        const isYouTube = /youtube\.com|youtu\.be/i.test(post.mediaUrl);
-        const isImage = /\.(jpg|jpeg|png|webp|gif)(\?.*)?$/i.test(post.mediaUrl);
-
-        if (isImage) {
-          mediaPreviewHTML = `
-            <div class="rounded-2xl overflow-hidden theme-subtle">
-              <img src="${escapeHTML(post.mediaUrl)}" alt="${escapeHTML(post.title)}" class="w-full max-h-96 object-contain mx-auto" />
-            </div>
-          `;
-        } else {
-          mediaPreviewHTML = `
-            <div class="p-4 rounded-2xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-xl theme-btn-accent flex items-center justify-center shrink-0">
-                  <i data-lucide="${isYouTube ? 'play' : 'external-link'}" class="w-5 h-5"></i>
-                </div>
-                <div>
-                  <p class="text-xs font-bold text-theme-main">${isYouTube ? 'Tautan Video Tersedia' : 'Tautan Media / Lampiran'}</p>
-                  <p class="text-xs text-theme-soft truncate max-w-xs sm:max-w-md">${escapeHTML(post.mediaUrl)}</p>
-                </div>
-              </div>
-              <a href="${escapeHTML(post.mediaUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl theme-btn-accent text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-                <span>Buka Media</span>
-                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
-              </a>
-            </div>
-          `;
-        }
+      if (isHtml) {
+        interactivePill.classList.remove('hidden');
+        interactivePill.classList.add('inline-flex');
+        fullscreenBtn.classList.remove('hidden');
+        fullscreenBtn.classList.add('inline-flex');
+      } else {
+        interactivePill.classList.add('hidden');
+        interactivePill.classList.remove('inline-flex');
+        fullscreenBtn.classList.add('hidden');
+        fullscreenBtn.classList.remove('inline-flex');
       }
 
-      let appActionHTML = '';
+      const body = document.getElementById('reader-modal-body');
+      const mediaList = parseMediaUrls(post.mediaUrl);
+      const isComic = String(post.category || '').toLowerCase() === 'komik' && mediaList.length > 0;
+
+      // Render Media / Komik
+      let mediaPreviewHTML = '';
+      if (isComic) {
+        appState.comicSlideIndex = 0;
+        mediaPreviewHTML = `
+          <div class="rounded-2xl p-4 theme-subtle space-y-3">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-theme-main flex items-center gap-1.5">
+                <i data-lucide="book-open" class="w-4 h-4 text-theme-primary"></i>
+                Halaman Komik (<span id="comic-page-indicator">1 / ${mediaList.length}</span>)
+              </span>
+              ${
+                mediaList.length > 1
+                  ? `<div class="flex items-center gap-1.5">
+                      <button type="button" onclick="changeComicPage(-1)" class="px-2.5 py-1 rounded-lg font-semibold text-theme-primary" style="background-color: var(--bg-card);">&larr; Sebelumnya</button>
+                      <button type="button" onclick="changeComicPage(1)" class="px-2.5 py-1 rounded-lg font-semibold theme-btn-primary">Berikutnya &rarr;</button>
+                    </div>`
+                  : ''
+              }
+            </div>
+            <div id="comic-viewer-stage" class="rounded-xl overflow-hidden bg-slate-900/5 flex items-center justify-center">
+              <img id="comic-active-image" src="${escapeHTML(mediaList[0])}" alt="Halaman Komik 1" class="w-full max-h-[65vh] object-contain mx-auto" />
+            </div>
+            ${
+              mediaList.length > 1
+                ? `<div class="flex gap-2 overflow-x-auto pb-1">
+                    ${mediaList
+                      .map(
+                        (u, idx) =>
+                          `<button type="button" onclick="goToComicPage(${idx})" class="shrink-0 w-14 h-14 rounded-lg overflow-hidden border-2 ${
+                            idx === 0 ? 'border-sky-500' : 'border-transparent opacity-70'
+                          } comic-thumb-btn">
+                            <img src="${escapeHTML(u)}" class="w-full h-full object-cover" />
+                          </button>`
+                      )
+                      .join('')}
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+        window._activeComicPages = mediaList;
+      } else if (mediaList.length > 0) {
+        mediaPreviewHTML = `<div class="space-y-3">
+          ${mediaList
+            .map((url) => {
+              const isYouTube = /youtube\.com|youtu\.be/i.test(url);
+              const isImg = isLikelyImageUrl(url);
+              const isVid = isLikelyVideoUrl(url);
+
+              if (isImg) {
+                return `
+                  <div class="rounded-2xl overflow-hidden theme-subtle">
+                    <img src="${escapeHTML(url)}" alt="${escapeHTML(post.title)}" class="w-full max-h-96 object-contain mx-auto" />
+                  </div>
+                `;
+              }
+              if (isVid) {
+                return `
+                  <div class="rounded-2xl overflow-hidden bg-black">
+                    <video src="${escapeHTML(url)}" controls class="w-full max-h-96 mx-auto"></video>
+                  </div>
+                `;
+              }
+              return `
+                <div class="p-4 rounded-2xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl theme-btn-accent flex items-center justify-center shrink-0">
+                      <i data-lucide="${isYouTube ? 'play' : 'external-link'}" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                      <p class="text-xs font-bold text-theme-main">${isYouTube ? 'Tautan Video Tersedia' : 'Tautan Media / File'}</p>
+                      <p class="text-xs text-theme-soft truncate max-w-xs sm:max-w-md">${escapeHTML(url)}</p>
+                    </div>
+                  </div>
+                  <a href="${escapeHTML(url)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl theme-btn-accent text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+                    <span>Buka Media</span>
+                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                  </a>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>`;
+      }
+
+      // Render Konten: Cerpen Berkode HTML Interaktif vs Teks Biasa
+      let storyBodyHTML = '';
+      if (isHtml) {
+        storyBodyHTML = `
+          <div class="rounded-2xl overflow-hidden border shadow-inner" style="border-color: color-mix(in srgb, var(--primary) 22%, transparent);">
+            <iframe
+              id="interactive-story-iframe"
+              sandbox="allow-scripts"
+              class="w-full border-0 block bg-white"
+              style="min-height: 480px; height: 62vh;"
+              title="${escapeHTML(post.title)}"
+            ></iframe>
+          </div>
+        `;
+      } else {
+        const paragraphs = String(post.content || '')
+          .split('\n')
+          .filter((line) => line.trim() !== '')
+          .map((line) => `<p class="font-serif-story text-base sm:text-[17px] text-theme-muted leading-relaxed">${escapeHTML(line)}</p>`)
+          .join('');
+        storyBodyHTML = `<div class="space-y-4">${paragraphs}</div>`;
+      }
+
+      // Tombol Tautan Eksternal (Novel / Cerita Panjang / Demo Aplikasi)
+      let externalActionHTML = '';
       if (post.appUrl) {
-        appActionHTML = `
+        const isStoryCat = String(post.category || '').toLowerCase() === 'cerita';
+        externalActionHTML = `
           <div class="p-4 rounded-2xl theme-subtle flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <p class="text-xs font-bold text-theme-main">Jalankan Karya Aplikasi</p>
-              <p class="text-xs text-theme-soft">Buka aplikasi langsung di tab browser baru.</p>
+              <p class="text-xs font-bold text-theme-main">${isStoryCat ? 'Tautan Kelanjutan Novel / Cerita Panjang' : 'Jalankan Karya Aplikasi'}</p>
+              <p class="text-xs text-theme-soft">${isStoryCat ? 'Buka halaman khusus bacaan lengkap di tab baru.' : 'Buka aplikasi langsung di tab browser baru.'}</p>
             </div>
             <a href="${escapeHTML(post.appUrl)}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl theme-btn-primary text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
-              <i data-lucide="rocket" class="w-4 h-4"></i>
-              <span>Buka Aplikasi</span>
+              <i data-lucide="${isStoryCat ? 'book-open-check' : 'rocket'}" class="w-4 h-4"></i>
+              <span>${isStoryCat ? 'Baca Halaman Lengkap' : 'Buka Aplikasi'}</span>
             </a>
           </div>
         `;
       }
 
       body.innerHTML = `
-        <div class="space-y-2 border-b pb-4" style="border-color: color-mix(in srgb, var(--primary) 15%, transparent);">
+        <div class="space-y-1.5 border-b pb-3.5" style="border-color: color-mix(in srgb, var(--primary) 15%, transparent);">
           <h2 class="font-display font-extrabold text-xl sm:text-2xl text-theme-main">${escapeHTML(post.title)}</h2>
-          <p class="text-sm text-theme-soft">${escapeHTML(post.excerpt)}</p>
+          <p class="text-xs sm:text-sm text-theme-soft">${escapeHTML(post.excerpt)}</p>
         </div>
         ${mediaPreviewHTML}
-        <div class="space-y-4">
-          ${paragraphs}
-        </div>
-        ${appActionHTML}
+        ${storyBodyHTML}
+        ${externalActionHTML}
       `;
+
+      // Masukkan srcdoc ke iframe setelah terpasang di DOM agar aman & mulus
+      if (isHtml) {
+        const iframe = document.getElementById('interactive-story-iframe');
+        if (iframe) {
+          iframe.srcdoc = post.content;
+        }
+      }
 
       const tagsArr = Array.isArray(post.tags) ? post.tags.filter(Boolean) : [];
       document.getElementById('modal-tags-list').innerHTML = tagsArr
@@ -1677,7 +2107,97 @@
       lucide.createIcons();
     }
 
-    // ================= FORUM OBROLAN (KIRIM KE GOOGLE SHEETS) =================
+    function toggleFullscreenReader() {
+      const box = document.getElementById('reader-modal-box');
+      const iframe = document.getElementById('interactive-story-iframe');
+      const label = document.getElementById('fullscreen-reader-label');
+      const icon = document.getElementById('fullscreen-reader-icon');
+
+      appState.isReaderFullscreen = !appState.isReaderFullscreen;
+
+      if (appState.isReaderFullscreen) {
+        box.classList.add('reader-fullscreen-active');
+        if (iframe) iframe.style.height = '76vh';
+        label.textContent = 'Keluar Layar Penuh';
+        icon.setAttribute('data-lucide', 'minimize-2');
+      } else {
+        box.classList.remove('reader-fullscreen-active');
+        if (iframe) iframe.style.height = '62vh';
+        label.textContent = 'Layar Penuh';
+        icon.setAttribute('data-lucide', 'maximize-2');
+      }
+      lucide.createIcons();
+    }
+
+    function closeReaderModal() {
+      if (appState.isReaderFullscreen) {
+        toggleFullscreenReader();
+      }
+      closeModal('reader-modal');
+    }
+
+    // Pratinjau Cerpen Berkode HTML langsung dari Form Posting Baru sebelum disimpan
+    function previewDraftHtmlStory() {
+      const rawHtml = document.getElementById('post-content').value.trim();
+      const title = document.getElementById('post-title').value.trim() || 'Pratinjau Cerpen Interaktif';
+      const excerpt = document.getElementById('post-excerpt').value.trim() || 'Pratinjau tampilan sebelum diterbitkan ke Google Sheets.';
+
+      if (!rawHtml) {
+        showToast('Tempelkan kode HTML cerpen terlebih dahulu untuk melihat pratinjaunya.', true);
+        return;
+      }
+
+      const tempPost = {
+        id: 'DRAFT-PREVIEW',
+        category: 'cerita',
+        title,
+        excerpt,
+        content: rawHtml,
+        date: 'Pratinjau Draft',
+        archive: '',
+        tags: ['pratinjau'],
+        mediaUrl: '',
+        appUrl: ''
+      };
+
+      // Simpan sementara ke array lookup sementara dan buka modal pembaca
+      const existingIdx = appState.posts.findIndex((p) => p.id === 'DRAFT-PREVIEW');
+      if (existingIdx >= 0) appState.posts[existingIdx] = tempPost;
+      else appState.posts.unshift(tempPost);
+
+      openPostDetail('DRAFT-PREVIEW');
+      // Hapus kembali draft sementara setelah dibuka agar tidak mengotori daftar utama
+      appState.posts = appState.posts.filter((p) => p.id !== 'DRAFT-PREVIEW');
+    }
+
+    function changeComicPage(delta) {
+      const pages = window._activeComicPages || [];
+      if (pages.length <= 1) return;
+      const next = (appState.comicSlideIndex + delta + pages.length) % pages.length;
+      goToComicPage(next);
+    }
+
+    function goToComicPage(index) {
+      const pages = window._activeComicPages || [];
+      if (!pages[index]) return;
+      appState.comicSlideIndex = index;
+      const img = document.getElementById('comic-active-image');
+      const indicator = document.getElementById('comic-page-indicator');
+      if (img) img.src = pages[index];
+      if (indicator) indicator.textContent = `${index + 1} / ${pages.length}`;
+
+      document.querySelectorAll('.comic-thumb-btn').forEach((btn, i) => {
+        if (i === index) {
+          btn.classList.add('border-sky-500');
+          btn.classList.remove('border-transparent', 'opacity-70');
+        } else {
+          btn.classList.remove('border-sky-500');
+          btn.classList.add('border-transparent', 'opacity-70');
+        }
+      });
+    }
+
+    // ================= FORUM OBROLAN =================
     function renderChats() {
       const container = document.getElementById('chat-messages-list');
       document.getElementById('chat-count-badge').textContent = `${appState.chats.length} Pesan`;
@@ -1715,7 +2235,16 @@
                       ${escapeHTML(chat.role)}
                     </span>
                   </div>
-                  <span class="text-[11px] text-theme-soft">${escapeHTML(chat.time)}</span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-theme-soft">${escapeHTML(chat.time)}</span>
+                    ${
+                      appState.adminMode
+                        ? `<button onclick="requestDeleteChat('${escapeHTML(chat.id)}', '${escapeHTML(chat.name).replace(/'/g, "\\'")}')" class="px-2 py-0.5 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-[10px] font-bold inline-flex items-center gap-1 cursor-pointer">
+                            <i data-lucide="trash-2" class="w-2.5 h-2.5"></i> Hapus
+                          </button>`
+                        : ''
+                    }
+                  </div>
                 </div>
                 <p class="text-xs sm:text-sm text-theme-muted leading-relaxed">${escapeHTML(chat.message)}</p>
               </div>
@@ -1725,6 +2254,7 @@
         .join('');
 
       container.scrollTop = container.scrollHeight;
+      lucide.createIcons();
     }
 
     async function handleSendChat(e) {
@@ -1769,18 +2299,158 @@
       }
     }
 
-    // ================= TAMBAH POSTINGAN BARU (DENGAN PIN ADMIN) =================
+    // ================= PILIH FILE LANGSUNG & MODE CERPEN DI FORM POSTING =================
     function openCreateModal() {
+      appState.pendingFiles = [];
+      document.getElementById('file-preview-box').innerHTML = '';
+      document.getElementById('file-preview-box').classList.add('hidden');
+      if (appState.adminPinCache) {
+        document.getElementById('post-admin-pin').value = appState.adminPinCache;
+      }
+      updateFormFieldsByCategory();
       openModal('create-modal');
+    }
+
+    function setStoryContentMode(mode) {
+      appState.storyContentMode = mode;
+
+      const btnHtml = document.getElementById('mode-btn-html');
+      const btnText = document.getElementById('mode-btn-text');
+      const btnExt = document.getElementById('mode-btn-external');
+      const hint = document.getElementById('story-mode-hint');
+      const label = document.getElementById('post-content-label');
+      const textarea = document.getElementById('post-content');
+      const previewBtn = document.getElementById('btn-preview-html-code');
+      const charCounter = document.getElementById('html-char-counter');
+
+      [btnHtml, btnText, btnExt].forEach((b) => {
+        b.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold text-theme-muted hover:text-theme-primary cursor-pointer';
+      });
+
+      if (mode === 'html') {
+        btnHtml.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
+        hint.innerHTML =
+          '<strong>Mode Cerpen Berkode HTML:</strong> Tempelkan kode HTML cerpen utuh (misalnya dari Gemini Canvas lengkap dengan <code>&lt;style&gt;</code>). Pengunjung langsung membacanya di dalam web dengan tampilan visual aslinya!';
+        label.textContent = 'Kode HTML Cerpen Interaktif';
+        textarea.placeholder = 'Tempelkan kode <!DOCTYPE html>... atau kode HTML cerpen cantikmu di sini...';
+        textarea.classList.add('font-mono');
+        textarea.rows = 6;
+        previewBtn.classList.remove('hidden');
+        charCounter.classList.remove('hidden');
+      } else if (mode === 'text') {
+        btnText.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
+        hint.innerHTML =
+          '<strong>Mode Teks Biasa:</strong> Tulis paragraf cerita atau artikel secara langsung dengan tipografi baca yang nyaman.';
+        label.textContent = 'Isi Lengkap Cerita / Artikel';
+        textarea.placeholder = 'Tuliskan isi cerita atau artikel di sini...';
+        textarea.classList.remove('font-mono');
+        textarea.rows = 5;
+        previewBtn.classList.add('hidden');
+        charCounter.classList.add('hidden');
+      } else {
+        btnExt.className = 'px-2.5 py-1.5 rounded-lg text-[11px] font-semibold theme-btn-primary cursor-pointer';
+        hint.innerHTML =
+          '<strong>Mode Tautan Novel / Cerita Panjang:</strong> Tulis pengantar singkat di kotak konten, lalu tempelkan URL halaman novel/cerita panjang pada kolom tautan eksternal di bawah.';
+        label.textContent = 'Pengantar / Cuplikan Bab Pembuka';
+        textarea.placeholder = 'Tulis pengantar atau cuplikan singkat sebelum pembaca membuka tautan novel lengkap...';
+        textarea.classList.remove('font-mono');
+        textarea.rows = 3;
+        previewBtn.classList.add('hidden');
+        charCounter.classList.add('hidden');
+      }
+      updateHtmlCharCounter();
+    }
+
+    function updateHtmlCharCounter() {
+      const textarea = document.getElementById('post-content');
+      const counterNum = document.getElementById('char-count-num');
+      if (!textarea || !counterNum) return;
+      const len = textarea.value.length;
+      counterNum.textContent = `${len.toLocaleString('id-ID')} karakter`;
+      if (len > 48000) {
+        counterNum.className = 'text-rose-600 font-bold';
+      } else {
+        counterNum.className = 'text-theme-soft';
+      }
     }
 
     function updateFormFieldsByCategory() {
       const cat = document.getElementById('post-category').value;
-      const label = document.getElementById('post-content-label');
-      if (cat === 'aplikasi') label.textContent = 'Deskripsi & Fitur Utama Aplikasi';
-      else if (cat === 'media') label.textContent = 'Keterangan Foto / Video Singkat';
-      else if (cat === 'komik') label.textContent = 'Dialog Panel Komik / Cerita Singkat';
-      else label.textContent = 'Isi Lengkap Artikel / Cerita';
+      const storySelector = document.getElementById('story-mode-selector-box');
+      const uploadHelper = document.getElementById('upload-helper-text');
+      const appUrlLabel = document.getElementById('post-app-url-label');
+
+      if (cat === 'cerita' || cat === 'artikel') {
+        storySelector.classList.remove('hidden');
+        setStoryContentMode(cat === 'cerita' ? 'html' : 'text');
+        appUrlLabel.innerHTML = `<i data-lucide="external-link" class="w-4 h-4 text-theme-primary"></i><span>Tautan Halaman Eksternal (Opsional — untuk Novel / Cerita Panjang)</span>`;
+        uploadHelper.innerHTML = 'Opsional: pilih gambar sampul/ilustrasi pendukung untuk kartu cerita Anda.';
+      } else {
+        storySelector.classList.add('hidden');
+        setStoryContentMode('text');
+        const label = document.getElementById('post-content-label');
+        if (cat === 'aplikasi') {
+          label.textContent = 'Deskripsi & Fitur Utama Aplikasi';
+          appUrlLabel.innerHTML = `<i data-lucide="rocket" class="w-4 h-4 text-theme-primary"></i><span>URL Demo / Tautan Aplikasi</span>`;
+          uploadHelper.textContent = 'Pilih screenshot tampilan aplikasi dari perangkat Anda.';
+        } else if (cat === 'komik') {
+          label.textContent = 'Sinopsis / Catatan Episode Komik';
+          uploadHelper.innerHTML = 'Pilih <strong>beberapa gambar halaman komik sekaligus</strong> (JPG/PNG/WebP). Semuanya akan diunggah ke Google Drive dan tampil berurutan.';
+        } else if (cat === 'media') {
+          label.textContent = 'Keterangan Foto / Video Singkat';
+          uploadHelper.textContent = 'Pilih foto atau video singkat langsung dari perangkat untuk disimpan ke Google Drive.';
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function handleFileSelection(event) {
+      const files = Array.from(event.target.files || []);
+      appState.pendingFiles = files;
+
+      const previewBox = document.getElementById('file-preview-box');
+      if (files.length === 0) {
+        previewBox.innerHTML = '';
+        previewBox.classList.add('hidden');
+        return;
+      }
+
+      previewBox.classList.remove('hidden');
+      previewBox.innerHTML = files
+        .map((file, idx) => {
+          const isVideo = file.type.startsWith('video/');
+          const objectUrl = URL.createObjectURL(file);
+          return `
+            <div class="relative rounded-xl overflow-hidden border border-sky-300/40 bg-slate-900/10 aspect-square flex items-center justify-center">
+              ${
+                isVideo
+                  ? `<video src="${objectUrl}" class="w-full h-full object-cover"></video>`
+                  : `<img src="${objectUrl}" alt="${escapeHTML(file.name)}" class="w-full h-full object-cover" />`
+              }
+              <span class="absolute bottom-1 left-1 right-1 text-[10px] bg-black/65 text-white px-1.5 py-0.5 rounded truncate">
+                ${idx + 1}. ${escapeHTML(file.name)}
+              </span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function fileToBase64Payload(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const resultStr = String(reader.result || '');
+          const base64Part = resultStr.includes(',') ? resultStr.split(',')[1] : resultStr;
+          resolve({
+            name: file.name,
+            mimeType: file.type || 'application/octet-stream',
+            base64: base64Part
+          });
+        };
+        reader.onerror = (err) => reject(err);
+        reader.readAsDataURL(file);
+      });
     }
 
     async function handleCreatePost(e) {
@@ -1789,18 +2459,57 @@
       const category = document.getElementById('post-category').value;
       const title = document.getElementById('post-title').value.trim();
       const excerpt = document.getElementById('post-excerpt').value.trim();
-      const content = document.getElementById('post-content').value.trim();
+      let content = document.getElementById('post-content').value.trim();
       const tags = document.getElementById('post-tags').value.trim();
-      const mediaUrl = document.getElementById('post-media-url').value.trim();
+      let mediaUrl = document.getElementById('post-media-url').value.trim();
       const appUrl = document.getElementById('post-app-url').value.trim();
-      const btn = document.getElementById('btn-submit-post');
 
-      const originalBtnHTML = btn.innerHTML;
+      if (!content && !appUrl) {
+        showToast('Isi konten cerita atau masukkan tautan halaman eksternal terlebih dahulu.', true);
+        return;
+      }
+
+      if (!content && appUrl) {
+        content = excerpt;
+      }
+
+      if (content.length > 49500) {
+        showToast('Kode HTML terlalu panjang (>49.500 karakter) untuk satu sel Google Sheets. Ringkas sedikit kode CSS/HTML-nya.', true);
+        return;
+      }
+
+      const btn = document.getElementById('btn-submit-post');
+      const btnText = document.getElementById('btn-submit-post-text');
       btn.disabled = true;
-      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i><span>Menyimpan...</span>`;
-      lucide.createIcons();
 
       try {
+        // Langkah A: Jika ada file lokal dipilih, unggah dulu ke Google Drive via Apps Script
+        if (appState.pendingFiles.length > 0) {
+          btnText.textContent = `Mengunggah ${appState.pendingFiles.length} file ke Drive...`;
+          const encodedFiles = [];
+          for (const f of appState.pendingFiles) {
+            encodedFiles.push(await fileToBase64Payload(f));
+          }
+
+          const uploadRes = await postToGoogleSheets({
+            action: 'uploadFiles',
+            pin,
+            files: encodedFiles
+          });
+
+          if (uploadRes.status !== 'success') {
+            showToast(uploadRes.message || 'Gagal mengunggah file ke Google Drive!', true);
+            btn.disabled = false;
+            btnText.textContent = 'Simpan & Terbitkan';
+            return;
+          }
+
+          const uploadedUrls = Array.isArray(uploadRes.urls) ? uploadRes.urls : [];
+          mediaUrl = mediaUrl ? `${mediaUrl}, ${uploadedUrls.join(', ')}` : uploadedUrls.join(', ');
+        }
+
+        // Langkah B: Simpan metadata postingan ke tab Postingan Google Sheets
+        btnText.textContent = 'Menyimpan ke Sheets...';
         const res = await postToGoogleSheets({
           action: 'addPost',
           pin,
@@ -1814,24 +2523,27 @@
         });
 
         if (res.status === 'success') {
+          appState.adminPinCache = pin;
+          appState.pendingFiles = [];
           e.target.reset();
+          document.getElementById('file-preview-box').innerHTML = '';
+          document.getElementById('file-preview-box').classList.add('hidden');
           closeModal('create-modal');
-          showToast('Postingan berhasil disimpan ke Google Sheets!');
+          showToast('Karya berhasil diterbitkan & tersimpan di Google Sheets!');
           await syncFromGoogleSheets(false);
         } else {
-          showToast(res.message || 'PIN Admin salah atau gagal menyimpan!', true);
+          showToast(res.message || 'Sandi Admin salah atau gagal menyimpan!', true);
         }
       } catch (err) {
         console.error(err);
-        showToast('Gagal terhubung ke server Google Sheets.', true);
+        showToast('Gagal terhubung ke server Google Sheets/Drive.', true);
       } finally {
         btn.disabled = false;
-        btn.innerHTML = originalBtnHTML;
-        lucide.createIcons();
+        btnText.textContent = 'Simpan & Terbitkan';
       }
     }
 
-    // ================= UBAH IDENTITAS GLOBAL (DENGAN PIN ADMIN) =================
+    // ================= UBAH IDENTITAS GLOBAL =================
     function openEditProfileModal() {
       const id = appState.identitas;
       document.getElementById('input-web-title').value = id.siteTitle || '';
@@ -1839,6 +2551,9 @@
       document.getElementById('input-owner-name').value = id.ownerName || '';
       document.getElementById('input-owner-role').value = id.ownerRole || '';
       document.getElementById('input-owner-bio').value = id.ownerBio || '';
+      if (appState.adminPinCache) {
+        document.getElementById('identity-admin-pin').value = appState.adminPinCache;
+      }
       openModal('edit-profile-modal');
     }
 
@@ -1869,12 +2584,12 @@
         });
 
         if (res.status === 'success') {
-          document.getElementById('identity-admin-pin').value = '';
+          appState.adminPinCache = pin;
           closeModal('edit-profile-modal');
           showToast('Identitas web berhasil diperbarui di Google Sheets!');
           await syncFromGoogleSheets(false);
         } else {
-          showToast(res.message || 'PIN Admin salah!', true);
+          showToast(res.message || 'Sandi Admin salah!', true);
         }
       } catch (err) {
         console.error(err);
@@ -1886,7 +2601,7 @@
       }
     }
 
-    // ================= RENDER STATISTIK & LOG KUNJUNGAN =================
+    // ================= STATISTIK & LOG KUNJUNGAN =================
     function renderVisitStatsAndLogs() {
       document.getElementById('stat-total-visits').textContent = appState.visitStats.total;
       const tbody = document.getElementById('visit-log-table-body');
@@ -1959,7 +2674,8 @@
     }
 
     window.addEventListener('click', (e) => {
-      ['reader-modal', 'create-modal', 'visit-log-modal', 'edit-profile-modal'].forEach((modalId) => {
+      if (e.target === document.getElementById('reader-modal')) closeReaderModal();
+      ['create-modal', 'visit-log-modal', 'edit-profile-modal', 'admin-auth-modal'].forEach((modalId) => {
         const el = document.getElementById(modalId);
         if (e.target === el) closeModal(modalId);
       });
